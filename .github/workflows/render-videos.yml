@@ -1,0 +1,64 @@
+# Fabrique les vidéos promo MBOAZICK sur les machines gratuites de GitHub.
+# Déclenché par le site dès qu'une vidéo est en file (bouton « Générer »,
+# publication d'un morceau…), et deux fois par jour en filet de sécurité.
+# Secret requis (Settings → Secrets and variables → Actions) :
+#   MBOAZICK_RENDER_SECRET : le secret affiché dans l'admin (Contenus → Rendu).
+name: Rendu des vidéos promo
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 6,18 * * *"
+
+concurrency:
+  group: render-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Avant tout le reste : s'il n'y a aucune vidéo en file, on s'arrête tout de suite
+      # (économise le quota de minutes GitHub Actions).
+      - name: Y a-t-il des vidéos en attente ?
+        id: queue
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          n=$(curl -fsS --max-time 20 -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/pending" \
+              | python3 -c "import sys,json; print(json.load(sys.stdin).get('count',0))" || echo 1)
+          echo "Vidéos en file : $n"
+          echo "count=$n" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.queue.outputs.count != '0'
+        with:
+          sparse-checkout: backend/content_video
+
+      - uses: actions/setup-python@v5
+        if: steps.queue.outputs.count != '0'
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        if: steps.queue.outputs.count != '0'
+        # ffmpeg est fourni par imageio-ffmpeg : plus d'apt-get (jusqu'à 2 min par lancement).
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg
+
+      - name: Fabriquer les vidéos en attente
+        if: steps.queue.outputs.count != '0'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then
+            echo "Secret MBOAZICK_RENDER_SECRET absent : rendu GitHub non configuré, rien à faire."
+            exit 0
+          fi
+          python -m content_video.remote_worker

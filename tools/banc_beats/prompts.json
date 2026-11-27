@@ -1,0 +1,12 @@
+[
+  {"id": "afrobeats", "label": "Afrobeats (Nigeria / Cameroun)", "bpm": 104, "caption": "afrobeats instrumental, log drum, shaker, syncopated kick, warm rhodes chords, plucked guitar, smooth bass, catchy, modern Lagos club sound, no vocals"},
+  {"id": "makossa", "label": "Makossa", "bpm": 120, "caption": "makossa instrumental, Cameroonian dance music, fast melodic bass guitar, bright highlife guitars, brass stabs, steady four on the floor groove, joyful, 1980s Douala sound, no vocals"},
+  {"id": "bikutsi", "label": "Bikutsi", "bpm": 132, "caption": "bikutsi instrumental, Cameroonian rhythm in 6/8, rapid hammered guitar riffs imitating balafon, driving hi-hat, energetic, dance, no vocals"},
+  {"id": "coupe-decale", "label": "Coupé-décalé", "bpm": 128, "caption": "coupe-decale instrumental, Ivorian dance beat, fast percussions, synth leads, rolling toms, festive, club, no vocals"},
+  {"id": "amapiano", "label": "Amapiano", "bpm": 112, "caption": "amapiano instrumental, deep log drum bass, jazzy piano chords, shakers, airy pads, South African house groove, no vocals"},
+  {"id": "afro-trap", "label": "Afro-trap / rap", "bpm": 140, "caption": "afro trap instrumental, 808 bass, trap hi-hat rolls, african percussion, dark minor melody, hard hitting, rap beat, no vocals"},
+  {"id": "rumba", "label": "Rumba congolaise / ndombolo", "bpm": 118, "caption": "congolese rumba ndombolo instrumental, sebene lead guitar, interlocking guitars, fast snare, bass, dance, no vocals"},
+  {"id": "gospel", "label": "Gospel afro", "bpm": 96, "caption": "african gospel instrumental, uplifting piano, organ, choir pads, live drums, bass, joyful praise, no vocals"},
+  {"id": "rnb", "label": "Afro R&B / love song", "bpm": 88, "caption": "afro rnb instrumental, romantic, soft guitar, mellow keys, light percussion, deep bass, slow groove, no vocals"},
+  {"id": "mbole", "label": "Mbolé / urbain camerounais", "bpm": 124, "caption": "Cameroonian mbole urban dance instrumental, bouncy percussion, synth bass, call and response melody, street party, no vocals"}
+]

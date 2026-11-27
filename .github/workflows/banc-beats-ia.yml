@@ -1,0 +1,120 @@
+# Banc d'essai « Beat IA » : génère des instrumentaux afro avec ACE-Step 1.5 (modèle libre, licence MIT),
+# pour les écouter avant de décider d'une intégration dans le Studio. Lancement manuel (« Run workflow »)
+# ou depuis Admin → Studio → IA du studio. Un style par machine, en parallèle (≈ 25 min pour 60 s de beat, sans carte graphique).
+# Résultats : envoyés au site (banc d'essai de l'admin) et rangés dans la branche « banc-beats-ia » (dossier par exécution).
+name: Banc d'essai - Beats IA
+
+on:
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Styles à générer (vide = tous), ex. makossa,bikutsi"
+        default: ""
+      duration:
+        description: "Durée de chaque beat (secondes)"
+        default: "60"
+      use_lm:
+        description: "Planificateur LM (meilleure structure, beaucoup plus lent sur CPU)"
+        type: boolean
+        default: false
+      model:
+        description: "Modèle : acestep-v15-turbo (2B), acestep-v15-xl-turbo (4B, meilleur son : trop lourd pour les machines gratuites, prévu pour une carte graphique louée)"
+        default: "acestep-v15-turbo"
+      prompts:
+        description: "Descriptions : prompts.json (simples, 10 styles) ou prompts_hq.json (riches, 4 styles)"
+        default: "prompts.json"
+
+permissions:
+  contents: write
+
+jobs:
+  styles:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.s.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/banc_beats
+      - id: s
+        env:
+          ONLY: ${{ inputs.only }}
+          PROMPTS: ${{ inputs.prompts || 'prompts.json' }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          ids = [p["id"] for p in json.load(open("tools/banc_beats/" + os.environ.get("PROMPTS", "prompts.json")))]
+          only = [x.strip() for x in os.environ.get("ONLY", "").split(",") if x.strip()]
+          print("ids=" + json.dumps([i for i in ids if not only or i in only]))
+          PY
+
+  ace-step:
+    needs: styles
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 10
+      matrix:
+        style: ${{ fromJson(needs.styles.outputs.ids) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/banc_beats
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Place disque et mémoire
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          # le modèle en float32 dépasse les 16 Go de mémoire de la machine : 16 Go d'échange sur disque
+          sudo swapoff -a || true
+          sudo docker image prune -af > /dev/null 2>&1 || true
+          sudo fallocate -l 16G /mnt/swapfile
+          sudo chmod 600 /mnt/swapfile && sudo mkswap /mnt/swapfile && sudo swapon /mnt/swapfile
+          free -h
+      - name: ACE-Step 1.5
+        run: |
+          git clone --depth 1 https://github.com/ACE-Step/ACE-Step-1.5 ace
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install -q torch==2.10.0 torchaudio==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -q "transformers>=4.51.0,<4.58.0" "diffusers>=0.37.0" scipy soundfile loguru einops "accelerate>=1.12.0" \
+            numba vector-quantize-pytorch "torchcodec>=0.9.1" "torchao>=0.16.0,<0.17.0" toml modelscope diskcache "peft>=0.18.0" \
+            pytorch-wavelets pywavelets huggingface_hub python-dotenv xxhash matplotlib typer-slim "setuptools<72" requests
+          pip install -q -e ace/acestep/third_parts/nano-vllm --no-deps || true
+      - name: Génération
+        env:
+          ACE_DIR: ace
+          ACESTEP_GENERATION_TIMEOUT: "3600"   # sans carte graphique, un beat de 60 s prend 7 à 15 min
+          ONLY: ${{ matrix.style }}
+          DURATION: ${{ inputs.duration }}
+          USE_LM: ${{ inputs.use_lm && '1' || '0' }}
+          MODEL: ${{ inputs.model || 'acestep-v15-turbo' }}
+          PROMPTS: ${{ inputs.prompts || 'prompts.json' }}
+          TAG: ${{ inputs.prompts == 'prompts_hq.json' && 'hq-' || '' }}${{ inputs.model == 'acestep-v15-xl-turbo' && 'xl-' || '' }}${{ inputs.use_lm && 'lm-' || '' }}
+        run: python tools/banc_beats/generate_ace.py && mv out/rapport-ace.json out/rapport-${{ matrix.style }}.json
+      - name: Envoi au site (Admin → Studio → Banc d'essai)
+        if: always()
+        continue-on-error: true
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Pas de secret : pas d'envoi."; exit 0; fi
+          python tools/banc_beats/upload.py out/rapport-${{ matrix.style }}.json
+      - name: Rangement dans la branche banc-beats-ia
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls out/*.mp3 >/dev/null 2>&1 || exit 0
+          D="run-${{ github.run_number }}"
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          for i in 1 2 3 4 5 6; do
+            rm -rf pub
+            git clone -q --depth 1 --branch banc-beats-ia "$URL" pub || { mkdir pub && git -C pub init -q && git -C pub checkout -q -b banc-beats-ia && git -C pub remote add origin "$URL"; }
+            mkdir -p "pub/$D" && cp out/*.mp3 out/rapport-*.json "pub/$D"/
+            git -C pub add "$D" && git -C pub -c user.name="mboazick-bot" -c user.email="bot@mboazick.com" commit -qm "Banc d'essai $D : ${{ matrix.style }}"
+            git -C pub push -q origin banc-beats-ia && break
+            sleep $((RANDOM % 20 + 5))
+          done

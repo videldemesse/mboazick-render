@@ -1,0 +1,71 @@
+# Studio MBOAZICK : séparation voix / instru (Demucs) sur les machines gratuites de GitHub.
+# Déclenché par le site à chaque demande payée, et toutes les heures en filet de sécurité.
+# Secret requis : MBOAZICK_RENDER_SECRET (le même que pour les vidéos promo).
+# « Run workflow » avec test=true : essai complet sans le site (installation + séparation d'un son de test).
+name: Studio - séparation voix et instru
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Essai sans le site"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 7,19 * * *"   # 2 fois par jour (le site lance aussi le workflow à la demande)
+
+concurrency:
+  group: studio-stems
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  stems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: backend/studio_tools
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Rien à faire ?
+        id: gate
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Secret absent."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          # Demucs (lourd) n'est installé que s'il y a une demande en attente
+          n=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/stems/pending" | python -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          echo "Demandes en attente : $n"
+          if [ "$n" -gt 0 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Cache du modèle
+        if: steps.gate.outputs.go == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/torch
+          key: demucs-htdemucs-v1
+
+      - name: Installer Demucs
+        if: steps.gate.outputs.go == '1'
+        run: |
+          pip install --quiet torch==2.4.1 torchaudio==2.4.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install --quiet demucs==4.0.1 soundfile lameenc imageio-ffmpeg requests "numpy<2"
+
+      - name: Séparer
+        if: steps.gate.outputs.go == '1'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then python -m studio_tools.stems_worker test; else python -m studio_tools.stems_worker; fi

@@ -1,0 +1,70 @@
+# Vidéos lyrics MBOAZICK (16:9 YouTube, Short 9:16, miniature) et montage des clips TikTok, sur les machines gratuites de GitHub.
+# Déclenché par le site quand un artiste lance le rendu, et toutes les 3 h en filet de sécurité.
+# Secret requis : MBOAZICK_RENDER_SECRET (le même que pour les vidéos promo).
+# « Run workflow » avec test=true : essai complet sans le site.
+name: Vidéos lyrics
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Essai sans le site"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "52 7,19 * * *"   # 2 fois par jour (le site lance aussi le workflow à la demande)
+
+concurrency:
+  group: lyric-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: backend/content_video
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rien à faire ?
+        id: gate
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Secret absent."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n1=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/lyrics/pending" | python -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          n2=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/clips/pending" | python -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          n=$((n1 + n2))
+          echo "Vidéos lyrics en attente : $n1 · clips : $n2"
+          if [ "$n" -gt 0 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Installer les outils
+        if: steps.gate.outputs.go == '1'
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg
+
+      - name: Fabriquer
+        if: steps.gate.outputs.go == '1'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          TEST_OUT: ${{ github.workspace }}/test-out
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then python -m content_video.lyrics_worker test && python -m content_video.clip_worker test
+          else python -m content_video.lyrics_worker; python -m content_video.clip_worker; fi
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.test
+        with:
+          name: test-lyrics
+          path: test-out/*
