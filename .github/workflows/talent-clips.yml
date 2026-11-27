@@ -1,0 +1,70 @@
+# Clips verticaux du kit de vote MBOAZICK Talent (30 s, sans voix off, sans IA), sur les machines gratuites de GitHub.
+# Déclenché par le site quand un candidat demande son clip (ou l'admin), et 2 fois par jour en filet de sécurité.
+# Secret requis : MBOAZICK_RENDER_SECRET (le même que pour les vidéos promo).
+# « Run workflow » avec test=true : essai complet sans le site (clip téléchargeable dans les artefacts).
+name: Clips Talent
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Essai sans le site"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "37 8,20 * * *"
+
+concurrency:
+  group: talent-clips
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Rien à faire ?
+        id: gate
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Secret absent."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/talent-clips/pending" | python3 -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          echo "Clips Talent en attente : $n"
+          if [ "$n" -gt 0 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          sparse-checkout: backend/content_video
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        if: steps.gate.outputs.go == '1'
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg
+
+      - name: Fabriquer
+        if: steps.gate.outputs.go == '1'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          TEST_OUT: ${{ github.workspace }}/test-out
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then python -m content_video.talent_clip_worker test
+          else python -m content_video.talent_clip_worker; fi
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.test
+        with:
+          name: test-clip-talent
+          path: test-out/*
