@@ -7,7 +7,8 @@ Ce dépôt contient uniquement le code qui fabrique les vidéos et traitements a
 - vidéos lyrics et extraits (`lyric-videos.yml`) ;
 - séparation voix / instrumental du Studio (`studio-stems.yml`) ;
 - banc d'essai des beats IA (`banc-beats-ia.yml`) ;
-- clips verticaux du kit de vote MBOAZICK Talent (`talent-clips.yml`).
+- clips verticaux du kit de vote MBOAZICK Talent (`talent-clips.yml`) ;
+- vidéos automatiques Talent, classement du jour et candidats par pays (`talent-videos.yml`), rangées sur la branche `talent-videos` (7 derniers jours, `index.json`).
 
 Les tâches sont lancées par le site. Elles récupèrent leur travail auprès du site avec
 le secret `MBOAZICK_RENDER_SECRET` (Settings → Secrets and variables → Actions) et lui

@@ -1,0 +1,249 @@
+"""MBOAZICK Talent : images des vidéos automatiques « Classement du jour » et « Les candidats de [pays] » (1080 × 1920).
+
+Pillow seul. Toutes les images portent la mention « provisoire » pour le classement (décision du 1er déc. 2026).
+spec « ranking » : {round_label, day_n, days_left, top: [row], gate: [row], qualify, riser: row|None, short, sponsor}
+spec « country » : {label (« du Cameroun »), ep_index, ep_total, candidates: [row], short, sponsor}
+row : {entry_id, rank, number, name, country, city, move (int|None), gain}
+photos : {entry_id: octets|None}
+"""
+from __future__ import annotations
+
+from typing import Optional
+
+from PIL import Image, ImageDraw, ImageFilter
+
+from content_video import talent_kit_render as K
+from content_video.lyrics_render import _logo_rgba
+from content_video.render import FONT_B, FONT_M, _font
+
+W, H = K.W, K.H
+WHITE, SOFT, GREY, INK = K.WHITE, K.SOFT, K.GREY, K.INK
+GREEN_A, GOLD_A = K.GREEN_A, K.GOLD_A
+RED_A = (255, 77, 109, 255)
+BG = (7, 11, 9, 255)
+
+
+def _base(glow=(0, 217, 126)) -> Image.Image:
+    c = Image.new("RGBA", (W, H), BG)
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(g).ellipse((-200, -300, W + 200, 700), fill=(*glow, 60))
+    c.alpha_composite(g.filter(ImageFilter.GaussianBlur(160)))
+    return c
+
+
+def _header(c: Image.Image, d: ImageDraw.ImageDraw, kicker: str, provisional: bool) -> int:
+    """Logo + « TALENT » + bandeau « CLASSEMENT PROVISOIRE » (toujours visible)."""
+    lg = _logo_rgba(230)
+    c.alpha_composite(lg, (60, 50))
+    d.text((60, 50 + lg.height + 2), "TALENT", font=_font(FONT_B, 30), fill=GOLD_A)
+    if provisional:
+        f = _font(FONT_B, 30)
+        t = "CLASSEMENT PROVISOIRE"
+        tw = d.textlength(t, font=f)
+        d.rounded_rectangle((W - 60 - tw - 44, 62, W - 60, 62 + 58), 29, fill=RED_A)  # opaque : peint directement
+        d.text((W - 60 - tw - 22, 70), t, font=f, fill=WHITE)
+    if kicker:
+        f = _font(FONT_M, 30)
+        tw = d.textlength(kicker, font=f)
+        d.text((W - 60 - tw, 140), kicker, font=f, fill=SOFT)
+    return 50 + lg.height + 60
+
+
+def _panel(c: Image.Image, box, radius, fill, outline=None, width=0):
+    """Rectangle arrondi translucide (composé, pas peint : sinon la transparence devient du blanc)."""
+    layer = Image.new("RGBA", c.size, (0, 0, 0, 0))
+    ImageDraw.Draw(layer).rounded_rectangle(box, radius, fill=fill, outline=outline, width=width)
+    c.alpha_composite(layer)
+
+
+def _tri(d, x, y, size, up, color):
+    if up:
+        d.polygon([(x, y + size), (x + size, y + size), (x + size / 2, y)], fill=color)
+    else:
+        d.polygon([(x, y), (x + size, y), (x + size / 2, y + size)], fill=color)
+
+
+def _avatar(photo: Optional[bytes], side: int, ring: int = 4) -> Image.Image:
+    ph = K._open(photo)
+    return K._rounded_photo(ph, side, side // 2, ring=ring)
+
+
+def _move_badge(d, x, y, move, size=34):
+    """Progression depuis la veille, alignée à droite sur x : triangle + nombre, ou « = »."""
+    if move is None:
+        return
+    f = _font(FONT_B, size)
+    if move == 0:
+        tw = d.textlength("=", font=f)
+        d.text((x - tw, y), "=", font=f, fill=GREY)
+        return
+    col = GREEN_A if move > 0 else RED_A
+    txt = str(abs(move))
+    tw = d.textlength(txt, font=f)
+    d.text((x - tw, y), txt, font=f, fill=col)
+    t = int(size * 0.62)
+    _tri(d, x - tw - t - 10, y + size * 0.32, t, move > 0, col)
+
+
+def _row(c, d, y, r: dict, photo: Optional[bytes], h=132, highlight=False, dim=False, show_move=True):
+    x0, x1 = 50, W - 50
+    fill = (255, 200, 61, 46) if highlight else (255, 255, 255, 16)
+    _panel(c, (x0, y, x1, y + h - 14), 28, fill, outline=GOLD_A if highlight else None, width=3)
+    rank_f = _font(FONT_B, 58)
+    rk = str(r.get("rank") or "")
+    col = GOLD_A if (r.get("rank") or 99) <= 3 else WHITE
+    d.text((x0 + 26, y + (h - 14) / 2 - 38), rk, font=rank_f, fill=col if not dim else GREY)
+    av = _avatar(photo, h - 44, ring=3)
+    c.alpha_composite(av, (x0 + 120, y + 8))
+    tx = x0 + 120 + av.width + 22
+    maxw = x1 - tx - 140
+    nf, rows = K._fit(d, r.get("name") or "", FONT_B, maxw, 44, 28, 1)
+    d.text((tx, y + 14), rows[0], font=nf, fill=WHITE if not dim else SOFT)
+    sub = " · ".join(x for x in (f"N° {r['number']}" if r.get("number") else "", r.get("country") or "") if x)
+    sf, srows = K._fit(d, sub, FONT_M, maxw, 30, 22, 1)
+    d.text((tx, y + 14 + nf.size * 1.2), srows[0], font=sf, fill=GREY)
+    if show_move:
+        _move_badge(d, x1 - 24, y + (h - 14) / 2 - 22, r.get("move"))
+
+
+# ------------------------------------------------------------------ classement du jour
+def ranking_title(spec: dict) -> Image.Image:
+    c = _base()
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", True)
+    lg = _logo_rgba(560)
+    y = int(H * 0.3)
+    c.alpha_composite(lg, ((W - lg.width) // 2, y))
+    y += lg.height + 30
+    y = K._text_c(d, ["CLASSEMENT"], _font(FONT_B, 110), W / 2, y, WHITE, gap=1.0)
+    y = K._text_c(d, ["PROVISOIRE"], _font(FONT_B, 110), W / 2, y, RED_A, gap=1.0)
+    sub = " · ".join(x for x in (spec.get("round_label") or "", f"Jour {spec['day_n']}" if spec.get("day_n") else "") if x)
+    K._pill(d, sub, _font(FONT_M, 44), W / 2, y + 40, (24, 52, 38, 255), WHITE)
+    return c
+
+
+def ranking_top(spec: dict, photos: dict, shown: int) -> Image.Image:
+    """Top 10 révélé du 10e au 1er : `shown` lignes visibles en partant du bas (la dernière révélée est en surbrillance)."""
+    c = _base((255, 190, 40))
+    d = ImageDraw.Draw(c)
+    y = _header(c, d, spec.get("round_label") or "", True)
+    d.text((60, y), "TOP 10", font=_font(FONT_B, 72), fill=WHITE)
+    y += 110
+    top = sorted(spec.get("top") or [], key=lambda r: (r.get("rank") or 99, str(r.get("number") or "")))[:10]
+    n = len(top)
+    rh = min(140, (H - y - 70) // max(1, n))
+    for i, r in enumerate(top):
+        yy = y + i * rh
+        if i >= n - shown:
+            _row(c, d, yy, r, photos.get(r["entry_id"]), h=rh, highlight=(i == n - shown))
+        else:
+            _panel(c, (50, yy, W - 50, yy + rh - 14), 28, (255, 255, 255, 10))
+            d.text((76, yy + (rh - 14) / 2 - 30), "?", font=_font(FONT_B, 48), fill=GREY)
+    return c
+
+
+def ranking_gate(spec: dict, photos: dict) -> Image.Image:
+    """« Aux portes du Top 32 » : rangs autour de la qualification, avec la ligne."""
+    q = int(spec.get("qualify") or 32)
+    c = _base((0, 192, 255))
+    d = ImageDraw.Draw(c)
+    y = _header(c, d, spec.get("round_label") or "", True)
+    d.text((60, y), f"AUX PORTES DU TOP {q}", font=_font(FONT_B, 62), fill=WHITE)
+    y += 120
+    rows = sorted(spec.get("gate") or [], key=lambda r: (r.get("rank") or 99, str(r.get("number") or "")))
+    rh = 150
+    for r in rows:
+        _row(c, d, y, r, photos.get(r["entry_id"]), h=rh, dim=(r.get("rank") or 0) > q)
+        y += rh
+        nxt = rows[rows.index(r) + 1] if rows.index(r) + 1 < len(rows) else None
+        if nxt and (r.get("rank") or 0) <= q < (nxt.get("rank") or 0):
+            d.line((50, y - 2, W - 50, y - 2), fill=GOLD_A, width=6)
+            f = _font(FONT_B, 30)
+            t = f"LIGNE DE QUALIFICATION · TOP {q}"
+            tw = d.textlength(t, font=f)
+            d.rounded_rectangle((W / 2 - tw / 2 - 24, y - 28, W / 2 + tw / 2 + 24, y + 26), 27, fill=GOLD_A)
+            d.text((W / 2 - tw / 2, y - 22), t, font=f, fill=INK)
+            y += 40
+    return c
+
+
+def ranking_riser(spec: dict, photos: dict) -> Image.Image:
+    r = spec.get("riser") or {}
+    c = _base((0, 217, 126))
+    d = ImageDraw.Draw(c)
+    y = _header(c, d, spec.get("round_label") or "", True)
+    y = K._text_c(d, ["LA REMONTÉE", "DU JOUR"], _font(FONT_B, 96), W / 2, y + 40, WHITE, gap=1.02)
+    card = K._rounded_photo(K._open(photos.get(r.get("entry_id"))), 560, 50, ring=8)
+    c.alpha_composite(card, ((W - card.width) // 2, y + 40))
+    y += 40 + card.height + 40
+    f, rows = K._fit(d, r.get("name") or "", FONT_B, W - 140, 84, 48, 2)
+    y = K._text_c(d, rows, f, W / 2, y, WHITE, gap=1.05)
+    sub = " · ".join(x for x in (f"N° {r['number']}" if r.get("number") else "", r.get("country") or "") if x)
+    y = K._text_c(d, [sub], _font(FONT_M, 40), W / 2, y + 6, GREY)
+    f = _font(FONT_B, 56)
+    txt = f"+{r.get('gain')} places · {r.get('rank')}e"
+    tw = d.textlength(txt, font=f)
+    t = 40
+    bw = tw + t + 20 + 80
+    d.rounded_rectangle((W / 2 - bw / 2, y + 40, W / 2 + bw / 2, y + 40 + 100), 50, fill=GREEN_A)
+    _tri(d, W / 2 - bw / 2 + 40, y + 40 + 30, t, True, INK)
+    d.text((W / 2 - bw / 2 + 40 + t + 20, y + 40 + 14), txt, font=f, fill=INK)
+    return c
+
+
+def outro(spec: dict, line1: str, line2: str) -> Image.Image:
+    c = _base()
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", bool(spec.get("provisional")))
+    y = int(H * 0.32)
+    f, rows = K._fit(d, line1, FONT_B, W - 140, 104, 60, 2)
+    y = K._text_c(d, rows, f, W / 2, y, WHITE, gap=1.05)
+    y += 70
+    y = K._text_c(d, [line2], _font(FONT_M, 56), W / 2, y, SOFT)
+    short = spec.get("short") or "mboazick.com/talent"
+    f, rows = K._fit(d, short, FONT_B, W - 200, 70, 40, 1)
+    tw = d.textlength(rows[0], font=f)
+    y += 60
+    d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 16), rows[0], font=f, fill=INK)
+    y += f.size * 1.25 + 90
+    K._text_c(d, ["1 vote gratuit par compte"], _font(FONT_M, 46), W / 2, y, GOLD_A)
+    return c
+
+
+def sponsor(spec: dict, logo: Optional[bytes]) -> Image.Image:
+    return K.clip_sponsor_card({"sponsor": spec.get("sponsor")}, logo)
+
+
+# ------------------------------------------------------------------ épisode « Les candidats de [pays] »
+def country_title(spec: dict) -> Image.Image:
+    c = _base()
+    d = ImageDraw.Draw(c)
+    lg = _logo_rgba(560)
+    y = int(H * 0.24)
+    c.alpha_composite(lg, ((W - lg.width) // 2, y))
+    y += lg.height + 10
+    y = K._text_c(d, ["TALENT"], _font(FONT_B, 80), W / 2, y, GOLD_A, gap=1.05)
+    y += 60
+    y = K._text_c(d, ["Les candidats"], _font(FONT_M, 76), W / 2, y, WHITE)
+    f, rows = K._fit(d, spec.get("label") or "", FONT_B, W - 120, 120, 64, 2)
+    y = K._text_c(d, rows, f, W / 2, y, GREEN_A, gap=1.05)
+    if spec.get("ep_total", 1) > 1:
+        K._pill(d, f"Épisode {spec['ep_index']} sur {spec['ep_total']}", _font(FONT_M, 44), W / 2, y + 50, (24, 52, 38, 255), WHITE)
+    return c
+
+
+def candidate_background(photo: Optional[bytes]) -> Image.Image:
+    return K.clip_background(photo, 2.0)
+
+
+def candidate_overlay(spec: dict, r: dict, i: int, n: int) -> Image.Image:
+    c = K.clip_overlay({"season": spec.get("season") or "", "number": r.get("number") or "", "artist": r.get("name") or "",
+                        "country": r.get("city") or r.get("country") or "", "song": r.get("song") or ""})
+    d = ImageDraw.Draw(c)
+    f = _font(FONT_M, 32)
+    t = f"{i}/{n}"
+    tw = d.textlength(t, font=f)
+    _panel(c, (W - 60 - tw - 36, 70, W - 60, 70 + 56), 28, (0, 0, 0, 150))
+    d.text((W - 60 - tw - 18, 78), t, font=f, fill=WHITE)
+    return c
