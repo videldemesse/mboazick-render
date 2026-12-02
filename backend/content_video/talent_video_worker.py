@@ -16,6 +16,7 @@ import tempfile
 import time
 
 from content_video import talent_video_render as R
+from content_video.highlight import best_start
 from content_video.lyrics_worker import call
 from content_video.remote_worker import ffmpeg_path
 
@@ -112,7 +113,10 @@ def render_ranking(spec, files, out, ffmpeg):
         voice = files.get("voice")
         music = files.get("music")
         if music:
-            ins.append((["-ss", f"{float(spec.get('music_start') or 0):.2f}", "-t", f"{total + 1:.2f}"], music))
+            m_start = float(spec.get("music_start") or 0)
+            if not spec.get("music_manual"):     # passage le plus animé de la chanson du 1er
+                m_start = best_start(ffmpeg, music, min(total, 30.0)) or m_start
+            ins.append((["-ss", f"{m_start:.2f}", "-t", f"{total + 1:.2f}"], music))
             parts.append(f"[{idx}:a]aresample=44100,apad,atrim=duration={total:.2f},volume={0.55 if not voice else 0.45},"
                          f"afade=t=in:st=0:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5[m]")
             idx += 1
@@ -155,6 +159,7 @@ def render_country(spec, files, out, ffmpeg):
         total = s.t
         video = s.join(os.path.join(tmp, "v.mp4"))
         ins, parts, labels, idx = [], [], [], 1
+        auto = {}
         if voice:
             ins.append(([], voice))
             parts.append(f"[{idx}:a]aresample=44100,adelay=300|300,volume=1.6[x{idx}]")
@@ -164,7 +169,13 @@ def render_country(spec, files, out, ffmpeg):
             song = files.get(f"song-{r['entry_id']}")
             if not song:
                 continue
-            ins.append((["-ss", f"{float(r.get('start') or 0):.2f}", "-t", f"{CANDIDATE_SECONDS + 0.5:.2f}"], song))
+            st = float(r.get("start") or 0)
+            if not r.get("start_manual"):        # pas de point de départ choisi dans l'admin : passage le plus animé
+                found = best_start(ffmpeg, song, CANDIDATE_SECONDS)
+                if found is not None:
+                    st = found
+                    auto[r["entry_id"]] = found
+            ins.append((["-ss", f"{st:.2f}", "-t", f"{CANDIDATE_SECONDS + 0.5:.2f}"], song))
             ms = int(t0 * 1000)
             parts.append(f"[{idx}:a]aresample=44100,apad,atrim=duration={CANDIDATE_SECONDS:.2f},afade=t=in:st=0:d=0.25,"
                          f"afade=t=out:st={CANDIDATE_SECONDS - 0.4:.2f}:d=0.4,volume=0.8,adelay={ms}|{ms}[x{idx}]")
@@ -173,6 +184,7 @@ def render_country(spec, files, out, ffmpeg):
         if labels:
             parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[a]")
         mux(ffmpeg, video, ins, ";".join(parts), out, total)
+    spec["_auto_starts"] = auto
     return total
 
 
@@ -193,7 +205,8 @@ def run_job(job, ffmpeg, out_dir):
         render = render_ranking if job["kind"] == "ranking" else render_country
         total = render(job["spec"], files, out, ffmpeg)
         with open(out, "rb") as v:
-            r = call("POST", f"/render-jobs/talent-videos/{job['id']}/result", data={"duration": f"{total:.1f}"},
+            r = call("POST", f"/render-jobs/talent-videos/{job['id']}/result",
+                     data={"duration": f"{total:.1f}", "starts": json.dumps(job["spec"].get("_auto_starts") or {})},
                      files={"video": ("video.mp4", v, "video/mp4")}, timeout=600)
         r.raise_for_status()
         pub = job.get("publish")

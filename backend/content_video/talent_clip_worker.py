@@ -17,6 +17,7 @@ import tempfile
 import time
 
 from content_video import talent_kit_render as K
+from content_video.highlight import best_start
 from content_video.lyrics_worker import call
 from content_video.remote_worker import ffmpeg_path
 
@@ -93,9 +94,15 @@ def run_job(job, ffmpeg):
         photo = open(files["photo"], "rb").read() if "photo" in files else None
         logo = open(files["sponsor_logo"], "rb").read() if "sponsor_logo" in files else None
         out = os.path.join(tmp, "clip.mp4")
-        render(job["spec"], photo, files["audio"], float(job.get("start") or 0), out, ffmpeg, logo, files.get("sponsor_audio"))
+        start, auto = float(job.get("start") or 0), None
+        if not job.get("start_manual"):     # pas de point de départ choisi dans l'admin : passage le plus animé
+            auto = best_start(ffmpeg, files["audio"], 24.0)
+            if auto is not None:
+                start = max(0.0, auto - 1.0)
+        render(job["spec"], photo, files["audio"], start, out, ffmpeg, logo, files.get("sponsor_audio"))
         with open(out, "rb") as v:
-            r = call("POST", f"/render-jobs/talent-clips/{job['id']}/result", files={"video": ("clip.mp4", v, "video/mp4")}, timeout=600)
+            r = call("POST", f"/render-jobs/talent-clips/{job['id']}/result", files={"video": ("clip.mp4", v, "video/mp4")},
+                     data={"auto_start": "" if auto is None else f"{auto:.2f}"}, timeout=600)
         r.raise_for_status()
         print(f"✓ clip talent {job['spec'].get('number')} ({os.path.getsize(out) // 1024} Ko)")
     except Exception as e:
