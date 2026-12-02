@@ -238,12 +238,104 @@ def candidate_background(photo: Optional[bytes]) -> Image.Image:
 
 
 def candidate_overlay(spec: dict, r: dict, i: int, n: int) -> Image.Image:
+    # pas de titre de chanson (souvent mal saisi, ou nom de fichier) : nom, ville et pays seulement
     c = K.clip_overlay({"season": spec.get("season") or "", "number": r.get("number") or "", "artist": r.get("name") or "",
-                        "country": r.get("city") or r.get("country") or "", "song": r.get("song") or ""})
+                        "country": place(r), "song": ""})
     d = ImageDraw.Draw(c)
     f = _font(FONT_M, 32)
     t = f"{i}/{n}"
     tw = d.textlength(t, font=f)
     _panel(c, (W - 60 - tw - 36, 70, W - 60, 70 + 56), 28, (0, 0, 0, 150))
     d.text((W - 60 - tw - 18, 78), t, font=f, fill=WHITE)
+    return c
+
+
+def place(r: dict) -> str:
+    """« Douala, Cameroun » (ville seulement si elle est renseignée et différente du pays)."""
+    city = " ".join((r.get("city") or "").split()).strip(" ,.-")
+    country = (r.get("country") or "").strip()
+    if city and city.lower() != country.lower() and len(city) <= 40:
+        city = city[:1].upper() + city[1:]
+        return f"{city}, {country}" if country else city
+    return country
+
+
+# ------------------------------------------------------------------ « Nouveau Top 3 »
+MEDALS = {1: (255, 200, 61, 255), 2: (205, 214, 224, 255), 3: (214, 139, 74, 255)}
+
+
+def top3_title(spec: dict, photos: dict) -> Image.Image:
+    c = _base((255, 190, 40))
+    d = ImageDraw.Draw(c)
+    _header(c, d, spec.get("round_label") or "", True)
+    y = 300
+    y = K._text_c(d, ["NOUVEAU"], _font(FONT_B, 120), W / 2, y, WHITE, gap=1.0)
+    y = K._text_c(d, ["TOP 3"], _font(FONT_B, 230), W / 2, y - 20, GOLD_A, gap=1.0)
+    y = K._text_c(d, ["MBOAZICK Talent"], _font(FONT_M, 56), W / 2, y, WHITE)
+    # trois médaillons
+    rows = sorted(spec.get("rows") or [], key=lambda r: r.get("rank") or 9)
+    side, gap = 250, 40
+    x0 = (W - (3 * side + 2 * gap)) / 2
+    for i, r in enumerate(rows[:3]):
+        av = K._rounded_photo(K._open(photos.get(r["entry_id"])), side, side // 2, ring=8)
+        c.alpha_composite(av, (int(x0 + i * (side + gap)), y + 60))
+        f = _font(FONT_B, 44)
+        lbl = f"{r.get('rank')}"
+        cx = x0 + i * (side + gap) + av.width / 2
+        d.ellipse((cx - 36, y + 60 + av.height - 50, cx + 36, y + 60 + av.height + 22), fill=MEDALS.get(r.get("rank"), GOLD_A))
+        d.text((cx - d.textlength(lbl, font=f) / 2, y + 60 + av.height - 42), lbl, font=f, fill=INK)
+    y += 60 + side + 80
+    prize = spec.get("prizes") or ""
+    if prize:
+        y = K._text_c(d, ["EN JEU POUR LE CHAMPION"], _font(FONT_B, 38), W / 2, y, GOLD_A)
+        f, rows_t = K._fit(d, prize, FONT_M, W - 140, 46, 30, 3)
+        K._text_c(d, rows_t, f, W / 2, y + 10, WHITE, gap=1.25)
+    return c
+
+
+def top3_overlay(spec: dict, r: dict) -> Image.Image:
+    """Calque d'un candidat du Top 3 : grand rang, nom, ville et pays."""
+    c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", True)
+    shade = Image.linear_gradient("L").resize((W, 820)).point(lambda v: int(v * 0.92))
+    band = Image.new("RGBA", (W, 820), (0, 0, 0, 255))
+    band.putalpha(shade)
+    c.alpha_composite(band, (0, H - 820))
+    rank = int(r.get("rank") or 0)
+    col = MEDALS.get(rank, GOLD_A)
+    y = H - 640
+    lbl = "1er" if rank == 1 else f"{rank}e"
+    f = _font(FONT_B, 150)
+    tw = d.textlength(lbl, font=f)
+    d.rounded_rectangle((W / 2 - tw / 2 - 50, y, W / 2 + tw / 2 + 50, y + 190), 95, fill=col)
+    d.text((W / 2 - tw / 2, y + 6), lbl, font=f, fill=INK)
+    y += 230
+    nf, rows = K._fit(d, r.get("name") or "", FONT_B, W - 120, 100, 56, 2)
+    y = K._text_c(d, rows, nf, W / 2, y, WHITE, gap=1.05, stroke=2)
+    pl = place(r)
+    if pl:
+        pf, prow = K._fit(d, pl, FONT_M, W - 140, 50, 32, 1)
+        y = K._text_c(d, prow, pf, W / 2, y + 10, SOFT, stroke=2)
+    if r.get("number"):
+        K._text_c(d, [f"N° {r['number']}"], _font(FONT_B, 40), W / 2, y + 16, GOLD_A, stroke=2)
+    return c
+
+
+def top3_outro(spec: dict) -> Image.Image:
+    c = _base()
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", True)
+    y = int(H * 0.27)
+    y = K._text_c(d, ["Les votes", "continuent"], _font(FONT_B, 110), W / 2, y, WHITE, gap=1.02)
+    short = spec.get("short") or "mboazick.com/talent"
+    f, rows = K._fit(d, short, FONT_B, W - 200, 70, 40, 1)
+    tw = d.textlength(rows[0], font=f)
+    y += 50
+    d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 16), rows[0], font=f, fill=INK)
+    y += f.size * 1.25 + 110
+    f, rows = K._fit(d, "Viens donner de la force au talent de chez nous !", FONT_B, W - 160, 64, 40, 3)
+    y = K._text_c(d, rows, f, W / 2, y, GOLD_A, gap=1.15)
+    K._text_c(d, ["1 vote gratuit par compte"], _font(FONT_M, 44), W / 2, y + 40, SOFT)
     return c
