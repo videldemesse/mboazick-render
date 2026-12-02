@@ -212,14 +212,24 @@ def join_xfade(ffmpeg, files, durs, out, tmp):
     return t, starts
 
 
+TOP3_BREATH = 1.2        # silence après la voix d'Hugo avant la première chanson
+TOP3_FADE_IN = 1.5
+TOP3_FADE_OUT = 2.0
+TOP3_OUTRO_BED = 0.12    # musique du 1er sous la voix de fin : très bas
+
+
 def render_top3(spec, files, out, ffmpeg):
+    """Intro : voix d'Hugo seule, puis une respiration. Chaque candidat : son extrait, avec fondu d'entrée et de sortie,
+    sans chevauchement. Fin : voix d'Hugo sur la chanson du 1er, très bas."""
     photos = {k[len("photo-"):]: open(v, "rb").read() for k, v in files.items() if k.startswith("photo-")}
     logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
     rows = sorted(spec.get("rows") or [], key=lambda r: -(r.get("rank") or 0))     # 3e, 2e puis 1er
-    seg_d = float(spec.get("seconds") or 11.0)
+    seg_d = float(spec.get("seconds") or 11.0) + 1.5          # un peu plus long : place pour les fondus
     voice, voice2 = files.get("voice"), files.get("voice2")
-    intro_d = min(12.0, max(6.0, (duration_of(ffmpeg, voice) + 0.8) if voice else 6.0))
-    outro_d = min(9.0, max(5.0, (duration_of(ffmpeg, voice2) + 0.8) if voice2 else 5.0))
+    v1 = duration_of(ffmpeg, voice) if voice else 0.0
+    v2 = duration_of(ffmpeg, voice2) if voice2 else 0.0
+    intro_d = min(20.0, max(5.0, 0.4 + v1 + TOP3_BREATH + TOP3_XF)) if voice else 5.0
+    outro_d = min(16.0, max(5.0, 0.6 + v2 + 1.0)) if voice2 else 5.0
     auto = {}
     with tempfile.TemporaryDirectory() as tmp:
         s = Segments(ffmpeg, tmp)
@@ -233,9 +243,10 @@ def render_top3(spec, files, out, ffmpeg):
         durs = [intro_d] + [seg_d] * len(rows) + [outro_d] + ([4.0] if len(s.files) > len(rows) + 2 else [])
         video = os.path.join(tmp, "v.mp4")
         total, starts = join_xfade(ffmpeg, s.files, durs, video, tmp)
-        # --- son : chaque extrait entre en fondu 1 s avant son plan et sort en fondu (enchaînement façon DJ),
-        #     un « whoosh » monte à chaque transition, la voix d'Hugo passe par-dessus (musique baissée).
-        ins, parts, music, idx = [], [], [], 1
+        ins, parts, labels, idx = [], [], [], 1
+        n = len(rows)
+        outro_at = starts[1 + n] if len(starts) > 1 + n else total
+        lead_song, lead_end = None, 0.0
         for i, r in enumerate(rows):
             song = files.get(f"song-{r['entry_id']}")
             if not song:
@@ -246,46 +257,37 @@ def render_top3(spec, files, out, ffmpeg):
                 if found is not None:
                     st = found
                     auto[r["entry_id"]] = found
-            t0 = starts[1 + i]
-            pre = 1.0 if i else min(intro_d, 4.0)            # le 3e démarre sous la fin de l'intro
-            last = i == len(rows) - 1
-            length = pre + seg_d + ((total - (t0 + seg_d)) if last else 0.6)
-            ins.append((["-ss", f"{max(0.0, st - pre):.2f}", "-t", f"{length + 0.5:.2f}"], song))
-            fade_out = 2.5 if last else 1.2
-            ms = int(max(0.0, t0 - pre) * 1000)
-            vol = f"volume='if(lt(t,{pre:.2f}),0.35+0.65*t/{pre:.2f},1)':eval=frame" if not i else "volume=1"
-            parts.append(f"[{idx}:a]aresample=44100,apad,atrim=duration={length:.2f},{vol},afade=t=in:st=0:d={min(pre, 1.0):.2f},"
-                         f"afade=t=out:st={length - fade_out:.2f}:d={fade_out:.2f},adelay={ms}|{ms}[m{idx}]")
-            music.append(f"[m{idx}]")
+            # l'extrait occupe le plan du candidat, sans déborder sur le plan suivant (pas de chevauchement)
+            t0 = starts[1 + i] + 0.2
+            t1 = (starts[2 + i] if 2 + i < len(starts) else total)
+            length = max(3.0, t1 - t0)
+            ins.append((["-ss", f"{st:.2f}", "-t", f"{length + 0.5:.2f}"], song))
+            ms = int(t0 * 1000)
+            parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=duration={length:.2f},"
+                         f"volume=0.8,afade=t=in:st=0:d={TOP3_FADE_IN},afade=t=out:st={length - TOP3_FADE_OUT:.2f}:d={TOP3_FADE_OUT},"
+                         f"adelay={ms}|{ms}[x{idx}]")
+            labels.append(f"[x{idx}]")
             idx += 1
-        for i in range(1, len(starts)):
-            if i > len(rows):
-                break
-            ins.append((["-f", "lavfi", "-t", "1.2"], "anoisesrc=c=pink:r=44100:a=0.5"))
-            ms = int(max(0.0, starts[i] - 0.9) * 1000)
-            parts.append(f"[{idx}:a]highpass=f=1500,lowpass=f=9000,afade=t=in:st=0:d=0.9,afade=t=out:st=0.9:d=0.3,volume=0.35,"
-                         f"aformat=channel_layouts=stereo,adelay={ms}|{ms}[m{idx}]")
-            music.append(f"[m{idx}]")
+            if i == n - 1:
+                lead_song, lead_end = song, st + length
+        if lead_song and outro_at < total:
+            # fond sonore de la fin : la chanson du 1er reprend très bas sous la voix, puis s'éteint
+            bed = total - outro_at
+            ins.append((["-ss", f"{lead_end:.2f}", "-t", f"{bed + 0.5:.2f}"], lead_song))
+            ms = int(outro_at * 1000)
+            parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,apad,atrim=duration={bed:.2f},volume={TOP3_OUTRO_BED},"
+                         f"afade=t=in:st=0:d=1.0,afade=t=out:st={max(0.0, bed - 2.5):.2f}:d=2.5,adelay={ms}|{ms}[x{idx}]")
+            labels.append(f"[x{idx}]")
             idx += 1
-        voices = []
-        for v, at in ((voice, 0.3), (voice2, starts[1 + len(rows)] + 0.3 if len(starts) > 1 + len(rows) else None)):
+        for v, at in ((voice, 0.4), (voice2, outro_at + 0.6 if outro_at < total else None)):
             if v and at is not None:
                 ins.append(([], v))
                 ms = int(at * 1000)
-                parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,adelay={ms}|{ms},volume=1.6[v{idx}]")
-                voices.append(f"[v{idx}]")
+                parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,adelay={ms}|{ms}[x{idx}]")
+                labels.append(f"[x{idx}]")
                 idx += 1
-        if music:
-            parts.append(f"{''.join(music)}amix=inputs={len(music)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[mb]")
-        if voices:
-            parts.append(f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[vb]")
-        if music and voices:
-            parts.append("[vb]asplit=2[vb1][vb2];[mb][vb1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=500[md];"
-                         "[md][vb2]amix=inputs=2:duration=first:normalize=0[a]")
-        elif music:
-            parts.append("[mb]anull[a]")
-        elif voices:
-            parts.append("[vb]anull[a]")
+        if labels:
+            parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[a]")
         mux(ffmpeg, video, ins, ";".join(parts), out, total)
     spec["_auto_starts"] = auto
     return total
