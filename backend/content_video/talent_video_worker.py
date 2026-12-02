@@ -30,6 +30,15 @@ def _run(cmd, timeout=600):
 
 
 def duration_of(ffmpeg: str, path: str) -> float:
+    """Durée réelle, en décodant tout le fichier. L'en-tête des MP3 d'ElevenLabs (morceaux assemblés) peut annoncer
+    une durée trop courte : la musique démarrait alors pendant que Hugo parlait encore (2 déc. 2026)."""
+    try:
+        raw = subprocess.run([ffmpeg, "-v", "error", "-i", path, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+                             capture_output=True, timeout=120).stdout
+        if raw:
+            return len(raw) / 16000.0
+    except Exception:  # noqa: BLE001
+        pass
     r = subprocess.run([ffmpeg, "-i", path], capture_output=True, text=True)
     m = re.search(r"Duration: (\d+):(\d+):(\d+\.\d+)", r.stderr)
     return int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else 0.0
@@ -212,7 +221,8 @@ def join_xfade(ffmpeg, files, durs, out, tmp):
     return t, starts
 
 
-TOP3_BREATH = 1.2        # silence après la voix d'Hugo avant la première chanson
+TOP3_BREATH = 1.5        # silence après la voix d'Hugo avant la première chanson
+TOP3_GAP = 1.0           # silence au début et à la fin de chaque extrait (≈ 2 s entre deux chansons, plus les fondus)
 TOP3_FADE_IN = 1.5
 TOP3_FADE_OUT = 2.0
 TOP3_OUTRO_BED = 0.12    # musique du 1er sous la voix de fin : très bas
@@ -224,7 +234,7 @@ def render_top3(spec, files, out, ffmpeg):
     photos = {k[len("photo-"):]: open(v, "rb").read() for k, v in files.items() if k.startswith("photo-")}
     logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
     rows = sorted(spec.get("rows") or [], key=lambda r: -(r.get("rank") or 0))     # 3e, 2e puis 1er
-    seg_d = float(spec.get("seconds") or 11.0) + 1.5          # un peu plus long : place pour les fondus
+    seg_d = float(spec.get("seconds") or 11.0) + 1.5 + 2 * TOP3_GAP   # place pour les fondus et les silences
     voice, voice2 = files.get("voice"), files.get("voice2")
     v1 = duration_of(ffmpeg, voice) if voice else 0.0
     v2 = duration_of(ffmpeg, voice2) if voice2 else 0.0
@@ -258,8 +268,8 @@ def render_top3(spec, files, out, ffmpeg):
                     st = found
                     auto[r["entry_id"]] = found
             # l'extrait occupe le plan du candidat, sans déborder sur le plan suivant (pas de chevauchement)
-            t0 = starts[1 + i] + 0.2
-            t1 = (starts[2 + i] if 2 + i < len(starts) else total)
+            t0 = starts[1 + i] + TOP3_GAP
+            t1 = (starts[2 + i] if 2 + i < len(starts) else total) - TOP3_GAP
             length = max(3.0, t1 - t0)
             ins.append((["-ss", f"{st:.2f}", "-t", f"{length + 0.5:.2f}"], song))
             ms = int(t0 * 1000)
