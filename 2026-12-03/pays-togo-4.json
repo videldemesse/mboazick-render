@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-03-pays-togo-4",
+  "type": "country",
+  "date": "2026-12-03",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Togo · épisode 4 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Togo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 4/4)\nN° 071 Ricardo · N° 159 KRIZ DJOBOY · N° 108 Stutu intoboy · N° 098 HS KEMO · N° 220 Singor Pascal\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 4/4)\n\nN° 071 Ricardo\nN° 159 KRIZ DJOBOY\nN° 108 Stutu intoboy\nN° 098 HS KEMO\nN° 220 Singor Pascal\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 4/4)\n\nN° 071 Ricardo\nN° 159 KRIZ DJOBOY\nN° 108 Stutu intoboy\nN° 098 HS KEMO\nN° 220 Singor Pascal\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "071",
+      "name": "Ricardo",
+      "country": "Togo"
+    },
+    {
+      "number": "159",
+      "name": "KRIZ DJOBOY",
+      "country": "Togo"
+    },
+    {
+      "number": "108",
+      "name": "Stutu intoboy",
+      "country": "Togo"
+    },
+    {
+      "number": "098",
+      "name": "HS KEMO",
+      "country": "Togo"
+    },
+    {
+      "number": "220",
+      "name": "Singor Pascal",
+      "country": "Togo"
+    }
+  ],
+  "duration_s": 42
+}

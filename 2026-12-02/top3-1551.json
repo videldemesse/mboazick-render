@@ -1,0 +1,34 @@
+{
+  "id": "2026-12-02-top3-1551",
+  "type": "top3",
+  "date": "2026-12-02",
+  "tour": 1,
+  "title": "Nouveau Top 3 · Ragane RegaRega en tête",
+  "voice": true,
+  "voice_text": "Nouveau top 3 du concours MBOAZICK Talent ! Qui remportera les 100 000 francs CFA, le pack Sortie MBOAZICK et le beat exclusif MBOA BEAT ? Voici ceux qui mènent la course, au classement provisoire.",
+  "caption_tiktok": "🔥 Nouveau Top 3 provisoire de MBOAZICK Talent !\n🥇 Ragane RegaRega (N° 155, Madagascar)\n🥈 Mister 46 🇨🇮🇨🇮 (N° 171, Côte d'Ivoire)\n🥉 KSY FIERTÉ (N° 035, Côte d'Ivoire)\nEn jeu pour le champion : 100 000 FCFA, un Pack Sortie MBOAZICK, un beat exclusif MBOA BEAT et 1 mois MBOAZICK Pro.\nLes votes continuent sur mboazick.com/talent 🗳️ #MboazickTalent #musiqueafricaine #top3 #vote",
+  "caption_facebook": "🔥 Nouveau Top 3 provisoire de MBOAZICK Talent !\n\n🥇 Ragane RegaRega (N° 155, Madagascar)\n🥈 Mister 46 🇨🇮🇨🇮 (N° 171, Côte d'Ivoire)\n🥉 KSY FIERTÉ (N° 035, Côte d'Ivoire)\n\nEn jeu pour le champion : 100 000 FCFA, un Pack Sortie MBOAZICK, un beat exclusif MBOA BEAT et 1 mois MBOAZICK Pro.\nLes votes continuent : viens donner de la force au talent de chez nous 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #top3 #vote",
+  "caption_youtube": "🔥 Nouveau Top 3 provisoire de MBOAZICK Talent !\n\n🥇 Ragane RegaRega (N° 155, Madagascar)\n🥈 Mister 46 🇨🇮🇨🇮 (N° 171, Côte d'Ivoire)\n🥉 KSY FIERTÉ (N° 035, Côte d'Ivoire)\n\nEn jeu pour le champion : 100 000 FCFA, un Pack Sortie MBOAZICK, un beat exclusif MBOA BEAT et 1 mois MBOAZICK Pro.\nVote sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #top3 #vote",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar",
+      "rank": 1
+    },
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire",
+      "rank": 2
+    },
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire",
+      "rank": 3
+    }
+  ],
+  "duration_s": 72
+}

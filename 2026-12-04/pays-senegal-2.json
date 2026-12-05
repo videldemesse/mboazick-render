@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-04-pays-senegal-2",
+  "type": "country",
+  "date": "2026-12-04",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Sénégal · épisode 2 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Sénégal. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 2/2)\nN° 015 MANOU BOY DOUNDOU TÉKKI · N° 079 Momzo doff · N° 008 Bapz drill\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #senegal",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 2/2)\n\nN° 015 MANOU BOY DOUNDOU TÉKKI\nN° 079 Momzo doff\nN° 008 Bapz drill\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #senegal",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 2/2)\n\nN° 015 MANOU BOY DOUNDOU TÉKKI\nN° 079 Momzo doff\nN° 008 Bapz drill\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #senegal",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "015",
+      "name": "MANOU BOY DOUNDOU TÉKKI",
+      "country": "Sénégal"
+    },
+    {
+      "number": "079",
+      "name": "Momzo doff",
+      "country": "Sénégal"
+    },
+    {
+      "number": "008",
+      "name": "Bapz drill",
+      "country": "Sénégal"
+    }
+  ],
+  "duration_s": 31
+}

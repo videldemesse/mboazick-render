@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-03-pays-gabon-1",
+  "type": "country",
+  "date": "2026-12-03",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 1 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Gabon. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 1/4)\nN° 064 Trick's O'MIC Officiel · N° 017 Salah Fannel · N° 086 Primaël Charo · N° 222 Rkz force · N° 077 Mtv oklm · N° 081 MÃNTØZÃ\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 1/4)\n\nN° 064 Trick's O'MIC Officiel\nN° 017 Salah Fannel\nN° 086 Primaël Charo\nN° 222 Rkz force\nN° 077 Mtv oklm\nN° 081 MÃNTØZÃ\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 1/4)\n\nN° 064 Trick's O'MIC Officiel\nN° 017 Salah Fannel\nN° 086 Primaël Charo\nN° 222 Rkz force\nN° 077 Mtv oklm\nN° 081 MÃNTØZÃ\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "064",
+      "name": "Trick's O'MIC Officiel",
+      "country": "Gabon"
+    },
+    {
+      "number": "017",
+      "name": "Salah Fannel",
+      "country": "Gabon"
+    },
+    {
+      "number": "086",
+      "name": "Primaël Charo",
+      "country": "Gabon"
+    },
+    {
+      "number": "222",
+      "name": "Rkz force",
+      "country": "Gabon"
+    },
+    {
+      "number": "077",
+      "name": "Mtv oklm",
+      "country": "Gabon"
+    },
+    {
+      "number": "081",
+      "name": "MÃNTØZÃ",
+      "country": "Gabon"
+    }
+  ],
+  "duration_s": 47
+}

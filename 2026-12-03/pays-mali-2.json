@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-03-pays-mali-2",
+  "type": "country",
+  "date": "2026-12-03",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Mali · épisode 2 sur 3",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Mali. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 2/3)\nN° 029 IMU DIO SCORPION · N° 091 ABBA KING · N° 002 Boulouzin · N° 056 AMERI GANG · N° 088 Youzi_ Gang\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 2/3)\n\nN° 029 IMU DIO SCORPION\nN° 091 ABBA KING\nN° 002 Boulouzin\nN° 056 AMERI GANG\nN° 088 Youzi_ Gang\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 2/3)\n\nN° 029 IMU DIO SCORPION\nN° 091 ABBA KING\nN° 002 Boulouzin\nN° 056 AMERI GANG\nN° 088 Youzi_ Gang\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "029",
+      "name": "IMU DIO SCORPION",
+      "country": "Mali"
+    },
+    {
+      "number": "091",
+      "name": "ABBA KING",
+      "country": "Mali"
+    },
+    {
+      "number": "002",
+      "name": "Boulouzin",
+      "country": "Mali"
+    },
+    {
+      "number": "056",
+      "name": "AMERI GANG",
+      "country": "Mali"
+    },
+    {
+      "number": "088",
+      "name": "Youzi_ Gang",
+      "country": "Mali"
+    }
+  ],
+  "duration_s": 41
+}

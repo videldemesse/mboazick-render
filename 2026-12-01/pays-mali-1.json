@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-01-pays-mali-1",
+  "type": "country",
+  "date": "2026-12-01",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Mali · épisode 1 sur 3",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Mali. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 1/3)\nN° 074 Boolzin · N° 145 Mohamed Sissoko / 2MZO KING · N° 031 Hba bke · N° 030 Karim Diarra alias OG SMOKE · N° 153 LOVAKEY\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 1/3)\n\nN° 074 Boolzin\nN° 145 Mohamed Sissoko / 2MZO KING\nN° 031 Hba bke\nN° 030 Karim Diarra alias OG SMOKE\nN° 153 LOVAKEY\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 1/3)\n\nN° 074 Boolzin\nN° 145 Mohamed Sissoko / 2MZO KING\nN° 031 Hba bke\nN° 030 Karim Diarra alias OG SMOKE\nN° 153 LOVAKEY\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "074",
+      "name": "Boolzin",
+      "country": "Mali"
+    },
+    {
+      "number": "145",
+      "name": "Mohamed Sissoko / 2MZO KING",
+      "country": "Mali"
+    },
+    {
+      "number": "031",
+      "name": "Hba bke",
+      "country": "Mali"
+    },
+    {
+      "number": "030",
+      "name": "Karim Diarra alias OG SMOKE",
+      "country": "Mali"
+    },
+    {
+      "number": "153",
+      "name": "LOVAKEY",
+      "country": "Mali"
+    }
+  ],
+  "duration_s": 41
+}

@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-02-pays-gabon-3",
+  "type": "country",
+  "date": "2026-12-02",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 3 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Gabon. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 3/4)\nN° 163 Najjar osama · N° 058 IZY boy 241 · N° 214 Chesty kc · N° 092 Black love · N° 038 Mister Kiss\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 3/4)\n\nN° 163 Najjar osama\nN° 058 IZY boy 241\nN° 214 Chesty kc\nN° 092 Black love\nN° 038 Mister Kiss\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 3/4)\n\nN° 163 Najjar osama\nN° 058 IZY boy 241\nN° 214 Chesty kc\nN° 092 Black love\nN° 038 Mister Kiss\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "163",
+      "name": "Najjar osama",
+      "country": "Gabon"
+    },
+    {
+      "number": "058",
+      "name": "IZY boy 241",
+      "country": "Gabon"
+    },
+    {
+      "number": "214",
+      "name": "Chesty kc",
+      "country": "Gabon"
+    },
+    {
+      "number": "092",
+      "name": "Black love",
+      "country": "Gabon"
+    },
+    {
+      "number": "038",
+      "name": "Mister Kiss",
+      "country": "Gabon"
+    }
+  ],
+  "duration_s": 42
+}

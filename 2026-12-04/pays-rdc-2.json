@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-04-pays-rdc-2",
+  "type": "country",
+  "date": "2026-12-04",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la RDC · épisode 2 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la RDC. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 2/2)\nN° 020 Vanel tshibanda · N° 137 King Sedra Omek · N° 224 CRIS WATIB BOLA officiel · N° 206 Zephirin  Bz - pro · N° 176 NAZIRI SAPO music · N° 005 Danny Biggreat\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 2/2)\n\nN° 020 Vanel tshibanda\nN° 137 King Sedra Omek\nN° 224 CRIS WATIB BOLA officiel\nN° 206 Zephirin  Bz - pro\nN° 176 NAZIRI SAPO music\nN° 005 Danny Biggreat\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 2/2)\n\nN° 020 Vanel tshibanda\nN° 137 King Sedra Omek\nN° 224 CRIS WATIB BOLA officiel\nN° 206 Zephirin  Bz - pro\nN° 176 NAZIRI SAPO music\nN° 005 Danny Biggreat\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "020",
+      "name": "Vanel tshibanda",
+      "country": "RDC"
+    },
+    {
+      "number": "137",
+      "name": "King Sedra Omek",
+      "country": "RDC"
+    },
+    {
+      "number": "224",
+      "name": "CRIS WATIB BOLA officiel",
+      "country": "RDC"
+    },
+    {
+      "number": "206",
+      "name": "Zephirin  Bz - pro",
+      "country": "RDC"
+    },
+    {
+      "number": "176",
+      "name": "NAZIRI SAPO music",
+      "country": "RDC"
+    },
+    {
+      "number": "005",
+      "name": "Danny Biggreat",
+      "country": "RDC"
+    }
+  ],
+  "duration_s": 47
+}

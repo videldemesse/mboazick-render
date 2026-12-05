@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-03-classement",
+  "type": "ranking",
+  "date": "2026-12-03",
+  "tour": 1,
+  "title": "Classement provisoire · Tour 1 · Qualifications · Jour 3",
+  "voice": true,
+  "voice_text": "Classement provisoire du jour. En tête : Ronnel l’enfant sia, du Gabon. La plus belle remontée : Ronnel l’enfant sia, plus 52 places. Rien n'est joué. Vote sur mboazick point com, slash talent.",
+  "caption_tiktok": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 3\n1. Ronnel l’enfant sia (N° 129)\n2. Ragane RegaRega (N° 155)\n3. Max nes-b (N° 004)\n📈 Remontée du jour : Ronnel l’enfant sia (+52 places)\nRien n'est joué. Vote sur mboazick.com/talent 🎤 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_facebook": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 3\n\n1. Ronnel l’enfant sia (N° 129)\n2. Ragane RegaRega (N° 155)\n3. Max nes-b (N° 004)\n4. Mister 46 🇨🇮🇨🇮 (N° 171)\n5. KSY FIERTÉ (N° 035)\n6. Elie carter (N° 085)\n7. Oum's Boys 224 (N° 168)\n8. Trick's O'MIC Officiel (N° 064)\n9. FREY  1er (N° 093)\n10. Flaphine Officiel (N° 001)\n📈 Remontée du jour : Ronnel l’enfant sia (+52 places)\n\nRien n'est joué. 1 vote gratuit par compte, votez ici 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_youtube": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 3\n\n1. Ronnel l’enfant sia (N° 129)\n2. Ragane RegaRega (N° 155)\n3. Max nes-b (N° 004)\n4. Mister 46 🇨🇮🇨🇮 (N° 171)\n5. KSY FIERTÉ (N° 035)\n6. Elie carter (N° 085)\n7. Oum's Boys 224 (N° 168)\n8. Trick's O'MIC Officiel (N° 064)\n9. FREY  1er (N° 093)\n10. Flaphine Officiel (N° 001)\n📈 Remontée du jour : Ronnel l’enfant sia (+52 places)\n\nRien n'est joué. Vote sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "129",
+      "name": "Ronnel l’enfant sia",
+      "country": "Gabon",
+      "rank": 1,
+      "move": 52
+    },
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar",
+      "rank": 2,
+      "move": -1
+    },
+    {
+      "number": "004",
+      "name": "Max nes-b",
+      "country": "Cameroun",
+      "rank": 3,
+      "move": 0
+    },
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire",
+      "rank": 4,
+      "move": -2
+    },
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire",
+      "rank": 5,
+      "move": -1
+    },
+    {
+      "number": "085",
+      "name": "Elie carter",
+      "country": "Côte d'Ivoire",
+      "rank": 6,
+      "move": -1
+    },
+    {
+      "number": "168",
+      "name": "Oum's Boys 224",
+      "country": "Guinée",
+      "rank": 7,
+      "move": 2
+    },
+    {
+      "number": "064",
+      "name": "Trick's O'MIC Officiel",
+      "country": "Gabon",
+      "rank": 8,
+      "move": -2
+    },
+    {
+      "number": "093",
+      "name": "FREY  1er",
+      "country": "Côte d'Ivoire",
+      "rank": 9,
+      "move": 10
+    },
+    {
+      "number": "001",
+      "name": "Flaphine Officiel",
+      "country": "Côte d'Ivoire",
+      "rank": 10,
+      "move": 1
+    }
+  ],
+  "duration_s": 34
+}

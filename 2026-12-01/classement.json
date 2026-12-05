@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-01-classement",
+  "type": "ranking",
+  "date": "2026-12-01",
+  "tour": 1,
+  "title": "Classement provisoire · Tour 1 · Qualifications · Jour 1",
+  "voice": true,
+  "voice_text": "Classement provisoire du jour. En tête : Mister 46 🇨🇮🇨🇮, de la Côte d'Ivoire. Rien n'est joué. Vote sur mboazick point com, slash talent.",
+  "caption_tiktok": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 1\n1. Mister 46 🇨🇮🇨🇮 (N° 171)\n2. Oum's Boys 224 (N° 168)\n3. KSY FIERTÉ (N° 035)\nRien n'est joué. Vote sur mboazick.com/talent 🎤 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_facebook": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 1\n\n1. Mister 46 🇨🇮🇨🇮 (N° 171)\n2. Oum's Boys 224 (N° 168)\n3. KSY FIERTÉ (N° 035)\n4. Zephirin  Bz - pro (N° 206)\n5. Ragane RegaRega (N° 155)\n6. FREY  1er (N° 093)\n7. Al Kasim (N° 084)\n8. Pecyano (N° 089)\n9. Blacko’s (N° 181)\n10. SH-GHETTO BL7 (N° 140)\n\nRien n'est joué. 1 vote gratuit par compte, votez ici 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_youtube": "🏆 Classement provisoire MBOAZICK Talent · Tour 1 · Qualifications · Jour 1\n\n1. Mister 46 🇨🇮🇨🇮 (N° 171)\n2. Oum's Boys 224 (N° 168)\n3. KSY FIERTÉ (N° 035)\n4. Zephirin  Bz - pro (N° 206)\n5. Ragane RegaRega (N° 155)\n6. FREY  1er (N° 093)\n7. Al Kasim (N° 084)\n8. Pecyano (N° 089)\n9. Blacko’s (N° 181)\n10. SH-GHETTO BL7 (N° 140)\n\nRien n'est joué. Vote sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire",
+      "rank": 1,
+      "move": null
+    },
+    {
+      "number": "168",
+      "name": "Oum's Boys 224",
+      "country": "Guinée",
+      "rank": 2,
+      "move": null
+    },
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire",
+      "rank": 3,
+      "move": null
+    },
+    {
+      "number": "206",
+      "name": "Zephirin  Bz - pro",
+      "country": "RDC",
+      "rank": 4,
+      "move": null
+    },
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar",
+      "rank": 5,
+      "move": null
+    },
+    {
+      "number": "093",
+      "name": "FREY  1er",
+      "country": "Côte d'Ivoire",
+      "rank": 6,
+      "move": null
+    },
+    {
+      "number": "084",
+      "name": "Al Kasim",
+      "country": "Cameroun",
+      "rank": 7,
+      "move": null
+    },
+    {
+      "number": "089",
+      "name": "Pecyano",
+      "country": "Bénin",
+      "rank": 8,
+      "move": null
+    },
+    {
+      "number": "181",
+      "name": "Blacko’s",
+      "country": "Congo",
+      "rank": 9,
+      "move": null
+    },
+    {
+      "number": "140",
+      "name": "SH-GHETTO BL7",
+      "country": "Congo",
+      "rank": 10,
+      "move": null
+    }
+  ],
+  "duration_s": 24
+}

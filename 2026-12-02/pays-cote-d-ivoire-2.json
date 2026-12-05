@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-02-pays-cote-d-ivoire-2",
+  "type": "country",
+  "date": "2026-12-02",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 2 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la Côte d'Ivoire. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 2/6)\nN° 024 Enfant De Pescarā · N° 093 FREY  1er · N° 060 NUMÉ · N° 144 Fayo · N° 076 WIZI K · N° 048 Chantre Allah\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 2/6)\n\nN° 024 Enfant De Pescarā\nN° 093 FREY  1er\nN° 060 NUMÉ\nN° 144 Fayo\nN° 076 WIZI K\nN° 048 Chantre Allah\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 2/6)\n\nN° 024 Enfant De Pescarā\nN° 093 FREY  1er\nN° 060 NUMÉ\nN° 144 Fayo\nN° 076 WIZI K\nN° 048 Chantre Allah\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "024",
+      "name": "Enfant De Pescarā",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "093",
+      "name": "FREY  1er",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "060",
+      "name": "NUMÉ",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "144",
+      "name": "Fayo",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "076",
+      "name": "WIZI K",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "048",
+      "name": "Chantre Allah",
+      "country": "Côte d'Ivoire"
+    }
+  ],
+  "duration_s": 48
+}
