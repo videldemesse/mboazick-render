@@ -1,0 +1,81 @@
+# Bibliothèque d'images des vidéos du blog : ajout (avec détourage si besoin) ou retrait d'un élément.
+# Lancé par le site depuis Admin → Contenus → Bibliothèque, après avoir déposé l'original dans library/_incoming/.
+# Le site ne garde aucune copie : tout vit ici, dans library/ et library/library.json.
+name: Bibliothèque
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "add ou remove"
+        default: add
+      id:
+        description: "Identifiant (ex. junior_micro)"
+        required: true
+      kind:
+        description: "personnage, objet ou decor"
+        default: objet
+      tags:
+        description: "Mots-clés séparés par des virgules"
+        default: ""
+      side:
+        description: "Personnage : gauche, droite, face, dos"
+        default: ""
+
+concurrency:
+  group: library
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        env:
+          ACTION: ${{ inputs.action }}
+          KIND: ${{ inputs.kind }}
+        run: |
+          pip install --quiet "pillow==12.2.0" requests
+          if [ "$ACTION" = "add" ] && [ "$KIND" != "decor" ]; then pip install --quiet "rembg[cpu]==2.0.67"; fi
+
+      - name: Traiter
+        env:
+          ACTION: ${{ inputs.action }}
+          ITEM_ID: ${{ inputs.id }}
+          KIND: ${{ inputs.kind }}
+          TAGS: ${{ inputs.tags }}
+          SIDE: ${{ inputs.side }}
+          RESULT_FILE: ${{ runner.temp }}/result.json
+        run: python tools/library/library_add.py
+
+      - name: Enregistrer
+        env:
+          ACTION: ${{ inputs.action }}
+          ITEM_ID: ${{ inputs.id }}
+        run: |
+          git add -A library
+          if git diff --cached --quiet; then echo "Rien à enregistrer."; exit 0; fi
+          git -c user.name="mboazick-render" -c user.email="render@mboazick.com" commit -q -m "Bibliothèque : $ACTION $ITEM_ID"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
+          python3 -c 'import json,os;print(json.dumps({"id":os.environ["ITEM_ID"],"ok":False,"error":"enregistrement dans le dépôt impossible"}))' > "$RUNNER_TEMP/result.json"
+
+      - name: Prévenir le site
+        if: always()
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          ITEM_ID: ${{ inputs.id }}
+        run: |
+          [ -f "$RUNNER_TEMP/result.json" ] || python3 -c 'import json,os;print(json.dumps({"id":os.environ["ITEM_ID"],"ok":False,"error":"le traitement a échoué"}))' > "$RUNNER_TEMP/result.json"
+          [ -n "$MBOAZICK_RENDER_SECRET" ] && curl -s -X POST -H "Content-Type: application/json" -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" \
+            --data @"$RUNNER_TEMP/result.json" "$MBOAZICK_API/render-jobs/library/result" || true
