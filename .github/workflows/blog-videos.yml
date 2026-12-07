@@ -52,7 +52,7 @@ jobs:
 
       - name: Installer les outils
         if: steps.gate.outputs.go == '1'
-        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg "segno==1.6.6"
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg "segno==1.6.6" "playwright==1.48.0"
 
       - name: Fabriquer
         if: steps.gate.outputs.go == '1'

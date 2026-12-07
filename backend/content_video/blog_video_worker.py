@@ -38,6 +38,64 @@ def _fetch(job_id, name, dest):
     return dest
 
 
+TRANS = 10   # images de transition entre deux scènes (1/3 s)
+SITE = os.environ.get("MBOAZICK_SITE", "https://mboazick.com")
+
+
+def transition(a, b, k, i):
+    """Poussée vers la gauche, vers le haut, ou zoom fondu (en alternance)."""
+    e = 1 - (1 - k) ** 3
+    kind = i % 3
+    if kind == 2:
+        z = 1.08 - 0.08 * e
+        w, h = R.W / z, R.H / z
+        bz = b.resize((R.W, R.H), Image.BILINEAR, box=((R.W - w) / 2, (R.H - h) / 2, (R.W + w) / 2, (R.H + h) / 2))
+        return Image.blend(a, bz, e)
+    out = Image.new("RGB", (R.W, R.H))
+    if kind == 0:
+        dx = int(R.W * e)
+        out.paste(a, (-dx, 0))
+        out.paste(b, (R.W - dx, 0))
+    else:
+        dy = int(R.H * e)
+        out.paste(a, (0, -dy))
+        out.paste(b, (0, R.H - dy))
+    return out
+
+
+def capture_screens(paths):
+    """Captures des pages publiques du site, vues sur téléphone (Playwright). {chemin: image}."""
+    paths = sorted({p for p in paths if p})
+    if not paths:
+        return {}
+    out = {}
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("Playwright absent : scènes sans capture")
+        return {}
+    with sync_playwright() as pw:
+        try:
+            browser = pw.chromium.launch(channel="chrome")
+        except Exception:  # noqa: BLE001
+            browser = pw.chromium.launch()
+        ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True,
+                                  has_touch=True, locale="fr-FR")
+        page = ctx.new_page()
+        for p in paths:
+            try:
+                page.goto(SITE + p, wait_until="networkidle", timeout=40000)
+                page.wait_for_timeout(1500)
+                h = min(2600, page.evaluate("document.documentElement.scrollHeight") or 844)
+                png = page.screenshot(full_page=True, clip={"x": 0, "y": 0, "width": 390, "height": h})
+                out[p] = Image.open(io.BytesIO(png)).convert("RGB")
+                print(f"capture {p} : {out[p].size}")
+            except Exception as ex:  # noqa: BLE001
+                print(f"capture impossible {p} : {ex}")
+        browser.close()
+    return out
+
+
 def plan(scenes, voice_durs):
     """Début et durée de chaque scène, début de la voix dans la vidéo."""
     out, t = [], 0.0
@@ -71,23 +129,24 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4):
                             "-g", str(R.FPS * 4), "-movflags", "+faststart", silent], stdin=subprocess.PIPE)
     n_scenes = len(scenes)
     frames = 0
+    screens = capture_screens([s.get("screen") for s in scenes if s.get("screen")])
+    prev = None
     for i, (s, tm) in enumerate(zip(scenes, timing)):
-        sc = R.build_scene(s, i, n_scenes, tm["dur"], tm["v_start"], tm["v_dur"], lib, cover, meta)
+        sc = R.build_scene(s, i, n_scenes, tm["dur"], tm["v_start"], tm["v_dur"], lib, cover, meta, screens)
         n = int(round(tm["dur"] * R.FPS))
-        last_key, last_bytes = object(), b""
+        img = None
         for f in range(n):
             t = f / R.FPS
-            k = sc.key(t)
-            if k is None or k != last_key:
-                img = sc.frame(t)
-                if i == 0 and t < 0.4:   # ouverture en fondu depuis le noir
-                    img = Image.blend(Image.new("RGB", img.size, (0, 0, 0)), img, t / 0.4)
-                if i == n_scenes - 1 and t > tm["dur"] - 0.6:   # fermeture en fondu
-                    img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), min(1.0, (t - (tm["dur"] - 0.6)) / 0.6))
-                    k = None
-                last_bytes, last_key = img.tobytes(), k
-            enc.stdin.write(last_bytes)
+            img = sc.frame(t)
+            if i == 0 and t < 0.4:   # ouverture en fondu depuis le noir
+                img = Image.blend(Image.new("RGB", img.size, (0, 0, 0)), img, t / 0.4)
+            elif prev is not None and f < TRANS:   # transition depuis la scène précédente
+                img = transition(prev, img, (f + 1) / TRANS, i)
+            if i == n_scenes - 1 and t > tm["dur"] - 0.6:   # fermeture en fondu
+                img = Image.blend(img, Image.new("RGB", img.size, (0, 0, 0)), min(1.0, (t - (tm["dur"] - 0.6)) / 0.6))
+            enc.stdin.write(img.tobytes())
             frames += 1
+        prev = img
     enc.stdin.close()
     if enc.wait() != 0:
         raise RuntimeError("encodage vidéo impossible")
@@ -183,6 +242,9 @@ SAMPLE = {
         {"type": "steps", "voice": "Le jour de la sortie : publie, partage le lien, puis remercie ceux qui achètent.",
          "title": "Le jour de la sortie", "items": ["Publie ton titre", "Partage le lien partout", "Remercie chaque acheteur"],
          "image": "decor_studio"},
+        {"type": "point", "voice": "Pour voter, ouvre la page des votes de MBOAZICK Talent, choisis ton candidat et valide avec ton numéro.",
+         "title": "La page des votes", "text": "Choisis ton candidat, puis valide avec ton prénom et ton numéro.",
+         "screen": "/talent/votes", "image": "junior_telephone"},
         {"type": "compare", "voice": "Avant, on sortait un titre et on attendait. Maintenant, on prépare, on annonce, on relance.",
          "title": "Changer d'habitude", "left": {"title": "Avant", "items": ["Sortie surprise", "Aucun extrait"]},
          "right": {"title": "Après", "items": ["Date annoncée", "Extraits chaque semaine"]}},

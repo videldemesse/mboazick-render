@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import os
 import re
 from functools import lru_cache
@@ -203,39 +204,73 @@ def _cover_card(im: Image.Image, w: int, h: int, radius=34, ring=6) -> Image.Ima
 
 # ------------------------------------------------------------------ scène
 class El:
-    __slots__ = ("img", "x", "y", "t0", "dx", "dy", "fade", "_cache")
+    """Élément animé : apparition (fondu + glissement), disparition éventuelle (t1), léger flottement."""
+    __slots__ = ("img", "x", "y", "t0", "dx", "dy", "fade", "t1", "role", "amp", "period", "_cache")
 
-    def __init__(self, img, x, y, t0=0.0, dx=0, dy=26, fade=0.45):
+    def __init__(self, img, x, y, t0=0.0, dx=0, dy=26, fade=0.45, t1=None, role="text", amp=0, period=3.2):
         self.img, self.x, self.y, self.t0, self.dx, self.dy, self.fade = img, int(x), int(y), t0, dx, dy, fade
+        self.t1, self.role, self.amp, self.period = t1, role, amp, period
         self._cache = {}
 
     def at(self, t):
-        """(image, x, y) à l'instant t, ou None si pas encore visible."""
-        if t < self.t0:
+        """(image, x, y) à l'instant t, ou None si invisible."""
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
             return None
         k = min(1.0, (t - self.t0) / self.fade) if self.fade else 1.0
         e = 1 - (1 - k) ** 3   # décélération
+        fy = int(round(self.amp * math.sin(2 * math.pi * (t - self.t0) / self.period))) if self.amp else 0
         step = round(e * 12)
         if step >= 12:
-            return self.img, self.x, self.y
+            return self.img, self.x, self.y + fy
         im = self._cache.get(step)
         if im is None:
             im = self.img.copy()
             a = step / 12
             im.putalpha(im.getchannel("A").point(lambda v, a=a: int(v * a)))
             self._cache[step] = im
-        return im, int(self.x + self.dx * (1 - e)), int(self.y + self.dy * (1 - e))
+        return im, int(self.x + self.dx * (1 - e)), int(self.y + self.dy * (1 - e)) + fy
 
     def settled(self, t):
         return t >= self.t0 + self.fade
 
 
+class Scroll(El):
+    """Capture d'écran qui défile lentement dans un cadre de téléphone."""
+    __slots__ = ("shot", "win", "frame_img", "inner")
+
+    def __init__(self, shot, frame_img, inner, x, y, t0, duration):
+        super().__init__(frame_img, x, y, t0, dx=40, dy=0, fade=0.6, role="visual")
+        self.shot, self.frame_img, self.inner = shot, frame_img, inner   # inner = (x, y, w, h) de l'écran dans le cadre
+        self.win = duration
+
+    def at(self, t):
+        r = super().at(t)
+        if r is None:
+            return None
+        ix, iy, iw, ih = self.inner
+        travel = max(0, self.shot.height - ih)
+        k = min(1.0, max(0.0, (t - self.t0 - 0.8) / max(1.0, self.win - 1.6)))
+        off = int(travel * (0.5 - 0.5 * math.cos(math.pi * k)))   # départ et arrivée en douceur
+        im = r[0].copy()
+        im.paste(self.shot.crop((0, off, iw, off + ih)), (ix, iy), self._mask())
+        return im, r[1], r[2]
+
+    def _mask(self):
+        m = self._cache.get("mask")
+        if m is None:
+            ix, iy, iw, ih = self.inner
+            m = Image.new("L", (iw, ih), 0)
+            ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), 34, fill=255)
+            self._cache["mask"] = m
+        return m
+
+
 class Scene:
-    def __init__(self, duration: float, bg: Image.Image, zoom: bool = False):
-        self.duration, self.bg, self.zoom = duration, bg, zoom
+    def __init__(self, duration: float, bg: Image.Image, zoom: bool = False, cam: int = 0):
+        self.duration, self.bg, self.zoom, self.cam = duration, bg, zoom, cam
         self.els: List[El] = []
         self.subs: List[tuple] = []   # (début, fin, image)
-        self._static = None
+        self.cuts: List[float] = []   # changements de plan (la caméra repart)
 
     def add(self, el: El):
         self.els.append(el)
@@ -250,15 +285,18 @@ class Scene:
         return self.bg.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR)
 
     def key(self, t):
-        """Deux instants de même clé donnent la même image (on réutilise alors l'image précédente)."""
-        if self.zoom:
-            return None
-        parts = []
-        for e in self.els:
-            r = e.at(t)
-            parts.append(None if r is None else (id(r[0]), r[1], r[2]))
-        sub = next((i for i, (a, b, _) in enumerate(self.subs) if a <= t < b), -1)
-        return (tuple(parts), sub)
+        return None   # caméra et flottement : chaque image est différente
+
+    def _camera(self, c: Image.Image, t: float) -> Image.Image:
+        """Lent travelling avant (4 %) avec dérive latérale, relancé à chaque changement de plan."""
+        start = max([0.0] + [x for x in self.cuts if x <= t])
+        nxt = min([self.duration] + [x for x in self.cuts if x > t])
+        k = (t - start) / max(0.5, nxt - start)
+        z = 1.0 + 0.04 * k
+        w, h = W / z, H / z
+        drift = (W - w) * (0.5 + 0.35 * (k - 0.5) * (1 if self.cam % 2 == 0 else -1))
+        y = (H - h) * (0.5 - 0.15 * (k - 0.5))
+        return c.resize((W, H), Image.BILINEAR, box=(drift, y, drift + w, y + h))
 
     def frame(self, t) -> Image.Image:
         c = self._background(t).convert("RGBA")
@@ -266,7 +304,8 @@ class Scene:
             r = e.at(t)
             if r:
                 c.alpha_composite(r[0], (r[1], r[2]))
-        for a, b, im in self.subs:
+        c = self._camera(c, t)
+        for a, b, im in self.subs:   # les sous-titres restent fixes
             if a <= t < b:
                 c.alpha_composite(im, ((W - im.width) // 2, SUB_Y + (100 - im.height) // 2))
                 break
@@ -325,15 +364,38 @@ def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float):
 
 
 # ------------------------------------------------------------------ gabarits
-def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], t0=0.25) -> bool:
-    """Image de droite (personnage, objet ou couverture). Renvoie True si la colonne droite est occupée."""
+def phone_frame(h=760) -> tuple:
+    """Cadre de téléphone (image RGBA) et rectangle de l'écran (x, y, w, h)."""
+    w = int(h * 0.49)
+    fr = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(fr)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 56, fill=(16, 18, 17, 255), outline=(212, 175, 55, 255), width=4)
+    b = 16
+    d.rounded_rectangle((b, b, w - b - 1, h - b - 1), 40, fill=(0, 0, 0, 255))
+    d.rounded_rectangle((w // 2 - 54, b + 12, w // 2 + 54, b + 38), 13, fill=(16, 18, 17, 255))   # encoche
+    return fr, (b, b, w - 2 * b, h - 2 * b)
+
+
+def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], screens: dict, t0=0.25) -> bool:
+    """Image de droite (personnage, objet, couverture ou capture du site). True si la colonne droite est occupée."""
     img_id = s.get("image")
     bx0, by0, bx1, by1 = IMG_BOX
     bw, bh = bx1 - bx0, by1 - by0
+    shot = screens.get(s.get("screen") or "") if s.get("screen") else None
+    if shot is not None:
+        fr, inner = phone_frame(730)
+        ix, iy, iw, ih = inner
+        sh = shot.convert("RGB")
+        sh = sh.resize((iw, max(ih, int(sh.height * iw / sh.width))), Image.LANCZOS)
+        fr_sh = _shadow(fr, 26, 150)
+        pad = (fr_sh.width - fr.width) // 2
+        x = bx0 + (bw - fr.width) // 2 - pad
+        sc.add(Scroll(sh, fr_sh, (ix + pad, iy + pad, iw, ih), x, 175 - pad, t0, sc.duration))
+        return True
     if img_id == "cover" and cover is not None:
         cw, ch = bw, int(bw * 0.72)
         card = _shadow(_cover_card(cover, cw, ch))
-        sc.add(El(card, bx0 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6))
+        sc.add(El(card, bx0 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6, role="visual", amp=5, period=5.0))
         return True
     if img_id and lib.kind(img_id) in ("personnage", "objet"):
         im = lib.image(img_id)
@@ -341,16 +403,76 @@ def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], t0=0
             return False
         kind = lib.kind(img_id)
         im = _contain(im, bw, bh if kind == "personnage" else int(bh * 0.86))
-        # halo doré derrière le sujet
-        halo = Image.new("RGBA", (bw + 200, bh + 200), (0, 0, 0, 0))
+        halo = Image.new("RGBA", (bw + 200, bh + 200), (0, 0, 0, 0))   # halo doré derrière le sujet
         ImageDraw.Draw(halo).ellipse((140, 160, bw + 60, bh + 60), fill=(212, 175, 55, 70))
         halo = halo.filter(ImageFilter.GaussianBlur(70))
-        sc.add(El(halo, bx0 - 100, by0 - 100, t0, dy=0, fade=0.8))
+        sc.add(El(halo, bx0 - 100, by0 - 100, t0, dy=0, fade=0.8, role="visual"))
         x = bx0 + (bw - im.width) // 2
         y = by1 - im.height if kind == "personnage" else by0 + (bh - im.height) // 2
-        sc.add(El(_shadow(im, 22, 120), x - 44, y - 44, t0 + 0.1, dx=36, dy=0, fade=0.55))
+        sc.add(El(_shadow(im, 22, 120), x - 44, y - 44, t0 + 0.1, dx=36, dy=0, fade=0.55, role="visual",
+                  amp=7 if kind == "personnage" else 12, period=3.4 if kind == "personnage" else 2.6))
         return True
     return False
+
+
+def _closeup(s: dict, lib: Library, cover: Optional[Image.Image]) -> Optional[Image.Image]:
+    """Gros plan du second plan : buste du personnage, objet en grand, ou couverture."""
+    img_id = s.get("image")
+    if img_id == "cover" and cover is not None:
+        return _shadow(_cover_card(cover, 900, 620), 26, 150)
+    kind = lib.kind(img_id or "")
+    im = lib.image(img_id) if kind in ("personnage", "objet") else None
+    if im is None:
+        return None
+    im = im.convert("RGBA")
+    if kind == "personnage":   # haut du corps
+        bbox = im.getchannel("A").getbbox() or (0, 0, im.width, im.height)
+        top, hgt = bbox[1], bbox[3] - bbox[1]
+        im = im.crop((bbox[0], top, bbox[2], top + int(hgt * 0.56)))
+        im = _contain(im, 760, 900)
+    else:
+        im = _contain(im, 720, 720)
+    return _shadow(im, 26, 130)
+
+
+def _shot_b(sc: Scene, s: dict, lib: Library, cover, t_cut: float, side_right: bool) -> bool:
+    """Second plan au milieu de la scène : gros plan de l'image de l'autre côté + mot clé en grand."""
+    big = _closeup(s, lib, cover)
+    key = {"title": s.get("title"), "point": s.get("title"), "quote": s.get("text"), "figure": s.get("value")}.get(s["type"])
+    if big is None or not key:
+        return False
+    for e in sc.els:
+        if e.role in ("text", "visual"):
+            e.t1 = t_cut
+    sc.cuts.append(t_cut)
+    is_char = lib.kind(s.get("image") or "") == "personnage"
+    if side_right:   # le gros plan va à gauche, le texte à droite
+        bx, tx = 60, 1000
+    else:
+        bx, tx = W - big.width - 40, 120
+    by = H - big.height + 40 if is_char else max(90, (SUB_Y - big.height) // 2 + 20)
+    sc.add(El(big, bx, by, t_cut, dx=-50 if side_right else 50, dy=0, fade=0.35, role="shotb", amp=6, period=3.6))
+    if s["type"] == "figure":
+        txt = _text_img(key, FONT_B, 820, 200, 100, 1, fill=GOLD, gap=1.0)
+    elif s["type"] == "quote":
+        txt = _text_img(f"« {key} »", FONT_B, 820, 64, 40, 5, gap=1.18)
+    else:
+        txt = _text_img(key, FONT_B, 820, 92, 52, 4, gap=1.1)
+    ty = max(200, (SUB_Y - txt.height) // 2)
+    sc.add(El(txt, tx, ty, t_cut + 0.12, dy=30, fade=0.4, role="shotb"))
+    sc.add(El(_bar(160), tx, ty + txt.height + 16, t_cut + 0.35, dx=-30, dy=0, role="shotb"))
+    return True
+
+
+def _mirror(sc: Scene):
+    """Image à gauche, texte à droite (une scène sur deux)."""
+    for e in sc.els:
+        if e.role == "text":
+            e.x += IMG_BOX[0] - X0 - 80
+            e.dx = -e.dx
+        elif e.role == "visual":
+            e.x -= IMG_BOX[0] - 60
+            e.dx = -e.dx
 
 
 def _bg_for(s: dict, lib: Library) -> tuple:
@@ -372,14 +494,15 @@ def _bg_for(s: dict, lib: Library) -> tuple:
 
 
 def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_dur: float,
-                lib: Library, cover: Optional[Image.Image], meta: dict) -> Scene:
+                lib: Library, cover: Optional[Image.Image], meta: dict, screens: Optional[dict] = None) -> Scene:
     bg, decor = _bg_for(s, lib)
-    sc = Scene(duration, bg.copy(), zoom=decor)
+    sc = Scene(duration, bg.copy(), zoom=decor, cam=idx)
     chrome = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     _chrome(chrome, meta.get("kicker") or "")
-    sc.add(El(chrome.crop(chrome.getbbox() or (0, 0, 1, 1)), *(chrome.getbbox() or (0, 0))[:2], 0, dy=0, fade=0.0 if idx else 0.5))
+    sc.add(El(chrome.crop(chrome.getbbox() or (0, 0, 1, 1)), *(chrome.getbbox() or (0, 0))[:2], 0, dy=0,
+              fade=0.0 if idx else 0.5, role="chrome"))
     t = s["type"]
-    right = _visual(sc, s, lib, cover) if t not in ("compare", "cta") and not decor else False
+    right = _visual(sc, s, lib, cover, screens or {}) if t not in ("compare", "cta") and not decor else False
     tw = TEXT_W_IMG if right else TEXT_W_FULL
     y = 230
 
@@ -497,7 +620,18 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     else:   # type inconnu : texte seul
         sc.add(El(_text_img(s.get("title") or s.get("text") or "", FONT_B, tw, 60, 36, 5), X0, y, 0.2))
 
+    mirrored = right and idx % 2 == 1 and t in ("point", "quote", "list", "steps", "figure")
+    if mirrored:
+        _mirror(sc)
+    # second plan au milieu des scènes longues (pas sur les captures d'écran : on les laisse défiler)
     add_subtitles(sc, s.get("voice") or "", v_start, v_dur)
+    if right and not s.get("screen") and t in ("title", "point", "quote", "figure") and duration > 5.5:
+        # coupe sur un changement de sous-titre, le plus près des 55 % de la voix
+        target = v_start + v_dur * 0.55
+        bounds = [a for a, _b, _im in sc.subs[1:]] or [target]
+        cut = min(bounds, key=lambda b: abs(b - target))
+        if 2.2 <= cut <= duration - 1.8:
+            _shot_b(sc, s, lib, cover, cut, side_right=not mirrored)
     return sc
 
 
