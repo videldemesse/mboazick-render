@@ -82,19 +82,99 @@ def _wrap_fit(text, path, max_w, size, minimum, max_lines):
     return f, rows
 
 
-def _text_img(text, path, max_w, size, minimum, max_lines, fill=WHITE, gap=1.14, align="left"):
-    """Bloc de texte sur calque transparent, à la taille juste."""
-    f, rows = _wrap_fit(text, path, max_w, size, minimum, max_lines)
-    lh = int(f.size * gap)
-    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    w = int(max((d0.textlength(r, font=f) for r in rows), default=1)) + 8
-    h = lh * len(rows) + int(f.size * 0.35)
-    im = Image.new("RGBA", (max(w, 1), max(h, 1)), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    for i, r in enumerate(rows):
-        x = (w - d.textlength(r, font=f)) / 2 if align == "center" else 0
-        d.text((x, i * lh), r, font=f, fill=fill)
-    return im
+# ------------------------------------------------------------------ texte : mise en page mot à mot (mots clés en *astérisques*)
+def _emph_tokens(text: str) -> List[tuple]:
+    """[(mot, en_valeur)] : « *mot* » ou « *deux mots* » sont mis en valeur (or, plus grand)."""
+    out, on = [], False
+    for t in _tokens(text):
+        start = t.startswith("*")
+        w = t.strip("*")
+        if not w:
+            continue
+        out.append((w, on or start))
+        if start and not t.endswith("*"):
+            on = True
+        elif t.endswith("*") and len(t) > 1:
+            on = False
+    return out
+
+
+def _auto_emph(text: str) -> str:
+    """Sans mot mis en valeur par le script, le mot le plus long (5 lettres au moins) passe en or et plus gros."""
+    if "*" in (text or ""):
+        return text
+    words = [w for w in re.findall(r"[\wÀ-ÿ'’-]+", text or "") if len(w) >= 5]
+    if not words:
+        return text
+    best = max(words, key=len)
+    return re.sub(rf"(?<![\wÀ-ÿ]){re.escape(best)}(?![\wÀ-ÿ])", f"*{best}*", text, count=1)
+
+
+class Block:
+    """Bloc de texte mis en page : chaque mot a sa police, sa couleur et sa place (pour les animations)."""
+
+    def __init__(self, text, path, max_w, size, minimum, max_lines, fill=WHITE, gap=1.14, align="left", big=1.0,
+                 accent=GOLD):
+        toks = _emph_tokens(text)
+        d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+        while True:
+            f, fe = _font(path, size), _font(path, int(size * big))
+            sp = d.textlength(" ", font=f)
+            rows, cur, cw = [], [], 0.0
+            for w, e in toks:
+                ww = d.textlength(w, font=fe if e else f)
+                if cur and cw + sp + ww > max_w:
+                    rows.append((cur, cw))
+                    cur, cw = [], 0.0
+                cur.append((w, e, ww))
+                cw += (sp if len(cur) > 1 else 0) + ww
+            if cur:
+                rows.append((cur, cw))
+            if (len(rows) <= max_lines and all(c <= max_w for _r, c in rows)) or size <= minimum:
+                break
+            size = max(minimum, size - 4)
+        rows = rows[:max_lines]
+        self.font, self.fe = f, fe
+        top_pad = int(fe.size * 0.05)
+        asc = max(f.getmetrics()[0], fe.getmetrics()[0] if any(e for r, _c in rows for _w, e, _x in r) else 0)
+        lh = int(max(f.size, fe.size if any(e for r, _c in rows for _w, e, _x in r) else f.size) * gap)
+        self.w = int(max((c for _r, c in rows), default=1)) + 8
+        self.h = lh * len(rows) + int(f.size * 0.35) + top_pad
+        self.words = []   # (mot, police, couleur, x, ligne de base)
+        for i, (r, c) in enumerate(rows):
+            x = (self.w - c) / 2 if align == "center" else 0
+            base = top_pad + i * lh + asc
+            for w, e, ww in r:
+                self.words.append((w, fe if e else f, accent if e else fill, x, base))
+                x += ww + sp
+        self.nchars = sum(len(w[0]) for w in self.words)
+
+    def render(self, upto_chars=None, colors=None) -> Image.Image:
+        im = Image.new("RGBA", (max(self.w, 1), max(self.h, 1)), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        left = upto_chars if upto_chars is not None else 10 ** 9
+        for i, (w, f, col, x, base) in enumerate(self.words):
+            if left <= 0:
+                break
+            part = w[:left]
+            d.text((x, base), part, font=f, fill=(colors[i] if colors else col), anchor="ls")
+            left -= len(w)
+            if 0 <= left < 1 and upto_chars is not None and len(part) < len(w):
+                break
+        return im
+
+    def word_img(self, i) -> tuple:
+        """(image du mot, x, y) dans le bloc."""
+        w, f, col, x, base = self.words[i]
+        l, t, r, b = f.getbbox(w, anchor="ls")
+        im = Image.new("RGBA", (int(r - l) + 6, int(b - t) + 6), (0, 0, 0, 0))
+        ImageDraw.Draw(im).text((3 - l, 3 - t), w, font=f, fill=col, anchor="ls")
+        return im, int(x + l - 3), int(base + t - 3)
+
+
+def _text_img(text, path, max_w, size, minimum, max_lines, fill=WHITE, gap=1.14, align="left", big=1.0):
+    """Bloc de texte sur calque transparent, à la taille juste (mots en *astérisques* en or)."""
+    return Block(text, path, max_w, size, minimum, max_lines, fill, gap, align, big).render()
 
 
 def _pill_img(text, size=30, fill=GREEN, color=INK, pad_x=26, pad_y=10):
@@ -273,6 +353,133 @@ class Scroll(El):
         return m
 
 
+class Typing(El):
+    """Texte qui s'écrit tout seul, avec un curseur or."""
+    __slots__ = ("block", "cps")
+
+    def __init__(self, block: "Block", x, y, t0, cps=26.0, role="text"):
+        super().__init__(block.render(), x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.block, self.cps = block, cps
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        n = int((t - self.t0) * self.cps)
+        if n >= self.block.nchars:
+            return self.img, self.x, self.y
+        im = self._cache.get(n)
+        if im is None:
+            im = self.block.render(upto_chars=n)
+            # curseur après le dernier caractère écrit
+            left = n
+            for w, f, _c, x, base in self.block.words:
+                if left <= len(w):
+                    cx = x + ImageDraw.Draw(im).textlength(w[:left], font=f) + 4
+                    ImageDraw.Draw(im).rectangle((cx, base - f.size * 0.78, cx + max(4, f.size // 14), base + f.size * 0.08), fill=GOLD)
+                    break
+                left -= len(w)
+            self._cache[n] = im
+        return im, self.x, self.y
+
+    def settled(self, t):
+        return t >= self.t0 + self.block.nchars / self.cps
+
+
+class Pop(El):
+    """Mots qui arrivent un à un : léger rebond de taille et fondu (les mots en valeur arrivent plus gros)."""
+    __slots__ = ("block", "step", "wimgs")
+
+    def __init__(self, block: "Block", x, y, t0, step=0.11, role="text"):
+        super().__init__(block.render(), x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.block, self.step = block, step
+        self.wimgs = [block.word_img(i) for i in range(len(block.words))]
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        p = t - self.t0
+        if p >= len(self.wimgs) * self.step + 0.3:
+            return self.img, self.x, self.y
+        c = Image.new("RGBA", self.img.size, (0, 0, 0, 0))
+        for i, (wi, wx, wy) in enumerate(self.wimgs):
+            k = (p - i * self.step) / 0.3
+            if k <= 0:
+                break
+            if k >= 1:
+                c.alpha_composite(wi, (max(0, wx), max(0, wy)))
+                continue
+            e = 1 - (1 - k) ** 3
+            z = 1.0 + (0.55 if self.block.words[i][2] == GOLD else 0.3) * (1 - e)
+            im = wi.resize((max(1, int(wi.width * z)), max(1, int(wi.height * z))), Image.BILINEAR)
+            im.putalpha(im.getchannel("A").point(lambda v, e=e: int(v * e)))
+            px, py = wx - (im.width - wi.width) // 2, wy - (im.height - wi.height) // 2 + int(14 * (1 - e))
+            c.alpha_composite(im, (max(0, px), max(0, py)))
+        return c, self.x, self.y
+
+    def settled(self, t):
+        return t >= self.t0 + len(self.wimgs) * self.step + 0.3
+
+
+class Counter(El):
+    """Chiffre qui défile de 0 à sa valeur (« 70 % », « 1 500 F »)."""
+    __slots__ = ("pre", "num", "post", "make", "center_w", "dur")
+
+    def __init__(self, value: str, make, x, y, t0, center_w=0, dur=1.1, role="text"):
+        m = re.search(r"\d[\d\s\u00a0\u202f]*(?:[.,]\d+)?", value)
+        super().__init__(make(value), x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.make, self.center_w, self.dur = make, center_w, dur
+        if m:
+            self.pre, self.post = value[:m.start()], value[m.end():]
+            self.num = m.group(0)
+        else:
+            self.pre = self.post = self.num = None
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        if self.num is None or t >= self.t0 + self.dur:
+            im = self.img
+        else:
+            k = (t - self.t0) / self.dur
+            e = 1 - (1 - k) ** 3
+            raw = self.num.strip()
+            dec = re.search(r"[.,](\d+)$", raw)
+            target = float(re.sub(r"[\s\u00a0\u202f]", "", raw).replace(",", "."))
+            v = target * e
+            if dec:
+                txt = f"{v:.{len(dec.group(1))}f}".replace(".", raw[dec.start()])
+            else:
+                txt = f"{int(round(v)):,}".replace(",", " ") if re.search(r"\s", raw) else str(int(round(v)))
+            key = txt
+            im = self._cache.get(key)
+            if im is None:
+                im = self.make(f"{self.pre}{txt}{' ' if self.num.endswith(' ') else ''}{self.post}")
+                self._cache[key] = im
+        x = self.x + (self.center_w - im.width) // 2 if self.center_w else self.x
+        return im, x, self.y
+
+    def settled(self, t):
+        return t >= self.t0 + self.dur
+
+
+class Grow(El):
+    """Trait qui se dessine de gauche à droite."""
+    __slots__ = ("dur",)
+
+    def __init__(self, img, x, y, t0, dur=0.45, role="text"):
+        super().__init__(img, x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.dur = dur
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        k = min(1.0, (t - self.t0) / self.dur)
+        if k >= 1:
+            return self.img, self.x, self.y
+        w = max(1, int(self.img.width * (1 - (1 - k) ** 3)))
+        return self.img.crop((0, 0, w, self.img.height)), self.x, self.y
+
+
 class Scene:
     def __init__(self, duration: float, bg: Image.Image, zoom: bool = False, cam: int = 0):
         self.duration, self.bg, self.zoom, self.cam = duration, bg, zoom, cam
@@ -313,8 +520,9 @@ class Scene:
             if r:
                 c.alpha_composite(r[0], (r[1], r[2]))
         c = self._camera(c, t)
-        for a, b, im in self.subs:   # les sous-titres restent fixes
+        for a, b, sub in self.subs:   # les sous-titres restent fixes
             if a <= t < b:
+                im = sub.at(t - a)
                 c.alpha_composite(im, ((W - im.width) // 2, SUB_Y + (100 - im.height) // 2))
                 break
         return c.convert("RGB")
@@ -345,18 +553,33 @@ def _chunks(text: str, max_chars=88) -> List[str]:
     return out
 
 
-def _sub_img(text: str) -> Image.Image:
-    f, rows = _wrap_fit(text, FONT_M, 1560, 40, 30, 2)
-    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    lh = int(f.size * 1.22)
-    w = int(max(d0.textlength(r, font=f) for r in rows)) + 64
-    h = lh * len(rows) + 26
-    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
-    d.rounded_rectangle((0, 0, w - 1, h - 1), 18, fill=(0, 0, 0, 165))
-    for i, r in enumerate(rows):
-        d.text(((w - d.textlength(r, font=f)) / 2, 11 + i * lh), r, font=f, fill=WHITE)
-    return im
+class Sub:
+    """Sous-titre « karaoké » : le mot dit est en or, ceux qui suivent en gris clair."""
+
+    def __init__(self, text: str, spoken: float):
+        self.block = Block(text, FONT_M, 1560, 40, 30, 2, fill=WHITE, gap=1.22, align="center")
+        self.spoken = max(0.3, spoken)
+        lens = [len(w[0]) + 1 for w in self.block.words]
+        tot = float(sum(lens)) or 1.0
+        acc, self.starts = 0.0, []
+        for n in lens:   # instant où chaque mot commence, au prorata des lettres
+            self.starts.append(acc / tot)
+            acc += n
+        self._cache = {}
+        self.width, self.height = self.block.w + 64, self.block.h + 18
+
+    def at(self, t_rel: float) -> Image.Image:
+        k = t_rel / self.spoken
+        cur = max([i for i, st in enumerate(self.starts) if st <= k] or [0]) if k < 1 else len(self.starts)
+        im = self._cache.get(cur)
+        if im is None:
+            cols = [WHITE if i < cur else GOLD if i == cur else (190, 196, 192, 255) for i in range(len(self.block.words))]
+            txt = self.block.render(colors=cols)
+            im = Image.new("RGBA", (self.width, self.height), (0, 0, 0, 0))
+            ImageDraw.Draw(im).rounded_rectangle((0, 0, self.width - 1, self.height - 1), 18, fill=(0, 0, 0, 165))
+            im.alpha_composite(txt, (32, 6))
+            self._cache[cur] = im
+        return im
 
 
 def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float):
@@ -367,7 +590,7 @@ def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float):
     for i, c in enumerate(chunks):
         d = v_dur * len(c) / total
         end = t + d if i < len(chunks) - 1 else max(t + d, sc.duration - 0.15)
-        sc.subs.append((t, end, _sub_img(c)))
+        sc.subs.append((t, end, Sub(c, d)))
         t += d
 
 
@@ -472,14 +695,14 @@ def _shot_b(sc: Scene, s: dict, lib: Library, cover, t_cut: float, side_right: b
     by = H - big.height + 40 if is_char else max(90, (SUB_Y - big.height) // 2 + 20)
     sc.add(El(big, bx, by, t_cut, dx=-50 if side_right else 50, dy=0, fade=0.35, role="shotb", amp=6, period=3.6))
     if s["type"] == "figure":
-        txt = _text_img(key, FONT_B, 820, 200, 100, 1, fill=GOLD, gap=1.0)
+        blk = Block(key, FONT_B, 820, 200, 100, 1, fill=GOLD, gap=1.0)
     elif s["type"] == "quote":
-        txt = _text_img(f"« {key} »", FONT_B, 820, 64, 40, 5, gap=1.18)
-    else:
-        txt = _text_img(key, FONT_B, 820, 92, 52, 4, gap=1.1)
-    ty = max(200, (SUB_Y - txt.height) // 2)
-    sc.add(El(txt, tx, ty, t_cut + 0.12, dy=30, fade=0.4, role="shotb"))
-    sc.add(El(_bar(160), tx, ty + txt.height + 16, t_cut + 0.35, dx=-30, dy=0, role="shotb"))
+        blk = Block(f"« {_auto_emph(key)} »", FONT_B, 820, 64, 40, 5, gap=1.18, big=1.2)
+    else:   # typographie cinétique : mots un à un, le mot clé plus gros et en or
+        blk = Block(_auto_emph(key), FONT_B, 820, 88, 50, 4, gap=1.08, big=1.32)
+    ty = max(200, (SUB_Y - blk.h) // 2)
+    pop = sc.add(Pop(blk, tx, ty, t_cut + 0.1, step=0.12, role="shotb"))
+    sc.add(Grow(_bar(160), tx, ty + blk.h + 16, t_cut + 0.1 + len(pop.wimgs) * 0.12 + 0.2, role="shotb"))
     return True
 
 
@@ -533,9 +756,9 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     if t == "title":
         k = sc.add(El(_pill_img(meta.get("label") or "MBOAZICK · CONSEILS", 28), X0, y, 0.15))
         y += k.img.height + 34
-        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 86, 50, 4), X0, y, 0.35))
+        ti = sc.add(Typing(Block(s["title"], FONT_B, tw, 86, 50, 4, big=1.12), X0, y, 0.35))
         y += ti.img.height + 18
-        sc.add(El(_bar(140), X0, y, 0.65, dx=-30, dy=0))
+        sc.add(Grow(_bar(140), X0, y, 0.35 + ti.block.nchars / ti.cps))
         y += 44
         if s.get("subtitle"):
             sc.add(El(_text_img(s["subtitle"], FONT_M, tw, 42, 30, 3, fill=SOFT), X0, y, 0.85))
@@ -543,12 +766,12 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     elif t == "point":
         k = sc.add(El(_pill_img("À RETENIR", 26, fill=GOLD), X0, y, 0.1))
         y += k.img.height + 30
-        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 66, 42, 3), X0, y, 0.3))
+        ti = sc.add(Pop(Block(_auto_emph(s["title"]), FONT_B, tw, 66, 42, 3, big=1.15), X0, y, 0.3))
         y += ti.img.height + 26
         sc.add(El(_text_img(s["text"], FONT_M, tw, 42, 30, 6, fill=SOFT, gap=1.24), X0, y, 0.7))
 
     elif t in ("list", "steps"):
-        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 60, 40, 2), X0, y, 0.15))
+        ti = sc.add(Typing(Block(s["title"], FONT_B, tw, 60, 40, 2, big=1.12), X0, y, 0.15, cps=32))
         y += ti.img.height + 34
         items = s["items"]
         span = max(0.6, min(duration * 0.75, v_dur * 0.9) - 0.6)
@@ -578,9 +801,9 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
             ti = _text_img(s["title"], FONT_B, cx_w, 50, 36, 2, fill=SOFT, align="center" if center else "left")
             sc.add(El(ti, X0 + (cx_w - ti.width) // 2 if center else X0, y, 0.15))
             y += ti.height + 20
-        val = _text_img(s["value"], FONT_B, cx_w, 230, 110, 1, fill=GOLD, align="center" if center else "left", gap=1.0)
-        sc.add(El(val, X0 + (cx_w - val.width) // 2 if center else X0, y, 0.45, dy=0, dx=0, fade=0.5))
-        y += val.height + 10
+        make = lambda v: _text_img(v, FONT_B, cx_w, 230, 110, 1, fill=GOLD, align="center" if center else "left", gap=1.0)  # noqa: E731
+        val = sc.add(Counter(s["value"], make, X0, y, 0.45, center_w=cx_w if center else 0))
+        y += val.img.height + 10
         lab = _text_img(s["label"], FONT_M, cx_w, 52, 34, 2, align="center" if center else "left")
         sc.add(El(lab, X0 + (cx_w - lab.width) // 2 if center else X0, y, 0.9))
 
@@ -617,7 +840,7 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     elif t == "quote":
         q = _text_img("“", FONT_B, 300, 240, 240, 1, fill=GOLD, gap=1.0)
         sc.add(El(q, X0 - 10, y - 90, 0.1, dy=0))
-        tx = sc.add(El(_text_img(s["text"], FONT_M, tw, 56, 36, 5, gap=1.24), X0, y + 120, 0.35))
+        tx = sc.add(Pop(Block(_auto_emph(s["text"]), FONT_M, tw, 56, 36, 5, gap=1.24, big=1.12), X0, y + 120, 0.35, step=0.09))
         if s.get("author"):
             sc.add(El(_text_img(f"— {s['author']}", FONT_B, tw, 36, 28, 1, fill=GOLD), X0, y + 140 + tx.img.height, 0.9))
 
@@ -625,7 +848,7 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
         lg = _logo_rgba(420)
         sc.add(El(lg, X0, 210, 0.1))
         y = 210 + lg.height + 40
-        ti = sc.add(El(_text_img(s["title"], FONT_B, 980, 72, 44, 2), X0, y, 0.35))
+        ti = sc.add(Typing(Block(s["title"], FONT_B, 980, 72, 44, 2, big=1.1), X0, y, 0.35))
         y += ti.img.height + 30
         url = s["url"]
         d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
@@ -698,7 +921,7 @@ def thumbnail(title: str, cover: Optional[Image.Image], lib: Library, fallback_i
     d = ImageDraw.Draw(c)
     lg = _logo_rgba(190)
     c.alpha_composite(lg, (56, 44))
-    f, rows = _wrap_fit(title.upper(), FONT_B, 700, 92, 50, 4)
+    f, rows = _wrap_fit(title.replace("*", "").upper(), FONT_B, 700, 92, 50, 4)
     lh = int(f.size * 1.08)
     y = 44 + lg.height + max(30, (720 - 44 - lg.height - lh * len(rows) - 60) // 2)
     for i, r in enumerate(rows):
