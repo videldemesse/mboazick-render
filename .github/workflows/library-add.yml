@@ -78,4 +78,4 @@ jobs:
         run: |
           [ -f "$RUNNER_TEMP/result.json" ] || python3 -c 'import json,os;print(json.dumps({"id":os.environ["ITEM_ID"],"ok":False,"error":"le traitement a échoué"}))' > "$RUNNER_TEMP/result.json"
           [ -n "$MBOAZICK_RENDER_SECRET" ] && curl -s -X POST -H "Content-Type: application/json" -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" \
-            --data @"$RUNNER_TEMP/result.json" "$MBOAZICK_API/render-jobs/library/result" || true
+            --data @"$RUNNER_TEMP/result.json" "$MBOAZICK_API/render-jobs/library-result" || true

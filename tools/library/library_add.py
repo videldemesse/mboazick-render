@@ -5,7 +5,7 @@ Ajout : le site a déposé l'original dans `library/_incoming/<id>.<ext>`. Ici :
 - personnage ou objet : PNG à fond transparent ; détourage rembg si l'image n'a pas de transparence ;
 - `library.json` mis à jour, original retiré de `_incoming`.
 Retrait : fichier et entrée supprimés.
-Le workflow prévient ensuite le site par /render-jobs/library/result (secret de rendu).
+Le workflow prévient ensuite le site par /render-jobs/library-result (secret de rendu).
 """
 import json
 import os
