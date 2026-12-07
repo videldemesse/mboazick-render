@@ -38,6 +38,7 @@ def _fetch(job_id, name, dest):
     return dest
 
 
+SNIPPET = 9.0          # Brand New : secondes d'extrait après l'annonce de chaque titre
 PORTRAIT_OUTRO = 9.0   # fin des portraits : la chanson seule, avec le QR code
 TRANS = 10   # images de transition entre deux scènes (1/3 s)
 SITE = os.environ.get("MBOAZICK_SITE", "https://mboazick.com")
@@ -102,14 +103,15 @@ def plan(scenes, voice_durs, cta_tail=None):
     out, t = [], 0.0
     for i, (s, vd) in enumerate(zip(scenes, voice_durs)):
         lead = 0.6 if i == 0 else LEAD
-        tail = (cta_tail or CTA_TAIL) if s["type"] == "cta" else (0.8 if i == 0 else TAIL)
+        tail = (cta_tail or CTA_TAIL) if s["type"] == "cta" else \
+            float(s.get("snippet") or SNIPPET) if s["type"] == "track" else (0.8 if i == 0 else TAIL)
         dur = lead + vd + tail
         out.append({"start": t, "dur": dur, "v_start": lead, "v_dur": vd})
         t += dur
     return out, t
 
 
-def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None):
+def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None, scene_tracks=None):
     scenes = job["scenes"]
     vd = [max(0.8, duration_of(ffmpeg, v)) if v else max(1.5, len(s.get("voice") or "") / 15.0) for s, v in zip(scenes, voices)]
     portrait = job.get("kind") == "portrait"
@@ -120,7 +122,8 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None
             cover = Image.open(io.BytesIO(cover_bytes)).convert("RGB")
         except Exception:  # noqa: BLE001
             cover = None
-    meta = {"kicker": "PORTRAIT MBOAZICK", "label": "PORTRAIT MBOAZICK"} if portrait else \
+    meta = {"kicker": "BRAND NEW MBOAZICK", "label": "BRAND NEW · LES SORTIES"} if job.get("kind") == "brandnew" else \
+        {"kicker": "PORTRAIT MBOAZICK", "label": "PORTRAIT MBOAZICK"} if portrait else \
         {"kicker": f"BLOG · {job.get('category') or 'Conseils'}".upper(), "label": "MBOAZICK · GUIDE" if job.get("category") == "Guides" else "MBOAZICK · CONSEILS"}
 
     # ---- image : rendu image par image, envoyé à ffmpeg
@@ -184,8 +187,31 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None
         mus.append("[mf]")
         idx += 1
         fond = jingle = None
+    scene_tracks = scene_tracks or {}
+    if scene_tracks:   # Brand New : l'extrait de chaque titre, sous l'annonce puis seul
+        from content_video.highlight import best_start
+        for i, path in sorted(scene_tracks.items()):
+            tm = timing[i]
+            d = tm["dur"] + 0.6
+            try:
+                st = best_start(ffmpeg, path, d) or 0.0
+            except Exception:  # noqa: BLE001
+                st = 20.0
+            v_end = tm["v_start"] + tm["v_dur"]
+            ms = int(tm["start"] * 1000)
+            ins += ["-ss", f"{st:.2f}", "-i", path]
+            graph += (f";[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=duration={d:.2f},"
+                      f"volume='if(lt(t,{v_end:.2f}),0.18,min(1.0,0.18+(t-{v_end:.2f})*1.6))':eval=frame,"
+                      f"afade=t=in:st=0:d=0.4,afade=t=out:st={max(0.0, d - 1.1):.2f}:d=1.1,adelay={ms}|{ms},"
+                      f"apad,atrim=duration={total:.2f}[t{i}]")
+            mus.append(f"[t{i}]")
+            idx += 1
+        first = min(scene_tracks)
+        cta_fond_end = timing[first]["start"] + 0.5
+    else:
+        cta_fond_end = None
     if fond and os.path.exists(fond):
-        end = min(total, cta_start + 0.8)
+        end = min(total, cta_fond_end if cta_fond_end else cta_start + 0.8)
         ins += ["-stream_loop", "-1", "-i", fond]
         graph += (f";[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,atrim=duration={end:.2f},volume=0.20,"
                   f"afade=t=in:st=0:d=1.2,afade=t=out:st={max(0.0, end - 1.6):.2f}:d=1.6,apad,atrim=duration={total:.2f}[mf]")
@@ -219,8 +245,18 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None
     return total, cover
 
 
-def make(job, voices, cover_bytes, ffmpeg, out_root, photos=None, track=None):
+def make(job, voices, cover_bytes, ffmpeg, out_root, photos=None, track=None, scene_tracks=None):
     lib = R.Library(LIB_DIR)
+    if photos and job.get("kind") == "brandnew":   # miniature : mosaïque des pochettes
+        covers = [photos[k] for k in sorted(photos, key=lambda k: int(k.rsplit("-", 1)[1])) if k.startswith("bn-cover-")][:4]
+        if covers:
+            n = 2 if len(covers) >= 4 else 1
+            mos = Image.new("RGB", (1000, 1000))
+            for i, c in enumerate(covers[:n * n]):
+                mos.paste(c.convert("RGB").resize((1000 // n, 1000 // n)), ((i % n) * (1000 // n), (i // n) * (1000 // n)))
+            buf = io.BytesIO()
+            mos.save(buf, "JPEG", quality=92)
+            cover_bytes = buf.getvalue()
     if photos:
         lib.add_photos(photos)
         if not cover_bytes:   # miniature des portraits : la première photo
@@ -232,7 +268,7 @@ def make(job, voices, cover_bytes, ffmpeg, out_root, photos=None, track=None):
     os.makedirs(dest, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         mp4 = os.path.join(dest, "video.mp4")
-        total, cover = render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, mp4, track=track)
+        total, cover = render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, mp4, track=track, scene_tracks=scene_tracks)
     first_img = next((s.get("image") for s in job["scenes"] if lib.kind(s.get("image") or "") == "personnage"), None)
     R.thumbnail(job.get("thumb_title") or job["title"], cover, lib, first_img).save(os.path.join(dest, "miniature.jpg"), quality=88)
     info = {"id": job["id"], "title": job["title"], "description": job.get("description") or "", "tags": job.get("tags") or [],
@@ -320,18 +356,24 @@ def run():
                 if "cover" in (job.get("files") or []):
                     cp = _fetch(job["id"], "cover", os.path.join(tmp, "cover"))
                     cover = open(cp, "rb").read() if cp else None
-                photos, track = {}, None
+                photos, track, scene_tracks = {}, None, {}
                 for name in job.get("files") or []:
-                    if name.startswith("photo"):
+                    if name.startswith("bn-track-"):   # Brand New : extrait de la scène N
+                        tp = _fetch(job["id"], name, os.path.join(tmp, name))
+                        if tp:
+                            scene_tracks[int(name.rsplit("-", 1)[1])] = tp
+                        continue
+                    if name.startswith("photo") or name.startswith("bn-cover-"):
                         pp = _fetch(job["id"], name, os.path.join(tmp, name))
                         try:
-                            photos[name.replace("-", "")] = Image.open(pp).convert("RGB") if pp else None
+                            photos[name if name.startswith("bn-") else name.replace("-", "")] = \
+                                Image.open(pp).convert("RGB") if pp else None
                         except Exception:  # noqa: BLE001
                             pass
                 photos = {k: v for k, v in photos.items() if v is not None}
                 if "track" in (job.get("files") or []):
                     track = _fetch(job["id"], "track", os.path.join(tmp, "track"))
-                info = make(job, voices, cover, ffmpeg, OUT_DIR, photos=photos, track=track)
+                info = make(job, voices, cover, ffmpeg, OUT_DIR, photos=photos, track=track, scene_tracks=scene_tracks)
             done.append({"id": job["id"], "folder": job["folder"], "duration": info["duration"], "size": info["size"]})
         except Exception as ex:  # noqa: BLE001
             print("échec :", ex)

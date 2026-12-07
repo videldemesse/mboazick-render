@@ -603,14 +603,14 @@ class Sub:
         return im
 
 
-def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float):
+def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float, hold: bool = True):
     """Sous-titres calés au prorata des caractères sur la durée de la voix de la scène."""
     chunks = _chunks(voice_text)
     total = sum(len(c) for c in chunks) or 1
     t = v_start
     for i, c in enumerate(chunks):
         d = v_dur * len(c) / total
-        end = t + d if i < len(chunks) - 1 else max(t + d, sc.duration - 0.15)
+        end = t + d if i < len(chunks) - 1 else (max(t + d, sc.duration - 0.15) if hold else t + d + 0.4)
         sc.subs.append((t, end, Sub(c, d)))
         t += d
 
@@ -873,6 +873,59 @@ def _bg_for(s: dict, lib: Library) -> tuple:
     return _base_bg(), False
 
 
+class Equalizer(El):
+    """Barres d'égaliseur animées (la musique joue)."""
+    __slots__ = ("n", "bw", "bh", "seed")
+
+    def __init__(self, x, y, t0, n=24, bw=12, bh=90, role="text", seed=0):
+        super().__init__(Image.new("RGBA", (n * (bw + 6), bh), (0, 0, 0, 0)), x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.n, self.bw, self.bh, self.seed = n, bw, bh, seed
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        im = Image.new("RGBA", self.img.size, (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        k = min(1.0, (t - self.t0) / 0.5)
+        for i in range(self.n):
+            v = 0.5 + 0.5 * math.sin(t * (5.0 + (i * 7 + self.seed) % 5) + i * 1.7) * math.sin(t * 2.3 + i * 0.6 + self.seed)
+            h = max(6, int(self.bh * k * (0.25 + 0.75 * abs(v))))
+            x = i * (self.bw + 6)
+            d.rounded_rectangle((x, self.bh - h, x + self.bw, self.bh), 4, fill=GOLD if i % 3 else GREEN)
+        return im, self.x, self.y
+
+    def settled(self, t):
+        return False
+
+
+def _track_scene(sc: Scene, s: dict, lib: "Library", idx: int, v_start: float, v_dur: float):
+    """Une nouveauté : grande pochette, numéro, artiste en très grand, titre en italique, égaliseur."""
+    cov = lib.image(s.get("image") or "")
+    side = 640
+    left = idx % 2 == 1   # pochette à gauche une fois sur deux
+    cx = 150 if left else W - 150 - side
+    if cov is not None:
+        card = _shadow(_cover_card(cov, side, side, radius=28, ring=6), 30, 170)
+        sc.add(Punch(card, cx - 60, 200 - 60, 0.15, dur=0.4, role="visual"))
+    tx = cx + side + 90 if left else 120
+    tw_ = W - 120 - tx if left else cx - 90 - tx
+    y = 230
+    lead = _tracked(f"BRAND NEW · N° {s.get('rank') or idx}", 34, GREEN)
+    sc.add(El(lead, tx, y, 0.2, dx=-60, dy=0, fade=0.35))
+    sc.add(Grow(_bar(110, 6), tx, y + lead.height + 2, 0.35))
+    y += lead.height + 26
+    art = _fit_line(s.get("artist") or "", FONT_D, tw_, 170, 64, GOLD, upper=True)
+    sc.add(Punch(art, tx, y, 0.45))
+    y += art.height + 16
+    ttl = Block(f"« {s.get('title') or ''} »", FONT_I, tw_, 64, 36, 2, gap=1.1)
+    sc.add(El(ttl.render(), tx, y, 0.8, dy=36, fade=0.45))
+    y += ttl.h + 24
+    if s.get("genre"):
+        sc.add(El(_pill_img(s["genre"][:28], 28, fill=(255, 255, 255, 28), color=WHITE), tx, y, 1.0, dx=-30, dy=0))
+        y += 80
+    sc.add(Equalizer(tx, max(y + 10, 700), v_start + v_dur, n=min(30, max(12, tw_ // 18)), role="text", seed=idx * 3))
+
+
 def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_dur: float,
                 lib: Library, cover: Optional[Image.Image], meta: dict, screens: Optional[dict] = None) -> Scene:
     bg, decor = _bg_for(s, lib)
@@ -882,6 +935,10 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     sc.add(El(chrome.crop(chrome.getbbox() or (0, 0, 1, 1)), *(chrome.getbbox() or (0, 0))[:2], 0, dy=0,
               fade=0.0 if idx else 0.5, role="chrome"))
     t = s["type"]
+    if t == "track":   # Brand New : pochette, artiste, titre, égaliseur, pendant que l'extrait joue
+        _track_scene(sc, s, lib, idx, v_start, v_dur)
+        add_subtitles(sc, s.get("voice") or "", v_start, v_dur, hold=False)   # l'extrait joue ensuite sans sous-titre
+        return sc
     right = _visual(sc, s, lib, cover, screens or {}) if t not in ("compare", "cta") and not decor else False
     tw = TEXT_W_IMG if right else TEXT_W_FULL
     y = 230
@@ -992,7 +1049,7 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
         sc.add(El(_pill_img(url, size, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
         y += 110
         sc.add(El(_pill_img("Abonne-toi à MBOAZICK", 32, fill=(255, 255, 255, 30), color=WHITE), X0, y, 1.0))
-        qr = qr_card(s["url"], 400, "Scanne pour écouter" if "/artistes/" in s["url"] else "Scanne pour lire l'article")
+        qr = qr_card(s["url"], 400, "Scanne pour écouter" if ("/artistes/" in s["url"] or "/playlists/" in s["url"]) else "Scanne pour lire l'article")
         if qr is not None:
             sc.add(El(_shadow(qr, 24, 140), 1340 - 48, 230 - 48, 0.5, dx=40, dy=0, fade=0.6))
     else:   # type inconnu : texte seul
