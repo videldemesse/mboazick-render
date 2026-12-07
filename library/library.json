@@ -1,565 +1,581 @@
 {
- "version": 1,
- "updated": "2026-12-06",
- "items": [
-  {
-   "id": "junior_face",
-   "file": "junior_face.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "présentation",
-    "accueil",
-    "neutre"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_micro",
-   "file": "junior_micro.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "chanter",
-    "micro",
-    "enregistrer",
-    "voix"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_reflechit",
-   "file": "junior_reflechit.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "réfléchir",
-    "question",
-    "doute",
-    "choix"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_telephone",
-   "file": "junior_telephone.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "téléphone",
-    "application",
-    "montrer",
-    "mobile"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_studio",
-   "file": "junior_studio.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "studio",
-    "casque",
-    "écouter",
-    "mixage"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_pouce",
-   "file": "junior_pouce.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "réussite",
-    "validation",
-    "bon conseil",
-    "oui"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_decu",
-   "file": "junior_decu.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "échec",
-    "déception",
-    "erreur",
-    "pas de vues"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_surpris",
-   "file": "junior_surpris.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "surprise",
-    "bonne nouvelle",
-    "résultat"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_carnet",
-   "file": "junior_carnet.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "écrire",
-    "paroles",
-    "idée",
-    "planifier"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "junior_poignee",
-   "file": "junior_poignee.png",
-   "kind": "personnage",
-   "tags": [
-    "junior",
-    "accord",
-    "contrat",
-    "partenariat",
-    "rencontre"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "gauche"
-  },
-  {
-   "id": "perso_beatmaker",
-   "file": "perso_beatmaker.png",
-   "kind": "personnage",
-   "tags": [
-    "beatmaker",
-    "beat",
-    "instrumental",
-    "production"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "perso_fans",
-   "file": "perso_fans.png",
-   "kind": "personnage",
-   "tags": [
-    "fans",
-    "public",
-    "soutien",
-    "téléphones",
-    "communauté"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "perso_public",
-   "file": "perso_public.png",
-   "kind": "personnage",
-   "tags": [
-    "public",
-    "concert",
-    "foule",
-    "scène"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "dos"
-  },
-  {
-   "id": "perso_manager",
-   "file": "perso_manager.png",
-   "kind": "personnage",
-   "tags": [
-    "manager",
-    "négociation",
-    "carrière",
-    "téléphone"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "perso_productrice",
-   "file": "perso_productrice.png",
-   "kind": "personnage",
-   "tags": [
-    "productrice",
-    "label",
-    "professionnelle",
-    "décision"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "perso_animateur_radio",
-   "file": "perso_animateur_radio.png",
-   "kind": "personnage",
-   "tags": [
-    "radio",
-    "interview",
-    "média",
-    "promotion"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "perso_videaste",
-   "file": "perso_videaste.png",
-   "kind": "personnage",
-   "tags": [
-    "vidéo",
-    "clip",
-    "tournage",
-    "caméra"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "droite"
-  },
-  {
-   "id": "perso_chanteuse",
-   "file": "perso_chanteuse.png",
-   "kind": "personnage",
-   "tags": [
-    "chanteuse",
-    "artiste",
-    "scène",
-    "performance"
-   ],
-   "width": 1024,
-   "height": 1536,
-   "side": "face"
-  },
-  {
-   "id": "objet_micro",
-   "file": "objet_micro.png",
-   "kind": "objet",
-   "tags": [
-    "micro",
-    "studio",
-    "enregistrement"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_casque",
-   "file": "objet_casque.png",
-   "kind": "objet",
-   "tags": [
-    "casque",
-    "écoute",
-    "mixage"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_telephone",
-   "file": "objet_telephone.png",
-   "kind": "objet",
-   "tags": [
-    "téléphone",
-    "application",
-    "mobile"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_ordinateur",
-   "file": "objet_ordinateur.png",
-   "kind": "objet",
-   "tags": [
-    "ordinateur",
-    "travail",
-    "en ligne"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_contrat",
-   "file": "objet_contrat.png",
-   "kind": "objet",
-   "tags": [
-    "contrat",
-    "droits",
-    "juridique",
-    "signature"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_signature",
-   "file": "objet_signature.png",
-   "kind": "objet",
-   "tags": [
-    "signer",
-    "contrat",
-    "accord"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_billets",
-   "file": "objet_billets.png",
-   "kind": "objet",
-   "tags": [
-    "argent",
-    "revenus",
-    "paiement"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_mobile_money",
-   "file": "objet_mobile_money.png",
-   "kind": "objet",
-   "tags": [
-    "mobile money",
-    "paiement",
-    "revenus",
-    "croissance"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_calendrier",
-   "file": "objet_calendrier.png",
-   "kind": "objet",
-   "tags": [
-    "date",
-    "sortie",
-    "planning",
-    "échéance"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_horloge",
-   "file": "objet_horloge.png",
-   "kind": "objet",
-   "tags": [
-    "temps",
-    "délai",
-    "régularité"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_trophee",
-   "file": "objet_trophee.png",
-   "kind": "objet",
-   "tags": [
-    "concours",
-    "victoire",
-    "talent",
-    "récompense"
-   ],
-   "width": 1024,
-   "height": 1536
-  },
-  {
-   "id": "objet_pochette",
-   "file": "objet_pochette.png",
-   "kind": "objet",
-   "tags": [
-    "pochette",
-    "single",
-    "album",
-    "sortie"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_enceinte",
-   "file": "objet_enceinte.png",
-   "kind": "objet",
-   "tags": [
-    "son",
-    "mixage",
-    "qualité audio"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_camera",
-   "file": "objet_camera.png",
-   "kind": "objet",
-   "tags": [
-    "vidéo",
-    "clip",
-    "tournage"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_valise",
-   "file": "objet_valise.png",
-   "kind": "objet",
-   "tags": [
-    "voyage",
-    "tournée",
-    "distribution",
-    "international"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "objet_ampoule",
-   "file": "objet_ampoule.png",
-   "kind": "objet",
-   "tags": [
-    "idée",
-    "conseil",
-    "astuce"
-   ],
-   "width": 1254,
-   "height": 1254
-  },
-  {
-   "id": "decor_studio",
-   "file": "decor_studio.jpg",
-   "kind": "decor",
-   "tags": [
-    "studio",
-    "enregistrement",
-    "mixage"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_scene",
-   "file": "decor_scene.jpg",
-   "kind": "decor",
-   "tags": [
-    "scène",
-    "concert",
-    "spectacle"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_rue_douala",
-   "file": "decor_rue_douala.jpg",
-   "kind": "decor",
-   "tags": [
-    "ville",
-    "rue",
-    "Douala",
-    "quotidien"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_chambre",
-   "file": "decor_chambre.jpg",
-   "kind": "decor",
-   "tags": [
-    "chambre",
-    "maison",
-    "débuts",
-    "écriture"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_bureau_label",
-   "file": "decor_bureau_label.jpg",
-   "kind": "decor",
-   "tags": [
-    "label",
-    "bureau",
-    "rendez-vous",
-    "contrat"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_radio",
-   "file": "decor_radio.jpg",
-   "kind": "decor",
-   "tags": [
-    "radio",
-    "interview",
-    "média"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_repetition",
-   "file": "decor_repetition.jpg",
-   "kind": "decor",
-   "tags": [
-    "répétition",
-    "musiciens",
-    "travail"
-   ],
-   "width": 1920,
-   "height": 1080
-  },
-  {
-   "id": "decor_coucher_soleil",
-   "file": "decor_coucher_soleil.jpg",
-   "kind": "decor",
-   "tags": [
-    "ville",
-    "soir",
-    "ambition",
-    "avenir"
-   ],
-   "width": 1920,
-   "height": 1080
-  }
- ]
+  "version": 1,
+  "updated": "2026-12-06",
+  "items": [
+    {
+      "id": "junior_face",
+      "file": "junior_face.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "présentation",
+        "accueil",
+        "neutre"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_micro",
+      "file": "junior_micro.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "chanter",
+        "micro",
+        "enregistrer",
+        "voix"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_reflechit",
+      "file": "junior_reflechit.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "réfléchir",
+        "question",
+        "doute",
+        "choix"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_telephone",
+      "file": "junior_telephone.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "téléphone",
+        "application",
+        "montrer",
+        "mobile"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_studio",
+      "file": "junior_studio.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "studio",
+        "casque",
+        "écouter",
+        "mixage"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_pouce",
+      "file": "junior_pouce.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "réussite",
+        "validation",
+        "bon conseil",
+        "oui"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_decu",
+      "file": "junior_decu.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "échec",
+        "déception",
+        "erreur",
+        "pas de vues"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_surpris",
+      "file": "junior_surpris.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "surprise",
+        "bonne nouvelle",
+        "résultat"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_carnet",
+      "file": "junior_carnet.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "écrire",
+        "paroles",
+        "idée",
+        "planifier"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "junior_poignee",
+      "file": "junior_poignee.png",
+      "kind": "personnage",
+      "tags": [
+        "junior",
+        "accord",
+        "contrat",
+        "partenariat",
+        "rencontre"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "gauche"
+    },
+    {
+      "id": "perso_beatmaker",
+      "file": "perso_beatmaker.png",
+      "kind": "personnage",
+      "tags": [
+        "beatmaker",
+        "beat",
+        "instrumental",
+        "production"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "perso_fans",
+      "file": "perso_fans.png",
+      "kind": "personnage",
+      "tags": [
+        "fans",
+        "public",
+        "soutien",
+        "téléphones",
+        "communauté"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "perso_public",
+      "file": "perso_public.png",
+      "kind": "personnage",
+      "tags": [
+        "public",
+        "concert",
+        "foule",
+        "scène"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "dos"
+    },
+    {
+      "id": "perso_manager",
+      "file": "perso_manager.png",
+      "kind": "personnage",
+      "tags": [
+        "manager",
+        "négociation",
+        "carrière",
+        "téléphone"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "perso_productrice",
+      "file": "perso_productrice.png",
+      "kind": "personnage",
+      "tags": [
+        "productrice",
+        "label",
+        "professionnelle",
+        "décision"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "perso_animateur_radio",
+      "file": "perso_animateur_radio.png",
+      "kind": "personnage",
+      "tags": [
+        "radio",
+        "interview",
+        "média",
+        "promotion"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "perso_videaste",
+      "file": "perso_videaste.png",
+      "kind": "personnage",
+      "tags": [
+        "vidéo",
+        "clip",
+        "tournage",
+        "caméra"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "droite"
+    },
+    {
+      "id": "perso_chanteuse",
+      "file": "perso_chanteuse.png",
+      "kind": "personnage",
+      "tags": [
+        "chanteuse",
+        "artiste",
+        "scène",
+        "performance"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "side": "face"
+    },
+    {
+      "id": "objet_micro",
+      "file": "objet_micro.png",
+      "kind": "objet",
+      "tags": [
+        "micro",
+        "studio",
+        "enregistrement"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_casque",
+      "file": "objet_casque.png",
+      "kind": "objet",
+      "tags": [
+        "casque",
+        "écoute",
+        "mixage"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_telephone",
+      "file": "objet_telephone.png",
+      "kind": "objet",
+      "tags": [
+        "téléphone",
+        "application",
+        "mobile"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_ordinateur",
+      "file": "objet_ordinateur.png",
+      "kind": "objet",
+      "tags": [
+        "ordinateur",
+        "travail",
+        "en ligne"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_contrat",
+      "file": "objet_contrat.png",
+      "kind": "objet",
+      "tags": [
+        "contrat",
+        "droits",
+        "juridique",
+        "signature"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_signature",
+      "file": "objet_signature.png",
+      "kind": "objet",
+      "tags": [
+        "signer",
+        "contrat",
+        "accord"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_billets",
+      "file": "objet_billets.png",
+      "kind": "objet",
+      "tags": [
+        "argent",
+        "revenus",
+        "paiement"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_mobile_money",
+      "file": "objet_mobile_money.png",
+      "kind": "objet",
+      "tags": [
+        "mobile money",
+        "paiement",
+        "revenus",
+        "croissance"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_calendrier",
+      "file": "objet_calendrier.png",
+      "kind": "objet",
+      "tags": [
+        "date",
+        "sortie",
+        "planning",
+        "échéance"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_horloge",
+      "file": "objet_horloge.png",
+      "kind": "objet",
+      "tags": [
+        "temps",
+        "délai",
+        "régularité"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_trophee",
+      "file": "objet_trophee.png",
+      "kind": "objet",
+      "tags": [
+        "concours",
+        "victoire",
+        "talent",
+        "récompense"
+      ],
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "id": "objet_pochette",
+      "file": "objet_pochette.png",
+      "kind": "objet",
+      "tags": [
+        "pochette",
+        "single",
+        "album",
+        "sortie"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_enceinte",
+      "file": "objet_enceinte.png",
+      "kind": "objet",
+      "tags": [
+        "son",
+        "mixage",
+        "qualité audio"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_camera",
+      "file": "objet_camera.png",
+      "kind": "objet",
+      "tags": [
+        "vidéo",
+        "clip",
+        "tournage"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_valise",
+      "file": "objet_valise.png",
+      "kind": "objet",
+      "tags": [
+        "voyage",
+        "tournée",
+        "distribution",
+        "international"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "objet_ampoule",
+      "file": "objet_ampoule.png",
+      "kind": "objet",
+      "tags": [
+        "idée",
+        "conseil",
+        "astuce"
+      ],
+      "width": 1254,
+      "height": 1254
+    },
+    {
+      "id": "decor_studio",
+      "file": "decor_studio.jpg",
+      "kind": "decor",
+      "tags": [
+        "studio",
+        "enregistrement",
+        "mixage"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_scene",
+      "file": "decor_scene.jpg",
+      "kind": "decor",
+      "tags": [
+        "scène",
+        "concert",
+        "spectacle"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_rue_douala",
+      "file": "decor_rue_douala.jpg",
+      "kind": "decor",
+      "tags": [
+        "ville",
+        "rue",
+        "Douala",
+        "quotidien"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_chambre",
+      "file": "decor_chambre.jpg",
+      "kind": "decor",
+      "tags": [
+        "chambre",
+        "maison",
+        "débuts",
+        "écriture"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_bureau_label",
+      "file": "decor_bureau_label.jpg",
+      "kind": "decor",
+      "tags": [
+        "label",
+        "bureau",
+        "rendez-vous",
+        "contrat"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_radio",
+      "file": "decor_radio.jpg",
+      "kind": "decor",
+      "tags": [
+        "radio",
+        "interview",
+        "média"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_repetition",
+      "file": "decor_repetition.jpg",
+      "kind": "decor",
+      "tags": [
+        "répétition",
+        "musiciens",
+        "travail"
+      ],
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "decor_coucher_soleil",
+      "file": "decor_coucher_soleil.jpg",
+      "kind": "decor",
+      "tags": [
+        "ville",
+        "soir",
+        "ambition",
+        "avenir"
+      ],
+      "width": 1920,
+      "height": 1080
+    }
+  ],
+  "music": [
+    {
+      "id": "fond_mboazick",
+      "file": "musique/fond_mboazick.mp3",
+      "role": "fond",
+      "duration": 178.4,
+      "note": "instrumental libre de droits, baissé sous la voix"
+    },
+    {
+      "id": "jingle_mboazick",
+      "file": "musique/jingle_mboazick.mp3",
+      "role": "final",
+      "duration": 37.6,
+      "note": "jingle sur la scène finale"
+    }
+  ]
 }
