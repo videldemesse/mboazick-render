@@ -23,6 +23,20 @@ from content_video import talent_kit_render as K
 from content_video.lyrics_render import _logo_rgba
 from content_video.render import FONT_B, FONT_M, _font
 
+FONT_D = os.path.join(os.path.dirname(FONT_B), "Anton-Regular.ttf")          # gros titres condensés
+FONT_I = os.path.join(os.path.dirname(FONT_B), "Montserrat-Italic-VF.ttf")   # sous-titres en italique
+
+
+@lru_cache(maxsize=64)
+def _font_i(size: int):
+    f = _font(FONT_I, size)
+    try:
+        f.set_variation_by_name("SemiBold Italic")
+    except Exception:  # noqa: BLE001
+        pass
+    return f
+
+
 W, H = 1920, 1080
 FPS = 30
 WHITE = (255, 255, 255, 255)
@@ -110,6 +124,10 @@ def _auto_emph(text: str) -> str:
     return re.sub(rf"(?<![\wÀ-ÿ]){re.escape(best)}(?![\wÀ-ÿ])", f"*{best}*", text, count=1)
 
 
+def _gfont(path, size):
+    return _font_i(size) if path == FONT_I else _font(path, size)
+
+
 class Block:
     """Bloc de texte mis en page : chaque mot a sa police, sa couleur et sa place (pour les animations)."""
 
@@ -118,7 +136,7 @@ class Block:
         toks = _emph_tokens(text)
         d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
         while True:
-            f, fe = _font(path, size), _font(path, int(size * big))
+            f, fe = _gfont(path, size), _gfont(path, int(size * big))
             sp = d.textlength(" ", font=f)
             rows, cur, cw = [], [], 0.0
             for w, e in toks:
@@ -278,8 +296,11 @@ def _contain(im: Image.Image, box_w: int, box_h: int) -> Image.Image:
     return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
 
 
-def _cover_card(im: Image.Image, w: int, h: int, radius=34, ring=6) -> Image.Image:
-    """Couverture de l'article : recadrée, coins arrondis, liseré or."""
+def _cover_card(im: Image.Image, w: int, h: int, radius=34, ring=6, whole=False) -> Image.Image:
+    """Image en carte : coins arrondis, liseré or. `whole` : l'image entière, jamais recadrée (couverture avec texte)."""
+    if whole:
+        s_ = min((w - 2 * ring) / im.width, (h - 2 * ring) / im.height)
+        w, h = int(im.width * s_) + 2 * ring, int(im.height * s_) + 2 * ring
     im = ImageOps.fit(im.convert("RGB"), (w - 2 * ring, h - 2 * ring), Image.LANCZOS)
     card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(card)
@@ -631,10 +652,11 @@ def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], scre
         sc.add(El(card, bx0 + (bw - cw) // 2 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6, role="visual",
                   amp=5, period=5.0))
         return True
-    if img_id == "cover" and cover is not None:
-        cw, ch = bw, int(bw * 0.72)
-        card = _shadow(_cover_card(cover, cw, ch))
-        sc.add(El(card, bx0 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6, role="visual", amp=5, period=5.0))
+    if img_id == "cover" and cover is not None:   # couverture entière (son texte reste lisible), dans la colonne de droite
+        card = _cover_card(cover, bw, bh - 60, whole=True)
+        cw, ch = card.size
+        sc.add(El(_shadow(card), bx0 + (bw - cw) // 2 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6,
+                  role="visual", amp=5, period=5.0))
         return True
     if img_id and lib.kind(img_id) in ("personnage", "objet"):
         im = lib.image(img_id)
@@ -658,7 +680,7 @@ def _closeup(s: dict, lib: Library, cover: Optional[Image.Image]) -> Optional[Im
     """Gros plan du second plan : buste du personnage, objet en grand, ou couverture."""
     img_id = s.get("image")
     if img_id == "cover" and cover is not None:
-        return _shadow(_cover_card(cover, 900, 620), 26, 150)
+        return _shadow(_cover_card(cover, 1500, 800, whole=True), 26, 150)
     kind = lib.kind(img_id or "")
     if kind == "photo":
         ph = lib.image(img_id)
@@ -677,8 +699,106 @@ def _closeup(s: dict, lib: Library, cover: Optional[Image.Image]) -> Optional[Im
     return _shadow(im, 26, 130)
 
 
+def _split_key(text: str) -> tuple:
+    """(avant, mot clé, après) : le mot clé est celui en *astérisques* (sinon le plus long)."""
+    toks = _emph_tokens(_auto_emph(text))
+    idx = [i for i, (_w, e) in enumerate(toks) if e]
+    if not idx:
+        return "", " ".join(w for w, _e in toks), ""
+    a, b = idx[0], idx[-1] + 1
+    return (" ".join(w for w, _e in toks[:a]), " ".join(w for w, _e in toks[a:b]), " ".join(w for w, _e in toks[b:]))
+
+
+def _tracked(text: str, size: int, fill, track: int = 5) -> Image.Image:
+    """Petite ligne en capitales espacées (Poppins Medium)."""
+    f = _font(FONT_M, size)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    w = int(sum(d0.textlength(ch, font=f) + track for ch in text)) + 4
+    im = Image.new("RGBA", (max(w, 1), int(size * 1.4)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    x = 0.0
+    for ch in text:
+        d.text((x, 0), ch, font=f, fill=fill)
+        x += d.textlength(ch, font=f) + track
+    return im
+
+
+def _fit_line(text: str, path_or_font, max_w: int, size: int, minimum: int, fill, upper=False) -> Image.Image:
+    """Une ligne à la plus grande taille qui tient dans max_w."""
+    t = text.upper() if upper else text
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    while True:
+        f = path_or_font(size) if callable(path_or_font) else _font(path_or_font, size)
+        if d0.textlength(t, font=f) <= max_w or size <= minimum:
+            break
+        size -= 4
+    l, tp, r, b = f.getbbox(t)
+    im = Image.new("RGBA", (int(r - l) + 10, int(b - tp) + 10), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((5 - l, 5 - tp), t, font=f, fill=fill)
+    return im
+
+
+class Punch(El):
+    """Mot clé qui arrive en « coup de poing » : très grand puis se pose, avec fondu."""
+    __slots__ = ("dur",)
+
+    def __init__(self, img, x, y, t0, dur=0.32, role="text"):
+        super().__init__(img, x, y, t0, dx=0, dy=0, fade=0.0, role=role)
+        self.dur = dur
+
+    def at(self, t):
+        if t < self.t0 or (self.t1 is not None and t >= self.t1):
+            return None
+        k = min(1.0, (t - self.t0) / self.dur)
+        if k >= 1:
+            return self.img, self.x, self.y
+        e = 1 - (1 - k) ** 3
+        z = 1.0 + 0.7 * (1 - e)
+        im = self.img.resize((max(1, int(self.img.width * z)), max(1, int(self.img.height * z))), Image.BILINEAR)
+        im.putalpha(im.getchannel("A").point(lambda v, e=e: int(v * e)))
+        return im, self.x - (im.width - self.img.width) // 2, self.y - (im.height - self.img.height) // 2
+
+    def settled(self, t):
+        return t >= self.t0 + self.dur
+
+
+def kinetic_stack(sc: Scene, text: str, x: int, y: int, max_w: int, t0: float, role="text", right=False,
+                  key_size=190, key_max_h=None) -> int:
+    """Typographie cinétique en escalier : petite ligne en capitales espacées, mot clé géant (Anton, or),
+    fin de phrase en italique. Chaque ligne a sa police, sa taille, sa position et son entrée. Renvoie la hauteur."""
+    lead, key, tail = _split_key(text)
+    lines = []
+    if lead:
+        im = _tracked(lead.upper(), 40, SOFT)
+        if im.width > max_w:
+            im = _fit_line(lead, FONT_M, max_w, 40, 26, SOFT, upper=True)
+        lines.append(("lead", im))
+    kim = _fit_line(key, FONT_D, max_w, key_size, 70, GOLD, upper=True)
+    if key_max_h and kim.height > key_max_h:
+        kim = kim.resize((int(kim.width * key_max_h / kim.height), key_max_h), Image.LANCZOS)
+    lines.append(("key", kim))
+    if tail:
+        lines.append(("tail", Block(tail, FONT_I, max_w - 90, 60, 34, 2, gap=1.1).render()))
+    yy, steps = y, [0, 40, 90]
+    for i, (kind, im) in enumerate(lines):
+        off = steps[min(i, 2)] if kind != "key" else steps[min(i, 2)] // 2
+        lx = (x + max_w - im.width - off) if right else (x + off)
+        if kind == "lead":
+            sc.add(El(im, lx, yy, t0, dx=-70 if not right else 70, dy=0, fade=0.4, role=role))
+            sc.add(Grow(_bar(90, 6), lx, yy + im.height + 2, t0 + 0.15, role=role))
+            yy += im.height + 14
+        elif kind == "key":
+            sc.add(Punch(im, lx, yy, t0 + 0.3, role=role))
+            yy += im.height + 8
+        else:
+            sc.add(El(im, lx, yy, t0 + 0.65, dx=0, dy=40, fade=0.45, role=role))
+            yy += im.height
+    return yy - y
+
+
 def _shot_b(sc: Scene, s: dict, lib: Library, cover, t_cut: float, side_right: bool) -> bool:
-    """Second plan au milieu de la scène : gros plan de l'image de l'autre côté + mot clé en grand."""
+    """Second plan au milieu de la scène : gros plan de l'image d'un côté, typographie cinétique de l'autre.
+    La couverture de l'article passe seule en grand (son texte reste lisible, rien ne la recouvre)."""
     big = _closeup(s, lib, cover)
     key = {"title": s.get("title"), "point": s.get("title"), "quote": s.get("text"), "figure": s.get("value")}.get(s["type"])
     if big is None or not key:
@@ -687,22 +807,35 @@ def _shot_b(sc: Scene, s: dict, lib: Library, cover, t_cut: float, side_right: b
         if e.role in ("text", "visual"):
             e.t1 = t_cut
     sc.cuts.append(t_cut)
+    if s.get("image") == "cover":   # plan large sur la couverture entière, centrée
+        sc.add(El(big, (W - big.width) // 2, max(60, (SUB_Y - 30 - big.height) // 2 + 20), t_cut, dx=0, dy=30, fade=0.4,
+                  role="shotb", amp=4, period=5.0))
+        return True
     is_char = lib.kind(s.get("image") or "") == "personnage"
+    pad = 52   # marge d'ombre autour de l'image
     if side_right:   # le gros plan va à gauche, le texte à droite
-        bx, tx = 60, 1000
+        bx = 60
+        tx = bx + big.width - pad + 60
+        tw_ = W - 100 - tx
     else:
-        bx, tx = W - big.width - 40, 120
+        bx = W - big.width - 40
+        tx = 110
+        tw_ = bx + pad - 60 - tx
     by = H - big.height + 40 if is_char else max(90, (SUB_Y - big.height) // 2 + 20)
     sc.add(El(big, bx, by, t_cut, dx=-50 if side_right else 50, dy=0, fade=0.35, role="shotb", amp=6, period=3.6))
+    tw_ = max(420, tw_)
     if s["type"] == "figure":
-        blk = Block(key, FONT_B, 820, 200, 100, 1, fill=GOLD, gap=1.0)
+        blk = Block(key, FONT_D, tw_, 230, 100, 1, fill=GOLD, gap=1.0)
+        sc.add(Punch(blk.render(), tx, max(200, (SUB_Y - blk.h) // 2), t_cut + 0.1, role="shotb"))
     elif s["type"] == "quote":
-        blk = Block(f"« {_auto_emph(key)} »", FONT_B, 820, 64, 40, 5, gap=1.18, big=1.2)
-    else:   # typographie cinétique : mots un à un, le mot clé plus gros et en or
-        blk = Block(_auto_emph(key), FONT_B, 820, 88, 50, 4, gap=1.08, big=1.32)
-    ty = max(200, (SUB_Y - blk.h) // 2)
-    pop = sc.add(Pop(blk, tx, ty, t_cut + 0.1, step=0.12, role="shotb"))
-    sc.add(Grow(_bar(160), tx, ty + blk.h + 16, t_cut + 0.1 + len(pop.wimgs) * 0.12 + 0.2, role="shotb"))
+        blk = Block(f"« {_auto_emph(key)} »", FONT_B, tw_, 64, 40, 5, gap=1.18, big=1.2)
+        ty = max(200, (SUB_Y - blk.h) // 2)
+        pop = sc.add(Pop(blk, tx, ty, t_cut + 0.1, step=0.12, role="shotb"))
+        sc.add(Grow(_bar(160), tx, ty + blk.h + 16, t_cut + 0.1 + len(pop.wimgs) * 0.12 + 0.2, role="shotb"))
+    else:   # typographie cinétique en escalier
+        h_est = 380
+        kinetic_stack(sc, key, tx, max(170, (SUB_Y - h_est) // 2), tw_, t_cut + 0.05, role="shotb", right=not side_right,
+                      key_max_h=300)
     return True
 
 
@@ -756,12 +889,10 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     if t == "title":
         k = sc.add(El(_pill_img(meta.get("label") or "MBOAZICK · CONSEILS", 28), X0, y, 0.15))
         y += k.img.height + 34
-        ti = sc.add(Typing(Block(s["title"], FONT_B, tw, 86, 50, 4, big=1.12), X0, y, 0.35))
-        y += ti.img.height + 18
-        sc.add(Grow(_bar(140), X0, y, 0.35 + ti.block.nchars / ti.cps))
-        y += 44
+        h = kinetic_stack(sc, s["title"], X0, y, tw, 0.35, key_size=170, key_max_h=260)
+        y += h + 30
         if s.get("subtitle"):
-            sc.add(El(_text_img(s["subtitle"], FONT_M, tw, 42, 30, 3, fill=SOFT), X0, y, 0.85))
+            sc.add(El(_text_img(s["subtitle"], FONT_M, tw, 40, 28, 2, fill=SOFT), X0, y, 1.2))
 
     elif t == "point":
         k = sc.add(El(_pill_img("À RETENIR", 26, fill=GOLD), X0, y, 0.1))
