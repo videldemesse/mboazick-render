@@ -1,0 +1,98 @@
+# Vidéos 16:9 tirées des articles du blog MBOAZICK, sur les machines gratuites de GitHub.
+# Déclenché par le site quand un article avec script est publié (ou « Refaire »), et 2 fois par jour en filet de sécurité.
+# Les vidéos sont rangées sur la branche `blog-videos` (8 dernières, index.json) ; le site ne reçoit que leur adresse.
+# Secret requis : MBOAZICK_RENDER_SECRET. « Run workflow » avec test=true : essai sans le site (vidéo dans les artefacts).
+name: Vidéos blog
+
+on:
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Essai sans le site"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "41 10,18 * * *"
+
+concurrency:
+  group: blog-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: Rien à faire ?
+        id: gate
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ "${{ inputs.test }}" = "true" ]; then echo "go=1" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Secret absent."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/blog-videos/pending" | python3 -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          echo "Vidéos blog en attente : $n"
+          if [ "$n" -gt 0 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          sparse-checkout: |
+            backend/content_video
+            library
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        if: steps.gate.outputs.go == '1'
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg "segno==1.6.6"
+
+      - name: Fabriquer
+        if: steps.gate.outputs.go == '1'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          LIBRARY_DIR: ${{ github.workspace }}/library
+          TEST_OUT: ${{ github.workspace }}/test-out
+          OUT_DIR: ${{ github.workspace }}/out
+        run: |
+          mkdir -p "$OUT_DIR"
+          if [ "${{ inputs.test }}" = "true" ]; then python -m content_video.blog_video_worker test
+          else python -m content_video.blog_video_worker; fi
+
+      - name: Ranger sur la branche blog-videos et prévenir le site
+        if: steps.gate.outputs.go == '1' && inputs.test != true
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f out/_jobs.json ] || [ "$(cat out/_jobs.json)" = "[]" ]; then echo "Rien à ranger."; exit 0; fi
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          set +e
+          ( git clone -q --depth 1 --branch blog-videos "$url" pub || mkdir -p pub ) \
+          && rm -rf pub/.git \
+          && python backend/content_video/blog_video_publish.py merge pub out \
+          && cd pub && git init -q && git checkout -q -b blog-videos && git add -A \
+          && git -c user.name="mboazick-render" -c user.email="render@mboazick.com" commit -q -m "Vidéos blog $(date -u +%F)" \
+          && git push -q --force "$url" blog-videos
+          rc=$?
+          sha=$(git rev-parse HEAD 2>/dev/null)
+          cd "$GITHUB_WORKSPACE"
+          if [ $rc -eq 0 ]; then PUB_SHA="$sha" python backend/content_video/blog_video_publish.py report out ok
+          else python backend/content_video/blog_video_publish.py report out "dépôt sur la branche blog-videos impossible (code $rc)"; fi
+          exit 0
+
+      - uses: actions/upload-artifact@v4
+        if: inputs.test
+        with:
+          name: test-video-blog
+          path: test-out/**

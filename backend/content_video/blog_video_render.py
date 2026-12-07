@@ -1,0 +1,509 @@
+"""Vidéos 16:9 tirées des articles du blog (1920 × 1080, 30 i/s). Pillow seul, aucune IA.
+
+Une scène = un gabarit selon son `type` (title, point, list, figure, steps, compare, quote, cta).
+Mise en page : texte à gauche, image à droite, sous-titres en bas. Apparitions en fondu avec léger déplacement ;
+léger zoom sur les décors. Chaque scène est décrite par un fond et une liste d'éléments (image RGBA, position,
+instant d'apparition) : `Scene.frame(t)` compose l'image à l'instant t.
+
+library : dossier local `library/` du dépôt de rendu (library.json + images).
+"""
+from __future__ import annotations
+
+import io
+import json
+import os
+import re
+from functools import lru_cache
+from typing import List, Optional
+
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from content_video import talent_kit_render as K
+from content_video.lyrics_render import _logo_rgba
+from content_video.render import FONT_B, FONT_M, _font
+
+W, H = 1920, 1080
+FPS = 30
+WHITE = (255, 255, 255, 255)
+SOFT = (222, 226, 224, 255)
+GREY = (160, 168, 164, 255)
+GREEN = (0, 217, 126, 255)
+GOLD = (212, 175, 55, 255)
+RED = (255, 92, 112, 255)
+INK = (8, 12, 10, 255)
+BG = (7, 11, 9)
+
+X0 = 120                          # marge gauche du texte
+TEXT_W_IMG, TEXT_W_FULL = 840, 1680
+IMG_BOX = (1060, 150, 1810, 880)  # zone image à droite
+SUB_Y = 942                       # bande des sous-titres
+
+
+# ------------------------------------------------------------------ outils
+def _clean(s: str) -> str:
+    return " ".join(str(s or "").split())
+
+
+def _wrap_fit(text, path, max_w, size, minimum, max_lines):
+    d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    return K._fit(d, _clean(text), path, max_w, size, minimum, max_lines)
+
+
+def _text_img(text, path, max_w, size, minimum, max_lines, fill=WHITE, gap=1.14, align="left"):
+    """Bloc de texte sur calque transparent, à la taille juste."""
+    f, rows = _wrap_fit(text, path, max_w, size, minimum, max_lines)
+    lh = int(f.size * gap)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    w = int(max((d0.textlength(r, font=f) for r in rows), default=1)) + 8
+    h = lh * len(rows) + int(f.size * 0.35)
+    im = Image.new("RGBA", (max(w, 1), max(h, 1)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    for i, r in enumerate(rows):
+        x = (w - d.textlength(r, font=f)) / 2 if align == "center" else 0
+        d.text((x, i * lh), r, font=f, fill=fill)
+    return im
+
+
+def _pill_img(text, size=30, fill=GREEN, color=INK, pad_x=26, pad_y=10):
+    f = _font(FONT_B, size)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    tw = d0.textlength(text, font=f)
+    h = int(f.size * 1.25) + 2 * pad_y
+    im = Image.new("RGBA", (int(tw + 2 * pad_x) + 2, h + 2), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, tw + 2 * pad_x, h), h // 2, fill=fill)
+    d.text((pad_x, pad_y - f.size * 0.05), text, font=f, fill=color)
+    return im
+
+
+def _bar(w=120, h=8, color=GOLD):
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, w - 1, h - 1), h // 2, fill=color)
+    return im
+
+
+@lru_cache(maxsize=1)
+def _base_bg() -> Image.Image:
+    """Fond sombre vert et or : lueur verte en haut à gauche, dorée en bas à droite."""
+    c = Image.new("RGB", (W, H), BG)
+    g = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(g)
+    d.ellipse((-500, -520, 1100, 640), fill=(0, 217, 126, 60))
+    d.ellipse((1150, 520, 2500, 1500), fill=(212, 175, 55, 46))
+    g = g.filter(ImageFilter.GaussianBlur(190))
+    c = c.convert("RGBA")
+    c.alpha_composite(g)
+    # grain très léger pour éviter les aplats (meilleure compression aussi)
+    return c.convert("RGB")
+
+
+@lru_cache(maxsize=1)
+def _logo(width=210) -> Image.Image:
+    return _logo_rgba(width)
+
+
+def _chrome(c: Image.Image, kicker: str):
+    """Logo en haut à gauche, rubrique en haut à droite."""
+    c.alpha_composite(_logo(), (X0, 48))
+    if kicker:
+        f = _font(FONT_M, 26)
+        d = ImageDraw.Draw(c)
+        tw = d.textlength(kicker, font=f)
+        d.text((W - 110 - tw, 60), kicker, font=f, fill=GOLD)
+
+
+def _shadow(im: Image.Image, radius=26, opacity=150, offset=(0, 18)) -> Image.Image:
+    """Image + ombre portée douce (calque agrandi)."""
+    pad = radius * 2
+    out = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    a = im.getchannel("A").point(lambda v: v * opacity // 255)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 255))
+    sh.putalpha(a)
+    out.alpha_composite(sh, (pad + offset[0], pad + offset[1]))
+    out = out.filter(ImageFilter.GaussianBlur(radius))
+    out.alpha_composite(im, (pad, pad))
+    return out
+
+
+# ------------------------------------------------------------------ bibliothèque
+class Library:
+    def __init__(self, folder: str):
+        self.folder = folder
+        try:
+            data = json.load(open(os.path.join(folder, "library.json"), encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            data = {}
+        self.items = {i["id"]: i for i in data.get("items") or [] if i.get("id")}
+        self.music = {m.get("role"): os.path.join(folder, m["file"]) for m in data.get("music") or [] if m.get("file")}
+
+    def image(self, item_id: str) -> Optional[Image.Image]:
+        it = self.items.get(item_id)
+        if not it:
+            return None
+        try:
+            im = Image.open(os.path.join(self.folder, it["file"]))
+            im.load()
+            return im
+        except Exception:  # noqa: BLE001
+            return None
+
+    def kind(self, item_id: str) -> str:
+        return (self.items.get(item_id) or {}).get("kind", "")
+
+
+def _contain(im: Image.Image, box_w: int, box_h: int) -> Image.Image:
+    im = im.convert("RGBA")
+    s = min(box_w / im.width, box_h / im.height)
+    return im.resize((max(1, int(im.width * s)), max(1, int(im.height * s))), Image.LANCZOS)
+
+
+def _cover_card(im: Image.Image, w: int, h: int, radius=34, ring=6) -> Image.Image:
+    """Couverture de l'article : recadrée, coins arrondis, liseré or."""
+    im = ImageOps.fit(im.convert("RGB"), (w - 2 * ring, h - 2 * ring), Image.LANCZOS)
+    card = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), radius, fill=GOLD)
+    mask = Image.new("L", im.size, 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, im.width - 1, im.height - 1), radius - ring, fill=255)
+    card.paste(im, (ring, ring), mask)
+    return card
+
+
+# ------------------------------------------------------------------ scène
+class El:
+    __slots__ = ("img", "x", "y", "t0", "dx", "dy", "fade", "_cache")
+
+    def __init__(self, img, x, y, t0=0.0, dx=0, dy=26, fade=0.45):
+        self.img, self.x, self.y, self.t0, self.dx, self.dy, self.fade = img, int(x), int(y), t0, dx, dy, fade
+        self._cache = {}
+
+    def at(self, t):
+        """(image, x, y) à l'instant t, ou None si pas encore visible."""
+        if t < self.t0:
+            return None
+        k = min(1.0, (t - self.t0) / self.fade) if self.fade else 1.0
+        e = 1 - (1 - k) ** 3   # décélération
+        step = round(e * 12)
+        if step >= 12:
+            return self.img, self.x, self.y
+        im = self._cache.get(step)
+        if im is None:
+            im = self.img.copy()
+            a = step / 12
+            im.putalpha(im.getchannel("A").point(lambda v, a=a: int(v * a)))
+            self._cache[step] = im
+        return im, int(self.x + self.dx * (1 - e)), int(self.y + self.dy * (1 - e))
+
+    def settled(self, t):
+        return t >= self.t0 + self.fade
+
+
+class Scene:
+    def __init__(self, duration: float, bg: Image.Image, zoom: bool = False):
+        self.duration, self.bg, self.zoom = duration, bg, zoom
+        self.els: List[El] = []
+        self.subs: List[tuple] = []   # (début, fin, image)
+        self._static = None
+
+    def add(self, el: El):
+        self.els.append(el)
+        return el
+
+    def _background(self, t):
+        if not self.zoom:
+            return self.bg
+        z = 1 + 0.06 * min(1.0, t / max(self.duration, 0.1))
+        w, h = int(W / z), int(H / z)
+        x, y = (W - w) // 2, (H - h) // 2
+        return self.bg.crop((x, y, x + w, y + h)).resize((W, H), Image.BILINEAR)
+
+    def key(self, t):
+        """Deux instants de même clé donnent la même image (on réutilise alors l'image précédente)."""
+        if self.zoom:
+            return None
+        parts = []
+        for e in self.els:
+            r = e.at(t)
+            parts.append(None if r is None else (id(r[0]), r[1], r[2]))
+        sub = next((i for i, (a, b, _) in enumerate(self.subs) if a <= t < b), -1)
+        return (tuple(parts), sub)
+
+    def frame(self, t) -> Image.Image:
+        c = self._background(t).convert("RGBA")
+        for e in self.els:
+            r = e.at(t)
+            if r:
+                c.alpha_composite(r[0], (r[1], r[2]))
+        for a, b, im in self.subs:
+            if a <= t < b:
+                c.alpha_composite(im, ((W - im.width) // 2, SUB_Y + (100 - im.height) // 2))
+                break
+        return c.convert("RGB")
+
+
+# ------------------------------------------------------------------ sous-titres
+def _chunks(text: str, max_chars=88) -> List[str]:
+    """Découpe la voix en morceaux d'une ligne et demie au plus, aux ponctuations si possible."""
+    parts = re.split(r"(?<=[.!?…;:,])\s+", _clean(text))
+    out, cur = [], ""
+    for p in parts:
+        if len(p) > max_chars:   # phrase trop longue : coupe aux mots
+            words = p.split()
+            for w in words:
+                if len(cur) + len(w) + 1 > max_chars and cur:
+                    out.append(cur)
+                    cur = w
+                else:
+                    cur = f"{cur} {w}".strip()
+            continue
+        if len(cur) + len(p) + 1 > max_chars and cur:
+            out.append(cur)
+            cur = p
+        else:
+            cur = f"{cur} {p}".strip()
+    if cur:
+        out.append(cur)
+    return out
+
+
+def _sub_img(text: str) -> Image.Image:
+    f, rows = _wrap_fit(text, FONT_M, 1560, 40, 30, 2)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+    lh = int(f.size * 1.22)
+    w = int(max(d0.textlength(r, font=f) for r in rows)) + 64
+    h = lh * len(rows) + 26
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle((0, 0, w - 1, h - 1), 18, fill=(0, 0, 0, 165))
+    for i, r in enumerate(rows):
+        d.text(((w - d.textlength(r, font=f)) / 2, 11 + i * lh), r, font=f, fill=WHITE)
+    return im
+
+
+def add_subtitles(sc: Scene, voice_text: str, v_start: float, v_dur: float):
+    """Sous-titres calés au prorata des caractères sur la durée de la voix de la scène."""
+    chunks = _chunks(voice_text)
+    total = sum(len(c) for c in chunks) or 1
+    t = v_start
+    for i, c in enumerate(chunks):
+        d = v_dur * len(c) / total
+        end = t + d if i < len(chunks) - 1 else max(t + d, sc.duration - 0.15)
+        sc.subs.append((t, end, _sub_img(c)))
+        t += d
+
+
+# ------------------------------------------------------------------ gabarits
+def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], t0=0.25) -> bool:
+    """Image de droite (personnage, objet ou couverture). Renvoie True si la colonne droite est occupée."""
+    img_id = s.get("image")
+    bx0, by0, bx1, by1 = IMG_BOX
+    bw, bh = bx1 - bx0, by1 - by0
+    if img_id == "cover" and cover is not None:
+        cw, ch = bw, int(bw * 0.72)
+        card = _shadow(_cover_card(cover, cw, ch))
+        sc.add(El(card, bx0 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6))
+        return True
+    if img_id and lib.kind(img_id) in ("personnage", "objet"):
+        im = lib.image(img_id)
+        if im is None:
+            return False
+        kind = lib.kind(img_id)
+        im = _contain(im, bw, bh if kind == "personnage" else int(bh * 0.86))
+        # halo doré derrière le sujet
+        halo = Image.new("RGBA", (bw + 200, bh + 200), (0, 0, 0, 0))
+        ImageDraw.Draw(halo).ellipse((140, 160, bw + 60, bh + 60), fill=(212, 175, 55, 70))
+        halo = halo.filter(ImageFilter.GaussianBlur(70))
+        sc.add(El(halo, bx0 - 100, by0 - 100, t0, dy=0, fade=0.8))
+        x = bx0 + (bw - im.width) // 2
+        y = by1 - im.height if kind == "personnage" else by0 + (bh - im.height) // 2
+        sc.add(El(_shadow(im, 22, 120), x - 44, y - 44, t0 + 0.1, dx=36, dy=0, fade=0.55))
+        return True
+    return False
+
+
+def _bg_for(s: dict, lib: Library) -> tuple:
+    """Fond de la scène : décor de la bibliothèque (assombri, zoom lent) ou dégradé maison."""
+    img_id = s.get("image")
+    if img_id and lib.kind(img_id) == "decor":
+        im = lib.image(img_id)
+        if im is not None:
+            im = ImageOps.fit(im.convert("RGB"), (W, H), Image.LANCZOS)
+            shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            d = ImageDraw.Draw(shade)
+            for x in range(0, W, 8):   # dégradé : très sombre à gauche (texte), plus clair à droite
+                a = int(225 - 120 * max(0.0, (x - 500) / (W - 500)))
+                d.rectangle((x, 0, x + 8, H), fill=(5, 9, 7, a))
+            out = im.convert("RGBA")
+            out.alpha_composite(shade)
+            return out.convert("RGB"), True
+    return _base_bg(), False
+
+
+def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_dur: float,
+                lib: Library, cover: Optional[Image.Image], meta: dict) -> Scene:
+    bg, decor = _bg_for(s, lib)
+    sc = Scene(duration, bg.copy(), zoom=decor)
+    chrome = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    _chrome(chrome, meta.get("kicker") or "")
+    sc.add(El(chrome.crop(chrome.getbbox() or (0, 0, 1, 1)), *(chrome.getbbox() or (0, 0))[:2], 0, dy=0, fade=0.0 if idx else 0.5))
+    t = s["type"]
+    right = _visual(sc, s, lib, cover) if t not in ("compare", "cta") and not decor else False
+    tw = TEXT_W_IMG if right else TEXT_W_FULL
+    y = 230
+
+    if t == "title":
+        k = sc.add(El(_pill_img(meta.get("label") or "MBOAZICK · CONSEILS", 28), X0, y, 0.15))
+        y += k.img.height + 34
+        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 86, 50, 4), X0, y, 0.35))
+        y += ti.img.height + 18
+        sc.add(El(_bar(140), X0, y, 0.65, dx=-30, dy=0))
+        y += 44
+        if s.get("subtitle"):
+            sc.add(El(_text_img(s["subtitle"], FONT_M, tw, 42, 30, 3, fill=SOFT), X0, y, 0.85))
+
+    elif t == "point":
+        k = sc.add(El(_pill_img("À RETENIR", 26, fill=GOLD), X0, y, 0.1))
+        y += k.img.height + 30
+        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 66, 42, 3), X0, y, 0.3))
+        y += ti.img.height + 26
+        sc.add(El(_text_img(s["text"], FONT_M, tw, 42, 30, 6, fill=SOFT, gap=1.24), X0, y, 0.7))
+
+    elif t in ("list", "steps"):
+        ti = sc.add(El(_text_img(s["title"], FONT_B, tw, 60, 40, 2), X0, y, 0.15))
+        y += ti.img.height + 34
+        items = s["items"]
+        span = max(0.6, min(duration * 0.75, v_dur * 0.9) - 0.6)
+        size = 42 if len(items) <= 4 else 36
+        for i, it in enumerate(items):
+            row = Image.new("RGBA", (tw, 200), (0, 0, 0, 0))
+            d = ImageDraw.Draw(row)
+            if t == "steps":
+                d.ellipse((0, 0, 62, 62), fill=GREEN)
+                f = _font(FONT_B, 32)
+                num = str(i + 1)
+                d.text((31 - d.textlength(num, font=f) / 2, 8), num, font=f, fill=INK)
+                off = 88
+            else:
+                d.rounded_rectangle((6, 22, 26, 42), 6, fill=GOLD)
+                off = 54
+            txt = _text_img(it, FONT_M, tw - off, size, 28, 2, gap=1.18)
+            row.alpha_composite(txt, (off, 6 if t == "steps" else 2))
+            row = row.crop((0, 0, tw, max(66, txt.height + 8)))
+            sc.add(El(row, X0, y, 0.6 + i * span / max(1, len(items)), dx=-24, dy=0))
+            y += row.height + (22 if len(items) <= 4 else 12)
+
+    elif t == "figure":
+        center = not right
+        cx_w = tw
+        if s.get("title"):
+            ti = _text_img(s["title"], FONT_B, cx_w, 50, 36, 2, fill=SOFT, align="center" if center else "left")
+            sc.add(El(ti, X0 + (cx_w - ti.width) // 2 if center else X0, y, 0.15))
+            y += ti.height + 20
+        val = _text_img(s["value"], FONT_B, cx_w, 230, 110, 1, fill=GOLD, align="center" if center else "left", gap=1.0)
+        sc.add(El(val, X0 + (cx_w - val.width) // 2 if center else X0, y, 0.45, dy=0, dx=0, fade=0.5))
+        y += val.height + 10
+        lab = _text_img(s["label"], FONT_M, cx_w, 52, 34, 2, align="center" if center else "left")
+        sc.add(El(lab, X0 + (cx_w - lab.width) // 2 if center else X0, y, 0.9))
+
+    elif t == "compare":
+        if s.get("title"):
+            ti = _text_img(s["title"], FONT_B, 1600, 56, 38, 1, align="center")
+            sc.add(El(ti, (W - ti.width) // 2, 200, 0.1))
+        pw = 800
+        built = []
+        for side in ("left", "right"):
+            txts = [_text_img(it, FONT_M, pw - 150, 38, 28, 2, fill=SOFT, gap=1.16) for it in s[side]["items"]]
+            built.append((s[side], txts, 120 + sum(max(70, x.height + 18) for x in txts) + 30))
+        ph = max(320, max(b[2] for b in built))
+        top = max(300, (SUB_Y - 30 + 260 - ph) // 2)
+        for j, (b, txts, _h) in enumerate(built):
+            col = RED if j == 0 else GREEN
+            p = Image.new("RGBA", (pw, ph), (0, 0, 0, 0))
+            d = ImageDraw.Draw(p)
+            d.rounded_rectangle((0, 0, pw - 1, ph - 1), 30, fill=(18, 24, 21, 225), outline=col, width=4)
+            d.text((44, 34), b["title"], font=_font(FONT_B, 46), fill=col)
+            yy = 120
+            for txt in txts:
+                if j == 0:
+                    d.line((48, yy + 20, 72, yy + 44), fill=col, width=6)
+                    d.line((72, yy + 20, 48, yy + 44), fill=col, width=6)
+                else:
+                    d.line((46, yy + 32, 58, yy + 44), fill=col, width=6)
+                    d.line((58, yy + 44, 80, yy + 18), fill=col, width=6)
+                p.alpha_composite(txt, (104, yy + 4))
+                yy += max(70, txt.height + 18)
+            x = 120 + j * (pw + 80)
+            sc.add(El(p, x, top, 0.3 if j == 0 else max(1.2, v_start + v_dur * 0.45), dy=30))
+
+    elif t == "quote":
+        q = _text_img("“", FONT_B, 300, 240, 240, 1, fill=GOLD, gap=1.0)
+        sc.add(El(q, X0 - 10, y - 90, 0.1, dy=0))
+        tx = sc.add(El(_text_img(s["text"], FONT_M, tw, 56, 36, 5, gap=1.24), X0, y + 120, 0.35))
+        if s.get("author"):
+            sc.add(El(_text_img(f"— {s['author']}", FONT_B, tw, 36, 28, 1, fill=GOLD), X0, y + 140 + tx.img.height, 0.9))
+
+    elif t == "cta":
+        lg = _logo_rgba(420)
+        sc.add(El(lg, X0, 210, 0.1))
+        y = 210 + lg.height + 40
+        ti = sc.add(El(_text_img(s["title"], FONT_B, 980, 72, 44, 2), X0, y, 0.35))
+        y += ti.img.height + 30
+        sc.add(El(_pill_img(s["url"], 34, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
+        y += 110
+        sc.add(El(_pill_img("Abonne-toi à MBOAZICK", 32, fill=(255, 255, 255, 30), color=WHITE), X0, y, 1.0))
+        qr = qr_card(s["url"], 400)
+        if qr is not None:
+            sc.add(El(_shadow(qr, 24, 140), 1340 - 48, 230 - 48, 0.5, dx=40, dy=0, fade=0.6))
+    else:   # type inconnu : texte seul
+        sc.add(El(_text_img(s.get("title") or s.get("text") or "", FONT_B, tw, 60, 36, 5), X0, y, 0.2))
+
+    add_subtitles(sc, s.get("voice") or "", v_start, v_dur)
+    return sc
+
+
+def qr_card(url: str, side: int) -> Optional[Image.Image]:
+    """QR code vers l'article, sur carte blanche avec légende."""
+    try:
+        import segno
+    except ImportError:
+        return None
+    full = url if url.startswith("http") else f"https://{url}"
+    buf = io.BytesIO()
+    segno.make(full, error="m").save(buf, kind="png", scale=10, border=2)
+    q = Image.open(io.BytesIO(buf.getvalue())).convert("RGBA").resize((side - 60, side - 60), Image.NEAREST)
+    card = Image.new("RGBA", (side, side + 70), (0, 0, 0, 0))
+    d = ImageDraw.Draw(card)
+    d.rounded_rectangle((0, 0, side - 1, side + 69), 28, fill=WHITE)
+    card.alpha_composite(q, (30, 30))
+    f = _font(FONT_M, 26)
+    t = "Scanne pour lire l'article"
+    d.text(((side - d.textlength(t, font=f)) / 2, side - 6), t, font=f, fill=INK)
+    return card
+
+
+# ------------------------------------------------------------------ miniature YouTube
+def thumbnail(title: str, cover: Optional[Image.Image], lib: Library, fallback_img: Optional[str] = None) -> Image.Image:
+    tw_, th_ = 1280, 720
+    c = Image.new("RGBA", (tw_, th_), BG + (255,))
+    c.alpha_composite(_base_bg().resize((tw_, th_)).convert("RGBA"))
+    if cover is not None:
+        im = ImageOps.fit(cover.convert("RGB"), (640, 720), Image.LANCZOS).convert("RGBA")
+        fade = Image.new("L", (640, 720), 255)
+        d = ImageDraw.Draw(fade)
+        for x in range(0, 220):
+            d.line((x, 0, x, 720), fill=int(255 * x / 220))
+        im.putalpha(fade)
+        c.alpha_composite(im, (640, 0))
+    elif fallback_img and lib.image(fallback_img) is not None:
+        im = _contain(lib.image(fallback_img), 560, 640)
+        c.alpha_composite(im, (1280 - im.width - 40, 720 - im.height))
+    d = ImageDraw.Draw(c)
+    lg = _logo_rgba(190)
+    c.alpha_composite(lg, (56, 44))
+    f, rows = _wrap_fit(title.upper(), FONT_B, 700, 92, 50, 4)
+    lh = int(f.size * 1.08)
+    y = 44 + lg.height + max(30, (720 - 44 - lg.height - lh * len(rows) - 60) // 2)
+    for i, r in enumerate(rows):
+        d.text((56, y + i * lh), r, font=f, fill=GOLD if i == 0 else WHITE, stroke_width=4, stroke_fill=(0, 0, 0, 255))
+    d.rounded_rectangle((56, y + lh * len(rows) + 16, 56 + 160, y + lh * len(rows) + 28), 6, fill=GREEN)
+    return c.convert("RGB")
