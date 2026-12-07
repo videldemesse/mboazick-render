@@ -65,10 +65,11 @@ def transition(a, b, k, i):
     return out
 
 
-def capture_screens(paths):
-    """Captures des pages publiques du site, vues sur téléphone (Playwright). {chemin: image}."""
-    paths = sorted({p for p in paths if p})
-    if not paths:
+def capture_screens(specs):
+    """Captures des pages publiques du site, vues sur téléphone (Playwright, sans compte).
+    specs : [(chemin, texte du bouton à montrer ou None)] → {clé: {img, box}} ; box = bouton dans la capture (pixels)."""
+    specs = sorted({(p, t or None) for p, t in specs if p}, key=lambda x: (x[0], x[1] or ""))
+    if not specs:
         return {}
     out = {}
     try:
@@ -84,14 +85,30 @@ def capture_screens(paths):
         ctx = browser.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, is_mobile=True,
                                   has_touch=True, locale="fr-FR")
         page = ctx.new_page()
-        for p in paths:
+        for p, tap in specs:
             try:
                 page.goto(SITE + p, wait_until="networkidle", timeout=40000)
                 page.wait_for_timeout(1500)
-                h = min(2600, page.evaluate("document.documentElement.scrollHeight") or 844)
+                box = None
+                if tap:
+                    for loc in (page.get_by_role("button", name=tap), page.get_by_role("link", name=tap), page.get_by_text(tap)):
+                        try:
+                            el = loc.first
+                            if el.count() and el.is_visible():
+                                box = el.evaluate("e => {const r = e.getBoundingClientRect(); "
+                                                  "return [r.x, r.y + window.scrollY, r.width, r.height]}")
+                                break
+                        except Exception:  # noqa: BLE001
+                            continue
+                    if not box:
+                        print(f"bouton « {tap} » introuvable sur {p} : simple défilement")
+                full = page.evaluate("document.documentElement.scrollHeight") or 844
+                h = min(full, max(2600, int(box[1] + 900) if box else 2600), 6000)
                 png = page.screenshot(full_page=True, clip={"x": 0, "y": 0, "width": 390, "height": h})
-                out[p] = Image.open(io.BytesIO(png)).convert("RGB")
-                print(f"capture {p} : {out[p].size}")
+                img = Image.open(io.BytesIO(png)).convert("RGB")
+                k = img.width / 390
+                out[R.screen_key(p, tap)] = {"img": img, "box": [v * k for v in box] if box else None}
+                print(f"capture {p}{f' (bouton « {tap} »)' if tap else ''} : {img.size}")
             except Exception as ex:  # noqa: BLE001
                 print(f"capture impossible {p} : {ex}")
         browser.close()
@@ -135,7 +152,7 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4, track=None
                             "-g", str(R.FPS * 4), "-movflags", "+faststart", silent], stdin=subprocess.PIPE)
     n_scenes = len(scenes)
     frames = 0
-    screens = capture_screens([s.get("screen") for s in scenes if s.get("screen")])
+    screens = capture_screens([(s.get("screen"), s.get("tap")) for s in scenes if s.get("screen")])
     prev = None
     for i, (s, tm) in enumerate(zip(scenes, timing)):
         sc = R.build_scene(s, i, n_scenes, tm["dur"], tm["v_start"], tm["v_dur"], lib, cover, meta, screens)
@@ -300,14 +317,14 @@ SAMPLE = {
          "image": "decor_studio"},
         {"type": "point", "voice": "Pour voter, ouvre la page des votes de MBOAZICK Talent, choisis ton candidat et valide avec ton numéro.",
          "title": "La page des votes", "text": "Choisis ton candidat, puis valide avec ton prénom et ton numéro.",
-         "screen": "/talent/votes", "image": "junior_telephone"},
+         "screen": "/talent/votes", "tap": "Voter", "image": "junior_telephone"},
         {"type": "compare", "voice": "Avant, on sortait un titre et on attendait. Maintenant, on prépare, on annonce, on relance.",
          "title": "Changer d'habitude", "left": {"title": "Avant", "items": ["Sortie surprise", "Aucun extrait"]},
          "right": {"title": "Après", "items": ["Date annoncée", "Extraits chaque semaine"]}},
         {"type": "quote", "voice": "Retiens ceci : une sortie, ça se prépare comme un concert.",
          "text": "Une sortie, ça se prépare comme un concert.", "image": "junior_micro"},
         {"type": "cta", "voice": "Lis l'article complet sur mboazick point com, et abonne-toi pour la suite.",
-         "title": "Lis l'article complet", "url": "mboazick.com/blog/essai"},
+         "title": "Lis l'article complet", "url": "mboazick.com/blog", "screen": "/blog"},
     ],
 }
 

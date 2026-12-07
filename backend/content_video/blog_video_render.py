@@ -343,14 +343,19 @@ class El:
         return t >= self.t0 + self.fade
 
 
-class Scroll(El):
-    """Capture d'écran qui défile lentement dans un cadre de téléphone."""
-    __slots__ = ("shot", "win", "frame_img", "inner")
+def screen_key(path, tap=None) -> str:
+    return f"{path}|{tap or ''}"
 
-    def __init__(self, shot, frame_img, inner, x, y, t0, duration):
+
+class Scroll(El):
+    """Capture d'écran dans un cadre de téléphone : défilement lent, ou défilement jusqu'à un bouton
+    puis « appui » dessus (cadre or + onde), pour montrer une action sur le site."""
+    __slots__ = ("shot", "win", "frame_img", "inner", "box")
+
+    def __init__(self, shot, frame_img, inner, x, y, t0, duration, box=None):
         super().__init__(frame_img, x, y, t0, dx=40, dy=0, fade=0.6, role="visual")
         self.shot, self.frame_img, self.inner = shot, frame_img, inner   # inner = (x, y, w, h) de l'écran dans le cadre
-        self.win = duration
+        self.win, self.box = duration, box   # box = (x, y, w, h) du bouton dans la capture redimensionnée
 
     def at(self, t):
         r = super().at(t)
@@ -358,10 +363,32 @@ class Scroll(El):
             return None
         ix, iy, iw, ih = self.inner
         travel = max(0, self.shot.height - ih)
-        k = min(1.0, max(0.0, (t - self.t0 - 0.8) / max(1.0, self.win - 1.6)))
-        off = int(travel * (0.5 - 0.5 * math.cos(math.pi * k)))   # départ et arrivée en douceur
+        if self.box:
+            bx, by, bw, bh = self.box
+            target = int(min(travel, max(0, by + bh / 2 - ih * 0.55)))
+            k = min(1.0, max(0.0, (t - self.t0 - 0.6) / 1.6))
+            off = int(target * (0.5 - 0.5 * math.cos(math.pi * k)))
+        else:
+            k = min(1.0, max(0.0, (t - self.t0 - 0.8) / max(1.0, self.win - 1.6)))
+            off = int(travel * (0.5 - 0.5 * math.cos(math.pi * k)))   # départ et arrivée en douceur
+        view = self.shot.crop((0, off, iw, off + ih)).convert("RGBA")
+        t_tap = self.t0 + 2.4
+        if self.box and t >= t_tap:   # appui : cadre or autour du bouton, onde qui s'élargit, point du doigt
+            bx, by, bw, bh = self.box
+            y0 = by - off
+            d = ImageDraw.Draw(view)
+            d.rounded_rectangle((bx - 6, y0 - 6, bx + bw + 6, y0 + bh + 6), 14, outline=(212, 175, 55, 255), width=4)
+            cx, cy = bx + bw * 0.5, y0 + bh * 0.5
+            ph = ((t - t_tap) % 1.3) / 1.3
+            rad = 14 + 46 * ph
+            ov = Image.new("RGBA", view.size, (0, 0, 0, 0))
+            ImageDraw.Draw(ov).ellipse((cx - rad, cy - rad, cx + rad, cy + rad), outline=(255, 255, 255, int(220 * (1 - ph))), width=5)
+            press = 1.0 if ph < 0.25 else 0.0
+            r0 = 16 - 4 * press
+            ImageDraw.Draw(ov).ellipse((cx - r0, cy - r0, cx + r0, cy + r0), fill=(255, 255, 255, 200))
+            view.alpha_composite(ov)
         im = r[0].copy()
-        im.paste(self.shot.crop((0, off, iw, off + ih)), (ix, iy), self._mask())
+        im.paste(view, (ix, iy), self._mask())
         return im, r[1], r[2]
 
     def _mask(self):
@@ -372,6 +399,19 @@ class Scroll(El):
             ImageDraw.Draw(m).rounded_rectangle((0, 0, iw - 1, ih - 1), 34, fill=255)
             self._cache["mask"] = m
         return m
+
+
+def phone_scroll(sc: "Scene", cap: dict, cx: int, top: int, t0: float, height=730) -> "Scroll":
+    """Téléphone centré sur cx, avec la capture `cap` ({img, box})."""
+    fr, inner = phone_frame(height)
+    ix, iy, iw, ih = inner
+    shot = cap["img"].convert("RGB")
+    k = iw / shot.width
+    sh = shot.resize((iw, max(ih, int(shot.height * k))), Image.LANCZOS)
+    box = tuple(int(v * k) for v in cap["box"]) if cap.get("box") else None
+    fr_sh = _shadow(fr, 26, 150)
+    pad = (fr_sh.width - fr.width) // 2
+    return sc.add(Scroll(sh, fr_sh, (ix + pad, iy + pad, iw, ih), cx - fr.width // 2 - pad, top - pad, t0, sc.duration, box=box))
 
 
 class Typing(El):
@@ -633,16 +673,9 @@ def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], scre
     img_id = s.get("image")
     bx0, by0, bx1, by1 = IMG_BOX
     bw, bh = bx1 - bx0, by1 - by0
-    shot = screens.get(s.get("screen") or "") if s.get("screen") else None
-    if shot is not None:
-        fr, inner = phone_frame(730)
-        ix, iy, iw, ih = inner
-        sh = shot.convert("RGB")
-        sh = sh.resize((iw, max(ih, int(sh.height * iw / sh.width))), Image.LANCZOS)
-        fr_sh = _shadow(fr, 26, 150)
-        pad = (fr_sh.width - fr.width) // 2
-        x = bx0 + (bw - fr.width) // 2 - pad
-        sc.add(Scroll(sh, fr_sh, (ix + pad, iy + pad, iw, ih), x, 175 - pad, t0, sc.duration))
+    cap = screens.get(screen_key(s.get("screen"), s.get("tap"))) if s.get("screen") else None
+    if cap is not None:
+        phone_scroll(sc, cap, bx0 + bw // 2, 175, t0)
         return True
     if img_id and lib.kind(img_id) == "photo":
         ph = lib.image(img_id)
@@ -1049,9 +1082,17 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
         sc.add(El(_pill_img(url, size, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
         y += 110
         sc.add(El(_pill_img("Abonne-toi à MBOAZICK", 32, fill=(255, 255, 255, 30), color=WHITE), X0, y, 1.0))
-        qr = qr_card(s["url"], 400, "Scanne pour écouter" if ("/artistes/" in s["url"] or "/playlists/" in s["url"]) else "Scanne pour lire l'article")
-        if qr is not None:
-            sc.add(El(_shadow(qr, 24, 140), 1340 - 48, 230 - 48, 0.5, dx=40, dy=0, fade=0.6))
+        listen = "/artistes/" in s["url"] or "/playlists/" in s["url"]
+        cap = (screens or {}).get(screen_key(s.get("screen"), s.get("tap"))) if s.get("screen") else None
+        if cap is not None:   # la vraie page (article, profil, playlist) dans un téléphone, QR plus petit à gauche
+            phone_scroll(sc, cap, 1480, 150, 0.4, height=760)
+            qr = qr_card(s["url"], 200, "Scanne-moi")
+            if qr is not None:   # à côté du logo, loin des sous-titres
+                sc.add(El(_shadow(qr, 18, 120), 600 - 36, 140 - 36, 0.9, dx=0, dy=30, fade=0.5))
+        else:
+            qr = qr_card(s["url"], 400, "Scanne pour écouter" if listen else "Scanne pour lire l'article")
+            if qr is not None:
+                sc.add(El(_shadow(qr, 24, 140), 1340 - 48, 230 - 48, 0.5, dx=40, dy=0, fade=0.6))
     else:   # type inconnu : texte seul
         sc.add(El(_text_img(s.get("title") or s.get("text") or "", FONT_B, tw, 60, 36, 5), X0, y, 0.2))
 
