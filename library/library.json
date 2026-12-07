@@ -350,16 +350,6 @@
       "height": 1254
     },
     {
-      "id": "objet_essai",
-      "file": "objet_essai.png",
-      "kind": "objet",
-      "tags": [
-        "essai"
-      ],
-      "width": 867,
-      "height": 1318
-    },
-    {
       "id": "objet_horloge",
       "file": "objet_horloge.png",
       "kind": "objet",
