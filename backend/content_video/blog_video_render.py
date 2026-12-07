@@ -169,7 +169,13 @@ class Library:
         self.items = {i["id"]: i for i in data.get("items") or [] if i.get("id")}
         self.music = {m.get("role"): os.path.join(folder, m["file"]) for m in data.get("music") or [] if m.get("file")}
 
+    def add_photos(self, photos: dict):
+        """Photos d'un artiste (portraits) : identifiants photo1, photo2…"""
+        self.photos = dict(photos or {})
+
     def image(self, item_id: str) -> Optional[Image.Image]:
+        if item_id in getattr(self, "photos", {}):
+            return self.photos[item_id]
         it = self.items.get(item_id)
         if not it:
             return None
@@ -181,6 +187,8 @@ class Library:
             return None
 
     def kind(self, item_id: str) -> str:
+        if item_id in getattr(self, "photos", {}):
+            return "photo"
         return (self.items.get(item_id) or {}).get("kind", "")
 
 
@@ -392,6 +400,14 @@ def _visual(sc: Scene, s: dict, lib: Library, cover: Optional[Image.Image], scre
         x = bx0 + (bw - fr.width) // 2 - pad
         sc.add(Scroll(sh, fr_sh, (ix + pad, iy + pad, iw, ih), x, 175 - pad, t0, sc.duration))
         return True
+    if img_id and lib.kind(img_id) == "photo":
+        ph = lib.image(img_id)
+        cw = int(bh * 0.8) if ph.height >= ph.width else bw
+        ch = bh if ph.height >= ph.width else int(bw * ph.height / ph.width)
+        card = _shadow(_cover_card(ph, cw, ch))
+        sc.add(El(card, bx0 + (bw - cw) // 2 - 52, by0 + (bh - ch) // 2 - 52, t0, dx=40, dy=0, fade=0.6, role="visual",
+                  amp=5, period=5.0))
+        return True
     if img_id == "cover" and cover is not None:
         cw, ch = bw, int(bw * 0.72)
         card = _shadow(_cover_card(cover, cw, ch))
@@ -421,6 +437,9 @@ def _closeup(s: dict, lib: Library, cover: Optional[Image.Image]) -> Optional[Im
     if img_id == "cover" and cover is not None:
         return _shadow(_cover_card(cover, 900, 620), 26, 150)
     kind = lib.kind(img_id or "")
+    if kind == "photo":
+        ph = lib.image(img_id)
+        return _shadow(_cover_card(ph, 640, 820) if ph.height >= ph.width else _cover_card(ph, 900, 620), 26, 150)
     im = lib.image(img_id) if kind in ("personnage", "objet") else None
     if im is None:
         return None
@@ -478,6 +497,11 @@ def _mirror(sc: Scene):
 def _bg_for(s: dict, lib: Library) -> tuple:
     """Fond de la scène : décor de la bibliothèque (assombri, zoom lent) ou dégradé maison."""
     img_id = s.get("image")
+    if img_id and lib.kind(img_id) == "photo":   # portrait : la photo floutée et assombrie en fond
+        im = ImageOps.fit(lib.image(img_id).convert("RGB"), (W // 4, H // 4), Image.LANCZOS)
+        im = im.filter(ImageFilter.GaussianBlur(6)).resize((W, H), Image.BILINEAR).convert("RGBA")
+        im.alpha_composite(Image.new("RGBA", (W, H), (5, 9, 7, 185)))
+        return im.convert("RGB"), False
     if img_id and lib.kind(img_id) == "decor":
         im = lib.image(img_id)
         if im is not None:
@@ -614,7 +638,7 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
         sc.add(El(_pill_img(url, size, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
         y += 110
         sc.add(El(_pill_img("Abonne-toi à MBOAZICK", 32, fill=(255, 255, 255, 30), color=WHITE), X0, y, 1.0))
-        qr = qr_card(s["url"], 400)
+        qr = qr_card(s["url"], 400, "Scanne pour écouter" if "/artistes/" in s["url"] else "Scanne pour lire l'article")
         if qr is not None:
             sc.add(El(_shadow(qr, 24, 140), 1340 - 48, 230 - 48, 0.5, dx=40, dy=0, fade=0.6))
     else:   # type inconnu : texte seul
@@ -635,7 +659,7 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
     return sc
 
 
-def qr_card(url: str, side: int) -> Optional[Image.Image]:
+def qr_card(url: str, side: int, caption: str = "Scanne pour lire l'article") -> Optional[Image.Image]:
     """QR code vers l'article, sur carte blanche avec légende."""
     try:
         import segno
@@ -650,7 +674,7 @@ def qr_card(url: str, side: int) -> Optional[Image.Image]:
     d.rounded_rectangle((0, 0, side - 1, side + 69), 28, fill=WHITE)
     card.alpha_composite(q, (30, 30))
     f = _font(FONT_M, 26)
-    t = "Scanne pour lire l'article"
+    t = caption
     d.text(((side - d.textlength(t, font=f)) / 2, side - 6), t, font=f, fill=INK)
     return card
 
