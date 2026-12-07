@@ -60,7 +60,7 @@ def render_video(job, voices, cover_bytes, lib, ffmpeg, tmp, out_mp4):
             cover = Image.open(io.BytesIO(cover_bytes)).convert("RGB")
         except Exception:  # noqa: BLE001
             cover = None
-    meta = {"kicker": f"BLOG · {job.get('category') or 'Conseils'}".upper(), "label": "MBOAZICK · CONSEILS"}
+    meta = {"kicker": f"BLOG · {job.get('category') or 'Conseils'}".upper(), "label": "MBOAZICK · GUIDE" if job.get("category") == "Guides" else "MBOAZICK · CONSEILS"}
 
     # ---- image : rendu image par image, envoyé à ffmpeg
     silent = os.path.join(tmp, "v.mp4")

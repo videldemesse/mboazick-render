@@ -44,9 +44,41 @@ def _clean(s: str) -> str:
     return " ".join(str(s or "").split())
 
 
+_GLUE = re.compile(r" (?=[!?:;»%])|(?<=«) ")   # espaces qu'on ne coupe jamais (« ! » seul en début de ligne)
+
+
+def _tokens(text: str) -> List[str]:
+    """Mots à placer, avec la ponctuation française collée au mot précédent (« étape ! », « « Voter » »)."""
+    return [t.replace("\u0001", " ") for t in _GLUE.sub("\u0001", _clean(text)).split(" ") if t]
+
+
+def _wrap(d, text, font, max_w, max_lines):
+    rows, cur = [], ""
+    for w in _tokens(text):
+        trial = f"{cur} {w}".strip()
+        if d.textlength(trial, font=font) <= max_w or not cur:
+            cur = trial
+        else:
+            rows.append(cur)
+            cur = w
+    if cur:
+        rows.append(cur)
+    return rows if len(rows) <= max_lines and all(d.textlength(r, font=font) <= max_w for r in rows) else None
+
+
 def _wrap_fit(text, path, max_w, size, minimum, max_lines):
     d = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
-    return K._fit(d, _clean(text), path, max_w, size, minimum, max_lines)
+    while size > minimum:
+        f = _font(path, size)
+        rows = _wrap(d, text, f, max_w, max_lines)
+        if rows:
+            return f, rows
+        size -= 4
+    f = _font(path, minimum)
+    rows = (_wrap(d, text, f, max_w, 99) or [_clean(text)])[:max_lines]
+    while rows and d.textlength(rows[-1], font=f) > max_w and len(rows[-1]) > 4:
+        rows[-1] = rows[-1][:-2].rstrip() + "…"
+    return f, rows
 
 
 def _text_img(text, path, max_w, size, minimum, max_lines, fill=WHITE, gap=1.14, align="left"):
@@ -448,7 +480,15 @@ def build_scene(s: dict, idx: int, n: int, duration: float, v_start: float, v_du
         y = 210 + lg.height + 40
         ti = sc.add(El(_text_img(s["title"], FONT_B, 980, 72, 44, 2), X0, y, 0.35))
         y += ti.img.height + 30
-        sc.add(El(_pill_img(s["url"], 34, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
+        url = s["url"]
+        d0 = ImageDraw.Draw(Image.new("RGBA", (8, 8)))
+        size = 34
+        while size > 22 and d0.textlength(url, font=_font(FONT_B, size)) > 1060:
+            size -= 2
+        if d0.textlength(url, font=_font(FONT_B, size)) > 1060:   # adresse trop longue : le QR code porte l'adresse exacte
+            url = re.sub(r"^(mboazick\.com/blog).*", r"\1", url)
+            size = 34
+        sc.add(El(_pill_img(url, size, fill=GOLD, color=INK, pad_x=30, pad_y=14), X0, y, 0.6))
         y += 110
         sc.add(El(_pill_img("Abonne-toi à MBOAZICK", 32, fill=(255, 255, 255, 30), color=WHITE), X0, y, 1.0))
         qr = qr_card(s["url"], 400)
