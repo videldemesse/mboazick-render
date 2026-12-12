@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-06-pays-congo-3",
+  "type": "country",
+  "date": "2026-12-06",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Congo · épisode 3 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Congo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 3/6)\nN° 124 Mwaka kems · N° 105 Vindyy · N° 198 Arthur king · N° 212 Loup Noir · N° 157 Gaza -Lkm · N° 139 CENA7\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 3/6)\n\nN° 124 Mwaka kems\nN° 105 Vindyy\nN° 198 Arthur king\nN° 212 Loup Noir\nN° 157 Gaza -Lkm\nN° 139 CENA7\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 3/6)\n\nN° 124 Mwaka kems\nN° 105 Vindyy\nN° 198 Arthur king\nN° 212 Loup Noir\nN° 157 Gaza -Lkm\nN° 139 CENA7\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "124",
+      "name": "Mwaka kems",
+      "country": "Congo"
+    },
+    {
+      "number": "105",
+      "name": "Vindyy",
+      "country": "Congo"
+    },
+    {
+      "number": "198",
+      "name": "Arthur king",
+      "country": "Congo"
+    },
+    {
+      "number": "212",
+      "name": "Loup Noir",
+      "country": "Congo"
+    },
+    {
+      "number": "157",
+      "name": "Gaza -Lkm",
+      "country": "Congo"
+    },
+    {
+      "number": "139",
+      "name": "CENA7",
+      "country": "Congo"
+    }
+  ],
+  "duration_s": 47
+}

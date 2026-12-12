@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-07-pays-cote-d-ivoire-6",
+  "type": "country",
+  "date": "2026-12-07",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 6 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la Côte d'Ivoire. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 6/6)\nN° 097 Rs famylly · N° 126 Yann Kodak · N° 171 Mister 46 🇨🇮🇨🇮 · N° 177 Gedeon · N° 141 MDI\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 6/6)\n\nN° 097 Rs famylly\nN° 126 Yann Kodak\nN° 171 Mister 46 🇨🇮🇨🇮\nN° 177 Gedeon\nN° 141 MDI\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 6/6)\n\nN° 097 Rs famylly\nN° 126 Yann Kodak\nN° 171 Mister 46 🇨🇮🇨🇮\nN° 177 Gedeon\nN° 141 MDI\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "097",
+      "name": "Rs famylly",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "126",
+      "name": "Yann Kodak",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "177",
+      "name": "Gedeon",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "141",
+      "name": "MDI",
+      "country": "Côte d'Ivoire"
+    }
+  ],
+  "duration_s": 42
+}

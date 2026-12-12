@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-12-pays-burkina-faso-3",
+  "type": "country",
+  "date": "2026-12-12",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 3 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Burkina Faso. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 3/4)\nN° 034 Armel SAWADOGO /Melar la Melo · N° 106 Katiouabou kabayiri Abel Alias ABELSON · N° 061 CONDOMBO Amin Faride / HLN L’INFILTRÉ · N° 101 Marhioo 🌟 · N° 087 DML THE BEST\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 3/4)\n\nN° 034 Armel SAWADOGO /Melar la Melo\nN° 106 Katiouabou kabayiri Abel Alias ABELSON\nN° 061 CONDOMBO Amin Faride / HLN L’INFILTRÉ\nN° 101 Marhioo 🌟\nN° 087 DML THE BEST\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 3/4)\n\nN° 034 Armel SAWADOGO /Melar la Melo\nN° 106 Katiouabou kabayiri Abel Alias ABELSON\nN° 061 CONDOMBO Amin Faride / HLN L’INFILTRÉ\nN° 101 Marhioo 🌟\nN° 087 DML THE BEST\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "034",
+      "name": "Armel SAWADOGO /Melar la Melo",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "106",
+      "name": "Katiouabou kabayiri Abel Alias ABELSON",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "061",
+      "name": "CONDOMBO Amin Faride / HLN L’INFILTRÉ",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "101",
+      "name": "Marhioo 🌟",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "087",
+      "name": "DML THE BEST",
+      "country": "Burkina Faso"
+    }
+  ],
+  "duration_s": 42
+}

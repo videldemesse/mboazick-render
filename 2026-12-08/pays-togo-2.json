@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-08-pays-togo-2",
+  "type": "country",
+  "date": "2026-12-08",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Togo · épisode 2 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Togo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 2/4)\nN° 039 Lik · N° 172 Mèlo Lyon · N° 186 Laurenzo de l'or · N° 122 Best Rick officiel · N° 102 Skayno\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 2/4)\n\nN° 039 Lik\nN° 172 Mèlo Lyon\nN° 186 Laurenzo de l'or\nN° 122 Best Rick officiel\nN° 102 Skayno\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 2/4)\n\nN° 039 Lik\nN° 172 Mèlo Lyon\nN° 186 Laurenzo de l'or\nN° 122 Best Rick officiel\nN° 102 Skayno\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "039",
+      "name": "Lik",
+      "country": "Togo"
+    },
+    {
+      "number": "172",
+      "name": "Mèlo Lyon",
+      "country": "Togo"
+    },
+    {
+      "number": "186",
+      "name": "Laurenzo de l'or",
+      "country": "Togo"
+    },
+    {
+      "number": "122",
+      "name": "Best Rick officiel",
+      "country": "Togo"
+    },
+    {
+      "number": "102",
+      "name": "Skayno",
+      "country": "Togo"
+    }
+  ],
+  "duration_s": 42
+}

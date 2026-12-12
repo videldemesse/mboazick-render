@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-07-pays-guinee-1",
+  "type": "country",
+  "date": "2026-12-07",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de Guinée · épisode 1 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de Guinée. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 1/2)\nN° 120 Mdy · N° 051 S conte · N° 016 Malaka crime · N° 066 Lucas lhe mec timide · N° 078 Younga SadaMica · N° 168 Oum's Boys 224\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #guinee",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 1/2)\n\nN° 120 Mdy\nN° 051 S conte\nN° 016 Malaka crime\nN° 066 Lucas lhe mec timide\nN° 078 Younga SadaMica\nN° 168 Oum's Boys 224\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #guinee",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 1/2)\n\nN° 120 Mdy\nN° 051 S conte\nN° 016 Malaka crime\nN° 066 Lucas lhe mec timide\nN° 078 Younga SadaMica\nN° 168 Oum's Boys 224\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #guinee",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "120",
+      "name": "Mdy",
+      "country": "Guinée"
+    },
+    {
+      "number": "051",
+      "name": "S conte",
+      "country": "Guinée"
+    },
+    {
+      "number": "016",
+      "name": "Malaka crime",
+      "country": "Guinée"
+    },
+    {
+      "number": "066",
+      "name": "Lucas lhe mec timide",
+      "country": "Guinée"
+    },
+    {
+      "number": "078",
+      "name": "Younga SadaMica",
+      "country": "Guinée"
+    },
+    {
+      "number": "168",
+      "name": "Oum's Boys 224",
+      "country": "Guinée"
+    }
+  ],
+  "duration_s": 47
+}

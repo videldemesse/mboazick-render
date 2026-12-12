@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-10-pays-senegal-1",
+  "type": "country",
+  "date": "2026-12-10",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Sénégal · épisode 1 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Sénégal. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 1/2)\nN° 161 Rjbad236 · N° 183 BB FA · N° 067 METH THE KING · N° 055 Osh Ledaga\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #senegal",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 1/2)\n\nN° 161 Rjbad236\nN° 183 BB FA\nN° 067 METH THE KING\nN° 055 Osh Ledaga\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #senegal",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Sénégal (épisode 1/2)\n\nN° 161 Rjbad236\nN° 183 BB FA\nN° 067 METH THE KING\nN° 055 Osh Ledaga\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #senegal",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "161",
+      "name": "Rjbad236",
+      "country": "Sénégal"
+    },
+    {
+      "number": "183",
+      "name": "BB FA",
+      "country": "Sénégal"
+    },
+    {
+      "number": "067",
+      "name": "METH THE KING",
+      "country": "Sénégal"
+    },
+    {
+      "number": "055",
+      "name": "Osh Ledaga",
+      "country": "Sénégal"
+    }
+  ],
+  "duration_s": 36
+}

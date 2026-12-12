@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-11-pays-benin-2",
+  "type": "country",
+  "date": "2026-12-11",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Bénin · épisode 2 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Bénin. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 2/2)\nN° 089 Pecyano · N° 151 Trasador · N° 009 Max-Spirit · N° 075 Christian Jo · N° 166 PRINCE OF TYKIANRO · N° 036 Akp jogar\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #benin",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 2/2)\n\nN° 089 Pecyano\nN° 151 Trasador\nN° 009 Max-Spirit\nN° 075 Christian Jo\nN° 166 PRINCE OF TYKIANRO\nN° 036 Akp jogar\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #benin",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 2/2)\n\nN° 089 Pecyano\nN° 151 Trasador\nN° 009 Max-Spirit\nN° 075 Christian Jo\nN° 166 PRINCE OF TYKIANRO\nN° 036 Akp jogar\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #benin",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "089",
+      "name": "Pecyano",
+      "country": "Bénin"
+    },
+    {
+      "number": "151",
+      "name": "Trasador",
+      "country": "Bénin"
+    },
+    {
+      "number": "009",
+      "name": "Max-Spirit",
+      "country": "Bénin"
+    },
+    {
+      "number": "075",
+      "name": "Christian Jo",
+      "country": "Bénin"
+    },
+    {
+      "number": "166",
+      "name": "PRINCE OF TYKIANRO",
+      "country": "Bénin"
+    },
+    {
+      "number": "036",
+      "name": "Akp jogar",
+      "country": "Bénin"
+    }
+  ],
+  "duration_s": 48
+}

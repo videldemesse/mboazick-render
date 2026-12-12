@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-09-pays-benin-1",
+  "type": "country",
+  "date": "2026-12-09",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Bénin · épisode 1 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Bénin. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 1/2)\nN° 069 Ghalib du ciel · N° 187 NACOSA'S    MUSIC · N° 119 Desto Wê · N° 216 GRYMMO · N° 023 Den-cie · N° 054 Drive-M\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #benin",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 1/2)\n\nN° 069 Ghalib du ciel\nN° 187 NACOSA'S    MUSIC\nN° 119 Desto Wê\nN° 216 GRYMMO\nN° 023 Den-cie\nN° 054 Drive-M\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #benin",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Bénin (épisode 1/2)\n\nN° 069 Ghalib du ciel\nN° 187 NACOSA'S    MUSIC\nN° 119 Desto Wê\nN° 216 GRYMMO\nN° 023 Den-cie\nN° 054 Drive-M\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #benin",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "069",
+      "name": "Ghalib du ciel",
+      "country": "Bénin"
+    },
+    {
+      "number": "187",
+      "name": "NACOSA'S    MUSIC",
+      "country": "Bénin"
+    },
+    {
+      "number": "119",
+      "name": "Desto Wê",
+      "country": "Bénin"
+    },
+    {
+      "number": "216",
+      "name": "GRYMMO",
+      "country": "Bénin"
+    },
+    {
+      "number": "023",
+      "name": "Den-cie",
+      "country": "Bénin"
+    },
+    {
+      "number": "054",
+      "name": "Drive-M",
+      "country": "Bénin"
+    }
+  ],
+  "duration_s": 48
+}

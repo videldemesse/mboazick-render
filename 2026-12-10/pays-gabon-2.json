@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-10-pays-gabon-2",
+  "type": "country",
+  "date": "2026-12-10",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 2 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Gabon. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 2/4)\nN° 129 Ronnel l’enfant sia · N° 150 le Malizien · N° 199 K9 LA MÉLO · N° 037 Lev1keur · N° 049 Leo la menace\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 2/4)\n\nN° 129 Ronnel l’enfant sia\nN° 150 le Malizien\nN° 199 K9 LA MÉLO\nN° 037 Lev1keur\nN° 049 Leo la menace\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 2/4)\n\nN° 129 Ronnel l’enfant sia\nN° 150 le Malizien\nN° 199 K9 LA MÉLO\nN° 037 Lev1keur\nN° 049 Leo la menace\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "129",
+      "name": "Ronnel l’enfant sia",
+      "country": "Gabon"
+    },
+    {
+      "number": "150",
+      "name": "le Malizien",
+      "country": "Gabon"
+    },
+    {
+      "number": "199",
+      "name": "K9 LA MÉLO",
+      "country": "Gabon"
+    },
+    {
+      "number": "037",
+      "name": "Lev1keur",
+      "country": "Gabon"
+    },
+    {
+      "number": "049",
+      "name": "Leo la menace",
+      "country": "Gabon"
+    }
+  ],
+  "duration_s": 42
+}

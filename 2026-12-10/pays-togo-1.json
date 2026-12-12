@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-10-pays-togo-1",
+  "type": "country",
+  "date": "2026-12-10",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Togo · épisode 1 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Togo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 1/4)\nN° 043 Young Ricch NBA · N° 012 Popmarius · N° 026 Mr maroun belbeaut · N° 192 Storm Man ADT · N° 040 Kellyson Officiel\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 1/4)\n\nN° 043 Young Ricch NBA\nN° 012 Popmarius\nN° 026 Mr maroun belbeaut\nN° 192 Storm Man ADT\nN° 040 Kellyson Officiel\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 1/4)\n\nN° 043 Young Ricch NBA\nN° 012 Popmarius\nN° 026 Mr maroun belbeaut\nN° 192 Storm Man ADT\nN° 040 Kellyson Officiel\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "043",
+      "name": "Young Ricch NBA",
+      "country": "Togo"
+    },
+    {
+      "number": "012",
+      "name": "Popmarius",
+      "country": "Togo"
+    },
+    {
+      "number": "026",
+      "name": "Mr maroun belbeaut",
+      "country": "Togo"
+    },
+    {
+      "number": "192",
+      "name": "Storm Man ADT",
+      "country": "Togo"
+    },
+    {
+      "number": "040",
+      "name": "Kellyson Officiel",
+      "country": "Togo"
+    }
+  ],
+  "duration_s": 42
+}

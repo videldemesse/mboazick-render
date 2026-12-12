@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-05-pays-cote-d-ivoire-5",
+  "type": "country",
+  "date": "2026-12-05",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 5 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la Côte d'Ivoire. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 5/6)\nN° 149 Félix CHARO GNALE · N° 169 SAI F BOY · N° 063 Cxrneill · N° 160 DjassFlache · N° 099 15TRAPYYY · N° 117 Vianney\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 5/6)\n\nN° 149 Félix CHARO GNALE\nN° 169 SAI F BOY\nN° 063 Cxrneill\nN° 160 DjassFlache\nN° 099 15TRAPYYY\nN° 117 Vianney\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 5/6)\n\nN° 149 Félix CHARO GNALE\nN° 169 SAI F BOY\nN° 063 Cxrneill\nN° 160 DjassFlache\nN° 099 15TRAPYYY\nN° 117 Vianney\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "149",
+      "name": "Félix CHARO GNALE",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "169",
+      "name": "SAI F BOY",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "063",
+      "name": "Cxrneill",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "160",
+      "name": "DjassFlache",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "099",
+      "name": "15TRAPYYY",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "117",
+      "name": "Vianney",
+      "country": "Côte d'Ivoire"
+    }
+  ],
+  "duration_s": 48
+}

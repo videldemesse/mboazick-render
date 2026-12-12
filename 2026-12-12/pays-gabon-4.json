@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-12-pays-gabon-4",
+  "type": "country",
+  "date": "2026-12-12",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 4 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Gabon. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 4/4)\nN° 136 Jay BMk · N° 010 LA BOUSSOLE · N° 041 Allan loïss · N° 032 The Gester Building · N° 134 IZI DEE BWITI WAIZE\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 4/4)\n\nN° 136 Jay BMk\nN° 010 LA BOUSSOLE\nN° 041 Allan loïss\nN° 032 The Gester Building\nN° 134 IZI DEE BWITI WAIZE\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Gabon (épisode 4/4)\n\nN° 136 Jay BMk\nN° 010 LA BOUSSOLE\nN° 041 Allan loïss\nN° 032 The Gester Building\nN° 134 IZI DEE BWITI WAIZE\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #gabon",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "136",
+      "name": "Jay BMk",
+      "country": "Gabon"
+    },
+    {
+      "number": "010",
+      "name": "LA BOUSSOLE",
+      "country": "Gabon"
+    },
+    {
+      "number": "041",
+      "name": "Allan loïss",
+      "country": "Gabon"
+    },
+    {
+      "number": "032",
+      "name": "The Gester Building",
+      "country": "Gabon"
+    },
+    {
+      "number": "134",
+      "name": "IZI DEE BWITI WAIZE",
+      "country": "Gabon"
+    }
+  ],
+  "duration_s": 42
+}

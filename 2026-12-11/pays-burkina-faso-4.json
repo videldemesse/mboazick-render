@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-11-pays-burkina-faso-4",
+  "type": "country",
+  "date": "2026-12-11",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 4 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Burkina Faso. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 4/4)\nN° 019 YOUNG K LE S OFFICIEL · N° 082 KING TRESOR OFF · N° 033 Samido Suspect · N° 170 Tifla pump · N° 042 RIFCHE BOY\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 4/4)\n\nN° 019 YOUNG K LE S OFFICIEL\nN° 082 KING TRESOR OFF\nN° 033 Samido Suspect\nN° 170 Tifla pump\nN° 042 RIFCHE BOY\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 4/4)\n\nN° 019 YOUNG K LE S OFFICIEL\nN° 082 KING TRESOR OFF\nN° 033 Samido Suspect\nN° 170 Tifla pump\nN° 042 RIFCHE BOY\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "019",
+      "name": "YOUNG K LE S OFFICIEL",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "082",
+      "name": "KING TRESOR OFF",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "033",
+      "name": "Samido Suspect",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "170",
+      "name": "Tifla pump",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "042",
+      "name": "RIFCHE BOY",
+      "country": "Burkina Faso"
+    }
+  ],
+  "duration_s": 42
+}

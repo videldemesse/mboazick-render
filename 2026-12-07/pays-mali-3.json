@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-07-pays-mali-3",
+  "type": "country",
+  "date": "2026-12-07",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Mali · épisode 3 sur 3",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Mali. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 3/3)\nN° 014 Cheickane · N° 110 Daka Whiz · N° 121 45 CENT BABY · N° 162 Dou Freshh · N° 200 CHEICK BI OG\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 3/3)\n\nN° 014 Cheickane\nN° 110 Daka Whiz\nN° 121 45 CENT BABY\nN° 162 Dou Freshh\nN° 200 CHEICK BI OG\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Mali (épisode 3/3)\n\nN° 014 Cheickane\nN° 110 Daka Whiz\nN° 121 45 CENT BABY\nN° 162 Dou Freshh\nN° 200 CHEICK BI OG\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #mali",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "014",
+      "name": "Cheickane",
+      "country": "Mali"
+    },
+    {
+      "number": "110",
+      "name": "Daka Whiz",
+      "country": "Mali"
+    },
+    {
+      "number": "121",
+      "name": "45 CENT BABY",
+      "country": "Mali"
+    },
+    {
+      "number": "162",
+      "name": "Dou Freshh",
+      "country": "Mali"
+    },
+    {
+      "number": "200",
+      "name": "CHEICK BI OG",
+      "country": "Mali"
+    }
+  ],
+  "duration_s": 41
+}

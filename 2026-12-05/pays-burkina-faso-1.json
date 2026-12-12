@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-05-pays-burkina-faso-1",
+  "type": "country",
+  "date": "2026-12-05",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 1 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Burkina Faso. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 1/4)\nN° 028 Sk One · N° 173 Tuto boss · N° 052 DRAÏCK_/ · N° 070 ONE SB · N° 007 Risto Carter\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 1/4)\n\nN° 028 Sk One\nN° 173 Tuto boss\nN° 052 DRAÏCK_/\nN° 070 ONE SB\nN° 007 Risto Carter\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 1/4)\n\nN° 028 Sk One\nN° 173 Tuto boss\nN° 052 DRAÏCK_/\nN° 070 ONE SB\nN° 007 Risto Carter\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "028",
+      "name": "Sk One",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "173",
+      "name": "Tuto boss",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "052",
+      "name": "DRAÏCK_/",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "070",
+      "name": "ONE SB",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "007",
+      "name": "Risto Carter",
+      "country": "Burkina Faso"
+    }
+  ],
+  "duration_s": 42
+}

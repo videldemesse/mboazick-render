@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-06-pays-cameroun-4",
+  "type": "country",
+  "date": "2026-12-06",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 4 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Cameroun. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 4/4)\nN° 047 Yumi · N° 068 ARN · N° 167 Ga-bro · N° 057 Nico · N° 218 Byblues Moon\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 4/4)\n\nN° 047 Yumi\nN° 068 ARN\nN° 167 Ga-bro\nN° 057 Nico\nN° 218 Byblues Moon\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 4/4)\n\nN° 047 Yumi\nN° 068 ARN\nN° 167 Ga-bro\nN° 057 Nico\nN° 218 Byblues Moon\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "047",
+      "name": "Yumi",
+      "country": "Cameroun"
+    },
+    {
+      "number": "068",
+      "name": "ARN",
+      "country": "Cameroun"
+    },
+    {
+      "number": "167",
+      "name": "Ga-bro",
+      "country": "Cameroun"
+    },
+    {
+      "number": "057",
+      "name": "Nico",
+      "country": "Cameroun"
+    },
+    {
+      "number": "218",
+      "name": "Byblues Moon",
+      "country": "Cameroun"
+    }
+  ],
+  "duration_s": 41
+}

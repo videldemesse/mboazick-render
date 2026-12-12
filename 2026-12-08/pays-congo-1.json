@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-08-pays-congo-1",
+  "type": "country",
+  "date": "2026-12-08",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Congo · épisode 1 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Congo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 1/6)\nN° 175 RAKINE JAMES · N° 140 SH-GHETTO BL7 · N° 208 Brother Klerch · N° 146 Mr Popokabaka · N° 148 KIXA · N° 184 Arthur king\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 1/6)\n\nN° 175 RAKINE JAMES\nN° 140 SH-GHETTO BL7\nN° 208 Brother Klerch\nN° 146 Mr Popokabaka\nN° 148 KIXA\nN° 184 Arthur king\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 1/6)\n\nN° 175 RAKINE JAMES\nN° 140 SH-GHETTO BL7\nN° 208 Brother Klerch\nN° 146 Mr Popokabaka\nN° 148 KIXA\nN° 184 Arthur king\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "175",
+      "name": "RAKINE JAMES",
+      "country": "Congo"
+    },
+    {
+      "number": "140",
+      "name": "SH-GHETTO BL7",
+      "country": "Congo"
+    },
+    {
+      "number": "208",
+      "name": "Brother Klerch",
+      "country": "Congo"
+    },
+    {
+      "number": "146",
+      "name": "Mr Popokabaka",
+      "country": "Congo"
+    },
+    {
+      "number": "148",
+      "name": "KIXA",
+      "country": "Congo"
+    },
+    {
+      "number": "184",
+      "name": "Arthur king",
+      "country": "Congo"
+    }
+  ],
+  "duration_s": 47
+}

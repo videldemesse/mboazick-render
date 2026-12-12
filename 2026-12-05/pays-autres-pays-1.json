@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-05-pays-autres-pays-1",
+  "type": "country",
+  "date": "2026-12-05",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats d'autres pays",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats d'autres pays. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats d'autres pays\nN° 073 Denis · N° 155 Ragane RegaRega · N° 154 Mr Early · N° 096 Raphaël\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 073 Denis\nN° 155 Ragane RegaRega\nN° 154 Mr Early\nN° 096 Raphaël\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 073 Denis\nN° 155 Ragane RegaRega\nN° 154 Mr Early\nN° 096 Raphaël\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "073",
+      "name": "Denis",
+      "country": "Guinée Équatoriale"
+    },
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar"
+    },
+    {
+      "number": "154",
+      "name": "Mr Early",
+      "country": "Ghana"
+    },
+    {
+      "number": "096",
+      "name": "Raphaël",
+      "country": "Autre"
+    }
+  ],
+  "duration_s": 38
+}

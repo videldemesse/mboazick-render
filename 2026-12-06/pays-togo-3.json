@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-06-pays-togo-3",
+  "type": "country",
+  "date": "2026-12-06",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Togo · épisode 3 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Togo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 3/4)\nN° 050 LL FOX DOUMEVI · N° 027 Cephastars · N° 046 Samsnido · N° 072 BGM ph · N° 135 Baby le catalyseur\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 3/4)\n\nN° 050 LL FOX DOUMEVI\nN° 027 Cephastars\nN° 046 Samsnido\nN° 072 BGM ph\nN° 135 Baby le catalyseur\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Togo (épisode 3/4)\n\nN° 050 LL FOX DOUMEVI\nN° 027 Cephastars\nN° 046 Samsnido\nN° 072 BGM ph\nN° 135 Baby le catalyseur\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #togo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "050",
+      "name": "LL FOX DOUMEVI",
+      "country": "Togo"
+    },
+    {
+      "number": "027",
+      "name": "Cephastars",
+      "country": "Togo"
+    },
+    {
+      "number": "046",
+      "name": "Samsnido",
+      "country": "Togo"
+    },
+    {
+      "number": "072",
+      "name": "BGM ph",
+      "country": "Togo"
+    },
+    {
+      "number": "135",
+      "name": "Baby le catalyseur",
+      "country": "Togo"
+    }
+  ],
+  "duration_s": 42
+}

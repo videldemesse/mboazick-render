@@ -1,0 +1,262 @@
+{
+  "updated": "2026-12-12",
+  "keep_days": 7,
+  "videos": [
+    {
+      "id": "2026-12-12-classement",
+      "date": "2026-12-12",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 12",
+      "file": "2026-12-12/classement.mp4",
+      "json": "2026-12-12/classement.json"
+    },
+    {
+      "id": "2026-12-12-pays-burkina-faso-3",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 3 sur 4",
+      "file": "2026-12-12/pays-burkina-faso-3.mp4",
+      "json": "2026-12-12/pays-burkina-faso-3.json"
+    },
+    {
+      "id": "2026-12-12-pays-gabon-4",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 4 sur 4",
+      "file": "2026-12-12/pays-gabon-4.mp4",
+      "json": "2026-12-12/pays-gabon-4.json"
+    },
+    {
+      "id": "2026-12-12-pays-guinee-2",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de Guinée · épisode 2 sur 2",
+      "file": "2026-12-12/pays-guinee-2.mp4",
+      "json": "2026-12-12/pays-guinee-2.json"
+    },
+    {
+      "id": "2026-12-11-classement",
+      "date": "2026-12-11",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 11",
+      "file": "2026-12-11/classement.mp4",
+      "json": "2026-12-11/classement.json"
+    },
+    {
+      "id": "2026-12-11-pays-benin-2",
+      "date": "2026-12-11",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Bénin · épisode 2 sur 2",
+      "file": "2026-12-11/pays-benin-2.mp4",
+      "json": "2026-12-11/pays-benin-2.json"
+    },
+    {
+      "id": "2026-12-11-pays-burkina-faso-4",
+      "date": "2026-12-11",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 4 sur 4",
+      "file": "2026-12-11/pays-burkina-faso-4.mp4",
+      "json": "2026-12-11/pays-burkina-faso-4.json"
+    },
+    {
+      "id": "2026-12-11-pays-cote-d-ivoire-1",
+      "date": "2026-12-11",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 1 sur 6",
+      "file": "2026-12-11/pays-cote-d-ivoire-1.mp4",
+      "json": "2026-12-11/pays-cote-d-ivoire-1.json"
+    },
+    {
+      "id": "2026-12-10-classement",
+      "date": "2026-12-10",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 10",
+      "file": "2026-12-10/classement.mp4",
+      "json": "2026-12-10/classement.json"
+    },
+    {
+      "id": "2026-12-10-pays-gabon-2",
+      "date": "2026-12-10",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 2 sur 4",
+      "file": "2026-12-10/pays-gabon-2.mp4",
+      "json": "2026-12-10/pays-gabon-2.json"
+    },
+    {
+      "id": "2026-12-10-pays-senegal-1",
+      "date": "2026-12-10",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Sénégal · épisode 1 sur 2",
+      "file": "2026-12-10/pays-senegal-1.mp4",
+      "json": "2026-12-10/pays-senegal-1.json"
+    },
+    {
+      "id": "2026-12-10-pays-togo-1",
+      "date": "2026-12-10",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Togo · épisode 1 sur 4",
+      "file": "2026-12-10/pays-togo-1.mp4",
+      "json": "2026-12-10/pays-togo-1.json"
+    },
+    {
+      "id": "2026-12-09-classement",
+      "date": "2026-12-09",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 9",
+      "file": "2026-12-09/classement.mp4",
+      "json": "2026-12-09/classement.json"
+    },
+    {
+      "id": "2026-12-09-pays-benin-1",
+      "date": "2026-12-09",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Bénin · épisode 1 sur 2",
+      "file": "2026-12-09/pays-benin-1.mp4",
+      "json": "2026-12-09/pays-benin-1.json"
+    },
+    {
+      "id": "2026-12-09-pays-cameroun-3",
+      "date": "2026-12-09",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 3 sur 4",
+      "file": "2026-12-09/pays-cameroun-3.mp4",
+      "json": "2026-12-09/pays-cameroun-3.json"
+    },
+    {
+      "id": "2026-12-09-pays-rdc-1",
+      "date": "2026-12-09",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la RDC · épisode 1 sur 2",
+      "file": "2026-12-09/pays-rdc-1.mp4",
+      "json": "2026-12-09/pays-rdc-1.json"
+    },
+    {
+      "id": "2026-12-08-classement",
+      "date": "2026-12-08",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 8",
+      "file": "2026-12-08/classement.mp4",
+      "json": "2026-12-08/classement.json"
+    },
+    {
+      "id": "2026-12-08-pays-cameroun-1",
+      "date": "2026-12-08",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 1 sur 4",
+      "file": "2026-12-08/pays-cameroun-1.mp4",
+      "json": "2026-12-08/pays-cameroun-1.json"
+    },
+    {
+      "id": "2026-12-08-pays-congo-1",
+      "date": "2026-12-08",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 1 sur 6",
+      "file": "2026-12-08/pays-congo-1.mp4",
+      "json": "2026-12-08/pays-congo-1.json"
+    },
+    {
+      "id": "2026-12-08-pays-togo-2",
+      "date": "2026-12-08",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Togo · épisode 2 sur 4",
+      "file": "2026-12-08/pays-togo-2.mp4",
+      "json": "2026-12-08/pays-togo-2.json"
+    },
+    {
+      "id": "2026-12-07-classement",
+      "date": "2026-12-07",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 7",
+      "file": "2026-12-07/classement.mp4",
+      "json": "2026-12-07/classement.json"
+    },
+    {
+      "id": "2026-12-07-pays-cote-d-ivoire-6",
+      "date": "2026-12-07",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 6 sur 6",
+      "file": "2026-12-07/pays-cote-d-ivoire-6.mp4",
+      "json": "2026-12-07/pays-cote-d-ivoire-6.json"
+    },
+    {
+      "id": "2026-12-07-pays-guinee-1",
+      "date": "2026-12-07",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de Guinée · épisode 1 sur 2",
+      "file": "2026-12-07/pays-guinee-1.mp4",
+      "json": "2026-12-07/pays-guinee-1.json"
+    },
+    {
+      "id": "2026-12-07-pays-mali-3",
+      "date": "2026-12-07",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Mali · épisode 3 sur 3",
+      "file": "2026-12-07/pays-mali-3.mp4",
+      "json": "2026-12-07/pays-mali-3.json"
+    },
+    {
+      "id": "2026-12-06-classement",
+      "date": "2026-12-06",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 6",
+      "file": "2026-12-06/classement.mp4",
+      "json": "2026-12-06/classement.json"
+    },
+    {
+      "id": "2026-12-06-pays-cameroun-4",
+      "date": "2026-12-06",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 4 sur 4",
+      "file": "2026-12-06/pays-cameroun-4.mp4",
+      "json": "2026-12-06/pays-cameroun-4.json"
+    },
+    {
+      "id": "2026-12-06-pays-congo-3",
+      "date": "2026-12-06",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 3 sur 6",
+      "file": "2026-12-06/pays-congo-3.mp4",
+      "json": "2026-12-06/pays-congo-3.json"
+    },
+    {
+      "id": "2026-12-06-pays-togo-3",
+      "date": "2026-12-06",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Togo · épisode 3 sur 4",
+      "file": "2026-12-06/pays-togo-3.mp4",
+      "json": "2026-12-06/pays-togo-3.json"
+    },
+    {
+      "id": "2026-12-05-classement",
+      "date": "2026-12-05",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 5",
+      "file": "2026-12-05/classement.mp4",
+      "json": "2026-12-05/classement.json"
+    },
+    {
+      "id": "2026-12-05-pays-autres-pays-1",
+      "date": "2026-12-05",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats d'autres pays",
+      "file": "2026-12-05/pays-autres-pays-1.mp4",
+      "json": "2026-12-05/pays-autres-pays-1.json"
+    },
+    {
+      "id": "2026-12-05-pays-burkina-faso-1",
+      "date": "2026-12-05",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 1 sur 4",
+      "file": "2026-12-05/pays-burkina-faso-1.mp4",
+      "json": "2026-12-05/pays-burkina-faso-1.json"
+    },
+    {
+      "id": "2026-12-05-pays-cote-d-ivoire-5",
+      "date": "2026-12-05",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 5 sur 6",
+      "file": "2026-12-05/pays-cote-d-ivoire-5.mp4",
+      "json": "2026-12-05/pays-cote-d-ivoire-5.json"
+    }
+  ]
+}

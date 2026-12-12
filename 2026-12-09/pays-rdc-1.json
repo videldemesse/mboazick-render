@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-09-pays-rdc-1",
+  "type": "country",
+  "date": "2026-12-09",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la RDC · épisode 1 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la RDC. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 1/2)\nN° 204 Dav Santos · N° 083 KIM’S · N° 158 Black Marcus · N° 180 Ɓɛƴmıɲe · N° 194 Mj sees · N° 188 TIGRE\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 1/2)\n\nN° 204 Dav Santos\nN° 083 KIM’S\nN° 158 Black Marcus\nN° 180 Ɓɛƴmıɲe\nN° 194 Mj sees\nN° 188 TIGRE\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la RDC (épisode 1/2)\n\nN° 204 Dav Santos\nN° 083 KIM’S\nN° 158 Black Marcus\nN° 180 Ɓɛƴmıɲe\nN° 194 Mj sees\nN° 188 TIGRE\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "204",
+      "name": "Dav Santos",
+      "country": "RDC"
+    },
+    {
+      "number": "083",
+      "name": "KIM’S",
+      "country": "RDC"
+    },
+    {
+      "number": "158",
+      "name": "Black Marcus",
+      "country": "RDC"
+    },
+    {
+      "number": "180",
+      "name": "Ɓɛƴmıɲe",
+      "country": "RDC"
+    },
+    {
+      "number": "194",
+      "name": "Mj sees",
+      "country": "RDC"
+    },
+    {
+      "number": "188",
+      "name": "TIGRE",
+      "country": "RDC"
+    }
+  ],
+  "duration_s": 47
+}

@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-09-pays-cameroun-3",
+  "type": "country",
+  "date": "2026-12-09",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 3 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Cameroun. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 3/4)\nN° 114 Seemeseesinger  INTER JC · N° 138 Sapala Mélomane · N° 128 Vyro - strapeur · N° 202 jovial · N° 182 Mixter Clams\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 3/4)\n\nN° 114 Seemeseesinger  INTER JC\nN° 138 Sapala Mélomane\nN° 128 Vyro - strapeur\nN° 202 jovial\nN° 182 Mixter Clams\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 3/4)\n\nN° 114 Seemeseesinger  INTER JC\nN° 138 Sapala Mélomane\nN° 128 Vyro - strapeur\nN° 202 jovial\nN° 182 Mixter Clams\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "114",
+      "name": "Seemeseesinger  INTER JC",
+      "country": "Cameroun"
+    },
+    {
+      "number": "138",
+      "name": "Sapala Mélomane",
+      "country": "Cameroun"
+    },
+    {
+      "number": "128",
+      "name": "Vyro - strapeur",
+      "country": "Cameroun"
+    },
+    {
+      "number": "202",
+      "name": "jovial",
+      "country": "Cameroun"
+    },
+    {
+      "number": "182",
+      "name": "Mixter Clams",
+      "country": "Cameroun"
+    }
+  ],
+  "duration_s": 41
+}

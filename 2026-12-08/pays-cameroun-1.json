@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-08-pays-cameroun-1",
+  "type": "country",
+  "date": "2026-12-08",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 1 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Cameroun. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 1/4)\nN° 123 Yoma P · N° 118 ELMAL · N° 152 Ekango Merline / Karlix Gyal · N° 003 SAPPALA DIABLO · N° 006 PK@13 · N° 084 Al Kasim\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 1/4)\n\nN° 123 Yoma P\nN° 118 ELMAL\nN° 152 Ekango Merline / Karlix Gyal\nN° 003 SAPPALA DIABLO\nN° 006 PK@13\nN° 084 Al Kasim\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Cameroun (épisode 1/4)\n\nN° 123 Yoma P\nN° 118 ELMAL\nN° 152 Ekango Merline / Karlix Gyal\nN° 003 SAPPALA DIABLO\nN° 006 PK@13\nN° 084 Al Kasim\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "123",
+      "name": "Yoma P",
+      "country": "Cameroun"
+    },
+    {
+      "number": "118",
+      "name": "ELMAL",
+      "country": "Cameroun"
+    },
+    {
+      "number": "152",
+      "name": "Ekango Merline / Karlix Gyal",
+      "country": "Cameroun"
+    },
+    {
+      "number": "003",
+      "name": "SAPPALA DIABLO",
+      "country": "Cameroun"
+    },
+    {
+      "number": "006",
+      "name": "PK@13",
+      "country": "Cameroun"
+    },
+    {
+      "number": "084",
+      "name": "Al Kasim",
+      "country": "Cameroun"
+    }
+  ],
+  "duration_s": 47
+}
