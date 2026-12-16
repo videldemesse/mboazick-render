@@ -1,0 +1,78 @@
+# Vidéos playback des qualifiés MBOAZICK Talent : allégées (720p, 90 s max) puis rangées sur la branche `talent-demos`.
+# Déclenché par le site à chaque envoi, et toutes les heures en filet de sécurité. Secret requis : MBOAZICK_RENDER_SECRET.
+name: Vidéos playback Talent
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 * * * *"
+
+concurrency:
+  group: talent-demos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  demos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - name: Rien à faire ?
+        id: gate
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+        run: |
+          if [ -z "$MBOAZICK_RENDER_SECRET" ]; then echo "Secret absent."; echo "go=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          n=$(curl -s -H "X-Render-Secret: $MBOAZICK_RENDER_SECRET" "$MBOAZICK_API/render-jobs/talent-demos/pending" | python3 -c "import sys,json; print(json.load(sys.stdin).get('count',0))" 2>/dev/null || echo 0)
+          echo "Vidéos en attente : $n"
+          if [ "$n" -gt 0 ]; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          sparse-checkout: |
+            backend/content_video
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - name: Installer les outils
+        if: steps.gate.outputs.go == '1'
+        run: pip install --quiet "pillow==12.2.0" "numpy==2.4.4" requests imageio-ffmpeg
+
+      - name: Alléger les vidéos
+        if: steps.gate.outputs.go == '1'
+        working-directory: backend
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          OUT_DIR: ${{ github.workspace }}/out
+        run: python -m content_video.talent_demo_worker
+
+      - name: Ranger sur la branche talent-demos et prévenir le site
+        if: steps.gate.outputs.go == '1'
+        env:
+          MBOAZICK_API: ${{ vars.MBOAZICK_API || 'https://mboazick.com/api' }}
+          MBOAZICK_RENDER_SECRET: ${{ secrets.MBOAZICK_RENDER_SECRET }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f out/_jobs.json ] || [ "$(cat out/_jobs.json)" = "[]" ]; then echo "Rien à ranger."; exit 0; fi
+          url="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          set +e
+          ( git clone -q --depth 1 --branch talent-demos "$url" pub || mkdir -p pub ) \
+          && rm -rf pub/.git \
+          && python backend/content_video/talent_demo_publish.py merge pub out \
+          && cd pub && git init -q && git checkout -q -b talent-demos && git add -A \
+          && git -c user.name="mboazick-render" -c user.email="render@mboazick.com" commit -q -m "Vidéos playback $(date -u +%F)" \
+          && git push -q --force "$url" talent-demos
+          rc=$?
+          sha=$(git rev-parse HEAD 2>/dev/null)
+          cd "$GITHUB_WORKSPACE"
+          if [ $rc -eq 0 ]; then PUB_SHA="$sha" python backend/content_video/talent_demo_publish.py report out ok
+          else python backend/content_video/talent_demo_publish.py report out "dépôt sur la branche talent-demos impossible (code $rc)"; fi
+          exit 0

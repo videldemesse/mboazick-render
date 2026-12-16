@@ -144,6 +144,46 @@ def render_ranking(spec, files, out, ffmpeg):
     return total
 
 
+# ------------------------------------------------------------------ « Les qualifiés »
+def render_qualified(spec, files, out, ffmpeg):
+    photos = {k[len("photo-"):]: open(v, "rb").read() for k, v in files.items() if k.startswith("photo-")}
+    logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
+    pages = spec["pages"]
+    with tempfile.TemporaryDirectory() as tmp:
+        s = Segments(ffmpeg, tmp)
+        s.still(R.qualified_title(spec), 3.5, fade=False)
+        for k, page in enumerate(pages, 1):
+            s.still(R.qualified_page(spec, photos, page, k, len(pages)), 4.0, fade=True)
+        s.still(R.qualified_outro(spec), 5.0)
+        if (spec.get("sponsor") or {}).get("enabled"):
+            s.still(R.sponsor(spec, logo), 4.0)
+        total = s.t
+        video = s.join(os.path.join(tmp, "v.mp4"))
+        ins, parts, idx = [], [], 1
+        voice, music = files.get("voice"), files.get("music")
+        if music:
+            m_start = float(spec.get("music_start") or 0)
+            if not spec.get("music_manual"):
+                m_start = best_start(ffmpeg, music, min(total, 30.0)) or m_start
+            ins.append((["-ss", f"{m_start:.2f}", "-t", f"{total + 1:.2f}"], music))
+            parts.append(f"[{idx}:a]aresample=44100,apad,atrim=duration={total:.2f},volume=0.5,"
+                         f"afade=t=in:st=0:d=1,afade=t=out:st={total - 1.5:.2f}:d=1.5[m]")
+            idx += 1
+        if voice:
+            ins.append(([], voice))
+            parts.append(f"[{idx}:a]aresample=44100,adelay=400|400,apad,atrim=duration={total:.2f},volume=1.6[vo]")
+            idx += 1
+        if music and voice:
+            parts.append("[vo]asplit=2[vo1][vo2];[m][vo1]sidechaincompress=threshold=0.03:ratio=10:attack=20:release=400[md];"
+                         "[md][vo2]amix=inputs=2:duration=first:normalize=0[a]")
+        elif music:
+            parts.append("[m]anull[a]")
+        elif voice:
+            parts.append("[vo]anull[a]")
+        mux(ffmpeg, video, ins, ";".join(parts), out, total)
+    return total
+
+
 # ------------------------------------------------------------------ épisode par pays
 CANDIDATE_SECONDS = 5.5
 
@@ -317,7 +357,7 @@ def run_job(job, ffmpeg, out_dir):
             with open(files[name], "wb") as f:
                 f.write(r.content)
         out = os.path.join(tmp, "video.mp4")
-        render = {"ranking": render_ranking, "top3": render_top3}.get(job["kind"], render_country)
+        render = {"ranking": render_ranking, "top3": render_top3, "qualified": render_qualified}.get(job["kind"], render_country)
         total = render(job["spec"], files, out, ffmpeg)
         with open(out, "rb") as v:
             r = call("POST", f"/render-jobs/talent-videos/{job['id']}/result",

@@ -339,3 +339,63 @@ def top3_outro(spec: dict) -> Image.Image:
     y = K._text_c(d, rows, f, W / 2, y, GOLD_A, gap=1.15)
     K._text_c(d, ["1 vote gratuit par compte"], _font(FONT_M, 44), W / 2, y + 40, SOFT)
     return c
+
+
+# ------------------------------------------------------------------ « Les qualifiés » (fin d'un tour)
+def qualified_title(spec: dict) -> Image.Image:
+    c = _base(glow=(212, 175, 55))
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", False)
+    y = int(H * 0.27)
+    lg = _logo_rgba(520)
+    c.alpha_composite(lg, ((W - lg.width) // 2, y))
+    y += lg.height + 40
+    y = K._text_c(d, [f"LES {spec['count']}"], _font(FONT_B, 170), W / 2, y, GOLD_A, gap=1.0)
+    y = K._text_c(d, ["QUALIFIÉS"], _font(FONT_B, 120), W / 2, y, WHITE, gap=1.0)
+    K._pill(d, f"pour les {spec['round_label'].lower()}", _font(FONT_M, 46), W / 2, y + 40, (24, 52, 38, 255), WHITE)
+    return c
+
+
+def qualified_page(spec: dict, photos: dict, page: list, k: int, n: int) -> Image.Image:
+    """8 qualifiés par page : photo ronde, numéro, nom, pays (2 colonnes × 4 lignes)."""
+    c = _base()
+    d = ImageDraw.Draw(c)
+    top = _header(c, d, f"{spec['round_label']} · {k}/{n}", False)
+    col_w = (W - 120) // 2
+    cell_h = (H - top - 220) // 4
+    for i, r in enumerate(page):
+        cx = 60 + (i % 2) * col_w + col_w // 2
+        cy = top + 20 + (i // 2) * cell_h
+        side = min(250, cell_h - 160)
+        av = _avatar(photos.get(r["entry_id"]), side, ring=5)
+        c.alpha_composite(av, (cx - side // 2, cy))
+        d.rounded_rectangle((cx - 70, cy + side - 28, cx + 70, cy + side + 22), 25, fill=GOLD_A)
+        num = f"N° {r['number']}"
+        f = _font(FONT_B, 32)
+        d.text((cx - d.textlength(num, font=f) / 2, cy + side - 22), num, font=f, fill=INK)
+        nf, rows = K._fit(d, r["name"], FONT_B, col_w - 40, 44, 26, 1)
+        K._text_c(d, rows, nf, cx, cy + side + 36, WHITE)
+        if r.get("country"):
+            K._text_c(d, [r["country"]], _font(FONT_M, 30), cx, cy + side + 36 + nf.size * 1.25, GREY)
+    K._text_c(d, [spec.get("short") or "mboazick.com/talent"], _font(FONT_B, 44), W / 2, H - 150, GREEN_A)
+    return c
+
+
+def qualified_outro(spec: dict) -> Image.Image:
+    c = _base()
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", False)
+    y = int(H * 0.25)
+    for line, size, col in (("PROCHAINE ÉTAPE", 60, GOLD_A), (spec.get("next_line") or "Vidéo playback", 92, WHITE),
+                            ("+ jury en direct", 70, SOFT)):
+        f, rows = K._fit(d, line, FONT_B, W - 140, size, 40, 2)
+        y = K._text_c(d, rows, f, W / 2, y, col, gap=1.05) + 30
+    y += 50
+    K._text_c(d, ["Les votes repartent à zéro"], _font(FONT_M, 50), W / 2, y, SOFT)
+    short = spec.get("short") or "mboazick.com/talent"
+    f = _font(FONT_B, 66)
+    tw = d.textlength(short, font=f)
+    y += 120
+    d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 16), short, font=f, fill=INK)
+    return c
