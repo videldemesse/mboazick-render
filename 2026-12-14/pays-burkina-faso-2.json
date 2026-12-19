@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-14-pays-burkina-faso-2",
+  "type": "country",
+  "date": "2026-12-14",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 2 sur 4",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Burkina Faso. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 2/4)\nN° 104 DBM TRESOR · N° 022 WIDO BOSS · N° 165 Guy Tother · N° 065 Léandre mood · N° 143 Erobak\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 2/4)\n\nN° 104 DBM TRESOR\nN° 022 WIDO BOSS\nN° 165 Guy Tother\nN° 065 Léandre mood\nN° 143 Erobak\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Burkina Faso (épisode 2/4)\n\nN° 104 DBM TRESOR\nN° 022 WIDO BOSS\nN° 165 Guy Tother\nN° 065 Léandre mood\nN° 143 Erobak\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #burkinafaso",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "104",
+      "name": "DBM TRESOR",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "022",
+      "name": "WIDO BOSS",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "165",
+      "name": "Guy Tother",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "065",
+      "name": "Léandre mood",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "143",
+      "name": "Erobak",
+      "country": "Burkina Faso"
+    }
+  ],
+  "duration_s": 42
+}

@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-12-pays-guinee-2",
+  "type": "country",
+  "date": "2026-12-12",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de Guinée · épisode 2 sur 2",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de Guinée. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 2/2)\nN° 195 EB SEVEN · N° 013 Prince Killa One 🇬🇳 · N° 053 LAMAH.COM · N° 125 Guerze le Choco 224 · N° 090 King Fire\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #guinee",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 2/2)\n\nN° 195 EB SEVEN\nN° 013 Prince Killa One 🇬🇳\nN° 053 LAMAH.COM\nN° 125 Guerze le Choco 224\nN° 090 King Fire\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #guinee",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de Guinée (épisode 2/2)\n\nN° 195 EB SEVEN\nN° 013 Prince Killa One 🇬🇳\nN° 053 LAMAH.COM\nN° 125 Guerze le Choco 224\nN° 090 King Fire\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #guinee",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "195",
+      "name": "EB SEVEN",
+      "country": "Guinée"
+    },
+    {
+      "number": "013",
+      "name": "Prince Killa One 🇬🇳",
+      "country": "Guinée"
+    },
+    {
+      "number": "053",
+      "name": "LAMAH.COM",
+      "country": "Guinée"
+    },
+    {
+      "number": "125",
+      "name": "Guerze le Choco 224",
+      "country": "Guinée"
+    },
+    {
+      "number": "090",
+      "name": "King Fire",
+      "country": "Guinée"
+    }
+  ],
+  "duration_s": 41
+}

@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-18-pays-cameroun-1",
+  "type": "country",
+  "date": "2026-12-18",
+  "tour": 2,
+  "title": "MBOAZICK Talent · Les candidats du Cameroun",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Cameroun. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Cameroun\nN° 167 Ga-bro · N° 118 ELMAL · N° 182 Mixter Clams · N° 004 Max nes-b · N° 084 Al Kasim\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Cameroun\n\nN° 167 Ga-bro\nN° 118 ELMAL\nN° 182 Mixter Clams\nN° 004 Max nes-b\nN° 084 Al Kasim\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Cameroun\n\nN° 167 Ga-bro\nN° 118 ELMAL\nN° 182 Mixter Clams\nN° 004 Max nes-b\nN° 084 Al Kasim\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cameroun",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "167",
+      "name": "Ga-bro",
+      "country": "Cameroun"
+    },
+    {
+      "number": "118",
+      "name": "ELMAL",
+      "country": "Cameroun"
+    },
+    {
+      "number": "182",
+      "name": "Mixter Clams",
+      "country": "Cameroun"
+    },
+    {
+      "number": "004",
+      "name": "Max nes-b",
+      "country": "Cameroun"
+    },
+    {
+      "number": "084",
+      "name": "Al Kasim",
+      "country": "Cameroun"
+    }
+  ],
+  "duration_s": 42
+}

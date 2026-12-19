@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-13-pays-congo-6",
+  "type": "country",
+  "date": "2026-12-13",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Congo · épisode 6 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Congo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 6/6)\nN° 131 BRAC EIGHT · N° 109 Styven og · N° 111 Boychi · N° 107 LK 009 · N° 115 Dosny marco\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 6/6)\n\nN° 131 BRAC EIGHT\nN° 109 Styven og\nN° 111 Boychi\nN° 107 LK 009\nN° 115 Dosny marco\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 6/6)\n\nN° 131 BRAC EIGHT\nN° 109 Styven og\nN° 111 Boychi\nN° 107 LK 009\nN° 115 Dosny marco\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "131",
+      "name": "BRAC EIGHT",
+      "country": "Congo"
+    },
+    {
+      "number": "109",
+      "name": "Styven og",
+      "country": "Congo"
+    },
+    {
+      "number": "111",
+      "name": "Boychi",
+      "country": "Congo"
+    },
+    {
+      "number": "107",
+      "name": "LK 009",
+      "country": "Congo"
+    },
+    {
+      "number": "115",
+      "name": "Dosny marco",
+      "country": "Congo"
+    }
+  ],
+  "duration_s": 42
+}

@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-14-pays-congo-5",
+  "type": "country",
+  "date": "2026-12-14",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Congo · épisode 5 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Congo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 5/6)\nN° 179 The Best · N° 133 BGH · N° 142 Bardy La Culebra · N° 193 Cleonel machine · N° 191 Mr_Caméléon_Officiel\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 5/6)\n\nN° 179 The Best\nN° 133 BGH\nN° 142 Bardy La Culebra\nN° 193 Cleonel machine\nN° 191 Mr_Caméléon_Officiel\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 5/6)\n\nN° 179 The Best\nN° 133 BGH\nN° 142 Bardy La Culebra\nN° 193 Cleonel machine\nN° 191 Mr_Caméléon_Officiel\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "179",
+      "name": "The Best",
+      "country": "Congo"
+    },
+    {
+      "number": "133",
+      "name": "BGH",
+      "country": "Congo"
+    },
+    {
+      "number": "142",
+      "name": "Bardy La Culebra",
+      "country": "Congo"
+    },
+    {
+      "number": "193",
+      "name": "Cleonel machine",
+      "country": "Congo"
+    },
+    {
+      "number": "191",
+      "name": "Mr_Caméléon_Officiel",
+      "country": "Congo"
+    }
+  ],
+  "duration_s": 42
+}

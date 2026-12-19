@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-18-pays-autres-pays-1",
+  "type": "country",
+  "date": "2026-12-18",
+  "tour": 2,
+  "title": "MBOAZICK Talent · Les candidats d'autres pays",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats d'autres pays. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats d'autres pays\nN° 028 Sk One · N° 042 RIFCHE BOY · N° 155 Ragane RegaRega · N° 168 Oum's Boys 224\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 028 Sk One\nN° 042 RIFCHE BOY\nN° 155 Ragane RegaRega\nN° 168 Oum's Boys 224\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 028 Sk One\nN° 042 RIFCHE BOY\nN° 155 Ragane RegaRega\nN° 168 Oum's Boys 224\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "028",
+      "name": "Sk One",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "042",
+      "name": "RIFCHE BOY",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar"
+    },
+    {
+      "number": "168",
+      "name": "Oum's Boys 224",
+      "country": "Guinée"
+    }
+  ],
+  "duration_s": 37
+}

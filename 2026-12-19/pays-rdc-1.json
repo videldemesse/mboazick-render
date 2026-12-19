@@ -1,0 +1,31 @@
+{
+  "id": "2026-12-19-pays-rdc-1",
+  "type": "country",
+  "date": "2026-12-19",
+  "tour": 2,
+  "title": "MBOAZICK Talent · Les candidats de la RDC",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la RDC. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la RDC\nN° 137 King Sedra Omek · N° 204 Dav Santos · N° 206 Zephirin  Bz - pro\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la RDC\n\nN° 137 King Sedra Omek\nN° 204 Dav Santos\nN° 206 Zephirin  Bz - pro\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la RDC\n\nN° 137 King Sedra Omek\nN° 204 Dav Santos\nN° 206 Zephirin  Bz - pro\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #rdc",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "137",
+      "name": "King Sedra Omek",
+      "country": "RDC"
+    },
+    {
+      "number": "204",
+      "name": "Dav Santos",
+      "country": "RDC"
+    },
+    {
+      "number": "206",
+      "name": "Zephirin  Bz - pro",
+      "country": "RDC"
+    }
+  ],
+  "duration_s": 31
+}

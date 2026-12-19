@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-13-pays-cote-d-ivoire-4",
+  "type": "country",
+  "date": "2026-12-13",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 4 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la Côte d'Ivoire. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 4/6)\nN° 035 KSY FIERTÉ · N° 189 Diesel le Marocain · N° 094 Kdx · N° 045 Joël · N° 062 NUMÉ · N° 044 Mister jason\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 4/6)\n\nN° 035 KSY FIERTÉ\nN° 189 Diesel le Marocain\nN° 094 Kdx\nN° 045 Joël\nN° 062 NUMÉ\nN° 044 Mister jason\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire (épisode 4/6)\n\nN° 035 KSY FIERTÉ\nN° 189 Diesel le Marocain\nN° 094 Kdx\nN° 045 Joël\nN° 062 NUMÉ\nN° 044 Mister jason\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "189",
+      "name": "Diesel le Marocain",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "094",
+      "name": "Kdx",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "045",
+      "name": "Joël",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "062",
+      "name": "NUMÉ",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "044",
+      "name": "Mister jason",
+      "country": "Côte d'Ivoire"
+    }
+  ],
+  "duration_s": 48
+}

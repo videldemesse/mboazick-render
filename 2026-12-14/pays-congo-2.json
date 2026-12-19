@@ -1,0 +1,46 @@
+{
+  "id": "2026-12-14-pays-congo-2",
+  "type": "country",
+  "date": "2026-12-14",
+  "tour": 1,
+  "title": "MBOAZICK Talent · Les candidats du Congo · épisode 2 sur 6",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats du Congo. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 2/6)\nN° 196 Twistine · N° 100 Songe AVERTI · N° 185 7block · N° 112 BMC KING · N° 174 Vadley · N° 147 Pharaon_easy Officiel\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 2/6)\n\nN° 196 Twistine\nN° 100 Songe AVERTI\nN° 185 7block\nN° 112 BMC KING\nN° 174 Vadley\nN° 147 Pharaon_easy Officiel\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats du Congo (épisode 2/6)\n\nN° 196 Twistine\nN° 100 Songe AVERTI\nN° 185 7block\nN° 112 BMC KING\nN° 174 Vadley\nN° 147 Pharaon_easy Officiel\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #congo",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "196",
+      "name": "Twistine",
+      "country": "Congo"
+    },
+    {
+      "number": "100",
+      "name": "Songe AVERTI",
+      "country": "Congo"
+    },
+    {
+      "number": "185",
+      "name": "7block",
+      "country": "Congo"
+    },
+    {
+      "number": "112",
+      "name": "BMC KING",
+      "country": "Congo"
+    },
+    {
+      "number": "174",
+      "name": "Vadley",
+      "country": "Congo"
+    },
+    {
+      "number": "147",
+      "name": "Pharaon_easy Officiel",
+      "country": "Congo"
+    }
+  ],
+  "duration_s": 47
+}

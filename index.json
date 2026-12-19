@@ -1,0 +1,262 @@
+{
+  "updated": "2026-12-19",
+  "keep_days": 7,
+  "videos": [
+    {
+      "id": "2026-12-19-classement",
+      "date": "2026-12-19",
+      "type": "ranking",
+      "title": "Classement provisoire · Quarts de finale · Jour 4",
+      "file": "2026-12-19/classement.mp4",
+      "json": "2026-12-19/classement.json"
+    },
+    {
+      "id": "2026-12-19-pays-rdc-1",
+      "date": "2026-12-19",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la RDC",
+      "file": "2026-12-19/pays-rdc-1.mp4",
+      "json": "2026-12-19/pays-rdc-1.json"
+    },
+    {
+      "id": "2026-12-19-top3-0800",
+      "date": "2026-12-19",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-19/top3-0800.mp4",
+      "json": "2026-12-19/top3-0800.json"
+    },
+    {
+      "id": "2026-12-18-classement",
+      "date": "2026-12-18",
+      "type": "ranking",
+      "title": "Classement provisoire · Quarts de finale · Jour 3",
+      "file": "2026-12-18/classement.mp4",
+      "json": "2026-12-18/classement.json"
+    },
+    {
+      "id": "2026-12-18-pays-autres-pays-1",
+      "date": "2026-12-18",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats d'autres pays",
+      "file": "2026-12-18/pays-autres-pays-1.mp4",
+      "json": "2026-12-18/pays-autres-pays-1.json"
+    },
+    {
+      "id": "2026-12-18-pays-cameroun-1",
+      "date": "2026-12-18",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Cameroun",
+      "file": "2026-12-18/pays-cameroun-1.mp4",
+      "json": "2026-12-18/pays-cameroun-1.json"
+    },
+    {
+      "id": "2026-12-18-pays-congo-2",
+      "date": "2026-12-18",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 2 sur 2",
+      "file": "2026-12-18/pays-congo-2.mp4",
+      "json": "2026-12-18/pays-congo-2.json"
+    },
+    {
+      "id": "2026-12-18-top3-0800",
+      "date": "2026-12-18",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Trick's O'MIC Officiel en tête",
+      "file": "2026-12-18/top3-0800.mp4",
+      "json": "2026-12-18/top3-0800.json"
+    },
+    {
+      "id": "2026-12-18-top3-1338",
+      "date": "2026-12-18",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Trick's O'MIC Officiel en tête",
+      "file": "2026-12-18/top3-1338.mp4",
+      "json": "2026-12-18/top3-1338.json"
+    },
+    {
+      "id": "2026-12-18-top3-1638",
+      "date": "2026-12-18",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Trick's O'MIC Officiel en tête",
+      "file": "2026-12-18/top3-1638.mp4",
+      "json": "2026-12-18/top3-1638.json"
+    },
+    {
+      "id": "2026-12-17-classement",
+      "date": "2026-12-17",
+      "type": "ranking",
+      "title": "Classement provisoire · Quarts de finale · Jour 2",
+      "file": "2026-12-17/classement.mp4",
+      "json": "2026-12-17/classement.json"
+    },
+    {
+      "id": "2026-12-17-pays-benin-1",
+      "date": "2026-12-17",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Bénin",
+      "file": "2026-12-17/pays-benin-1.mp4",
+      "json": "2026-12-17/pays-benin-1.json"
+    },
+    {
+      "id": "2026-12-17-pays-congo-1",
+      "date": "2026-12-17",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 1 sur 2",
+      "file": "2026-12-17/pays-congo-1.mp4",
+      "json": "2026-12-17/pays-congo-1.json"
+    },
+    {
+      "id": "2026-12-17-pays-cote-d-ivoire-1",
+      "date": "2026-12-17",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire",
+      "file": "2026-12-17/pays-cote-d-ivoire-1.mp4",
+      "json": "2026-12-17/pays-cote-d-ivoire-1.json"
+    },
+    {
+      "id": "2026-12-17-top3-0801",
+      "date": "2026-12-17",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Ronnel l’enfant sia en tête",
+      "file": "2026-12-17/top3-0801.mp4",
+      "json": "2026-12-17/top3-0801.json"
+    },
+    {
+      "id": "2026-12-17-top3-1257",
+      "date": "2026-12-17",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Ronnel l’enfant sia en tête",
+      "file": "2026-12-17/top3-1257.mp4",
+      "json": "2026-12-17/top3-1257.json"
+    },
+    {
+      "id": "2026-12-17-top3-1557",
+      "date": "2026-12-17",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Trick's O'MIC Officiel en tête",
+      "file": "2026-12-17/top3-1557.mp4",
+      "json": "2026-12-17/top3-1557.json"
+    },
+    {
+      "id": "2026-12-16-pays-gabon-1",
+      "date": "2026-12-16",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Gabon",
+      "file": "2026-12-16/pays-gabon-1.mp4",
+      "json": "2026-12-16/pays-gabon-1.json"
+    },
+    {
+      "id": "2026-12-16-qualifies-tour2",
+      "date": "2026-12-16",
+      "type": "qualified",
+      "title": "Les 32 qualifiés · Quarts de finale",
+      "file": "2026-12-16/qualifies-tour2.mp4",
+      "json": "2026-12-16/qualifies-tour2.json"
+    },
+    {
+      "id": "2026-12-16-top3-2023",
+      "date": "2026-12-16",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Pecyano en tête",
+      "file": "2026-12-16/top3-2023.mp4",
+      "json": "2026-12-16/top3-2023.json"
+    },
+    {
+      "id": "2026-12-14-classement",
+      "date": "2026-12-14",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 14",
+      "file": "2026-12-14/classement.mp4",
+      "json": "2026-12-14/classement.json"
+    },
+    {
+      "id": "2026-12-14-pays-burkina-faso-2",
+      "date": "2026-12-14",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 2 sur 4",
+      "file": "2026-12-14/pays-burkina-faso-2.mp4",
+      "json": "2026-12-14/pays-burkina-faso-2.json"
+    },
+    {
+      "id": "2026-12-14-pays-congo-2",
+      "date": "2026-12-14",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 2 sur 6",
+      "file": "2026-12-14/pays-congo-2.mp4",
+      "json": "2026-12-14/pays-congo-2.json"
+    },
+    {
+      "id": "2026-12-14-pays-congo-5",
+      "date": "2026-12-14",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 5 sur 6",
+      "file": "2026-12-14/pays-congo-5.mp4",
+      "json": "2026-12-14/pays-congo-5.json"
+    },
+    {
+      "id": "2026-12-13-classement",
+      "date": "2026-12-13",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 13",
+      "file": "2026-12-13/classement.mp4",
+      "json": "2026-12-13/classement.json"
+    },
+    {
+      "id": "2026-12-13-pays-cameroun-2",
+      "date": "2026-12-13",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Cameroun · épisode 2 sur 4",
+      "file": "2026-12-13/pays-cameroun-2.mp4",
+      "json": "2026-12-13/pays-cameroun-2.json"
+    },
+    {
+      "id": "2026-12-13-pays-congo-6",
+      "date": "2026-12-13",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Congo · épisode 6 sur 6",
+      "file": "2026-12-13/pays-congo-6.mp4",
+      "json": "2026-12-13/pays-congo-6.json"
+    },
+    {
+      "id": "2026-12-13-pays-cote-d-ivoire-4",
+      "date": "2026-12-13",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire · épisode 4 sur 6",
+      "file": "2026-12-13/pays-cote-d-ivoire-4.mp4",
+      "json": "2026-12-13/pays-cote-d-ivoire-4.json"
+    },
+    {
+      "id": "2026-12-12-classement",
+      "date": "2026-12-12",
+      "type": "ranking",
+      "title": "Classement provisoire · Tour 1 · Qualifications · Jour 12",
+      "file": "2026-12-12/classement.mp4",
+      "json": "2026-12-12/classement.json"
+    },
+    {
+      "id": "2026-12-12-pays-burkina-faso-3",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Burkina Faso · épisode 3 sur 4",
+      "file": "2026-12-12/pays-burkina-faso-3.mp4",
+      "json": "2026-12-12/pays-burkina-faso-3.json"
+    },
+    {
+      "id": "2026-12-12-pays-gabon-4",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats du Gabon · épisode 4 sur 4",
+      "file": "2026-12-12/pays-gabon-4.mp4",
+      "json": "2026-12-12/pays-gabon-4.json"
+    },
+    {
+      "id": "2026-12-12-pays-guinee-2",
+      "date": "2026-12-12",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de Guinée · épisode 2 sur 2",
+      "file": "2026-12-12/pays-guinee-2.mp4",
+      "json": "2026-12-12/pays-guinee-2.json"
+    }
+  ]
+}

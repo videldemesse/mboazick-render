@@ -1,0 +1,86 @@
+{
+  "id": "2026-12-18-classement",
+  "type": "ranking",
+  "date": "2026-12-18",
+  "tour": 2,
+  "title": "Classement provisoire · Quarts de finale · Jour 3",
+  "voice": true,
+  "voice_text": "Classement provisoire du jour. Trick's O'MIC Officiel garde la tête. La plus belle remontée : Max nes-b, plus 9 places. Rien n'est joué. Vote sur mboazick point com, slash talent.",
+  "caption_tiktok": "🏆 Classement provisoire MBOAZICK Talent · Quarts de finale · Jour 3\n1. Trick's O'MIC Officiel (N° 064)\n2. KSY FIERTÉ (N° 035)\n3. Ronnel l’enfant sia (N° 129)\n📈 Remontée du jour : Max nes-b (+9 places)\nRien n'est joué. Vote sur mboazick.com/talent 🎤 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_facebook": "🏆 Classement provisoire MBOAZICK Talent · Quarts de finale · Jour 3\n\n1. Trick's O'MIC Officiel (N° 064)\n2. KSY FIERTÉ (N° 035)\n3. Ronnel l’enfant sia (N° 129)\n4. Zephirin  Bz - pro (N° 206)\n5. Pecyano (N° 089)\n6. Al Kasim (N° 084)\n7. Ga-bro (N° 167)\n8. Mtv oklm (N° 077)\n9. Mister 46 🇨🇮🇨🇮 (N° 171)\n10. Flaphine Officiel (N° 001)\n📈 Remontée du jour : Max nes-b (+9 places)\n\nRien n'est joué. 1 vote gratuit par compte, votez ici 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "caption_youtube": "🏆 Classement provisoire MBOAZICK Talent · Quarts de finale · Jour 3\n\n1. Trick's O'MIC Officiel (N° 064)\n2. KSY FIERTÉ (N° 035)\n3. Ronnel l’enfant sia (N° 129)\n4. Zephirin  Bz - pro (N° 206)\n5. Pecyano (N° 089)\n6. Al Kasim (N° 084)\n7. Ga-bro (N° 167)\n8. Mtv oklm (N° 077)\n9. Mister 46 🇨🇮🇨🇮 (N° 171)\n10. Flaphine Officiel (N° 001)\n📈 Remontée du jour : Max nes-b (+9 places)\n\nRien n'est joué. Vote sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #classement",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "064",
+      "name": "Trick's O'MIC Officiel",
+      "country": "Gabon",
+      "rank": 1,
+      "move": 0
+    },
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire",
+      "rank": 2,
+      "move": 5
+    },
+    {
+      "number": "129",
+      "name": "Ronnel l’enfant sia",
+      "country": "Gabon",
+      "rank": 3,
+      "move": -1
+    },
+    {
+      "number": "206",
+      "name": "Zephirin  Bz - pro",
+      "country": "RDC",
+      "rank": 4,
+      "move": 0
+    },
+    {
+      "number": "089",
+      "name": "Pecyano",
+      "country": "Bénin",
+      "rank": 5,
+      "move": 3
+    },
+    {
+      "number": "084",
+      "name": "Al Kasim",
+      "country": "Cameroun",
+      "rank": 6,
+      "move": -3
+    },
+    {
+      "number": "167",
+      "name": "Ga-bro",
+      "country": "Cameroun",
+      "rank": 7,
+      "move": -2
+    },
+    {
+      "number": "077",
+      "name": "Mtv oklm",
+      "country": "Gabon",
+      "rank": 8,
+      "move": -3
+    },
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire",
+      "rank": 9,
+      "move": 1
+    },
+    {
+      "number": "001",
+      "name": "Flaphine Officiel",
+      "country": "Côte d'Ivoire",
+      "rank": 10,
+      "move": 2
+    }
+  ],
+  "duration_s": 34
+}
