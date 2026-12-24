@@ -399,3 +399,79 @@ def qualified_outro(spec: dict) -> Image.Image:
     d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
     d.text((W / 2 - tw / 2, y + 16), short, font=f, fill=INK)
     return c
+
+
+# ------------------------------------------------------------------ finalistes : un extrait par candidat
+def finalists_title(spec: dict) -> Image.Image:
+    c = _base(glow=(212, 175, 55))
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", False)
+    y = int(H * 0.25)
+    lg = _logo_rgba(520)
+    c.alpha_composite(lg, ((W - lg.width) // 2, y))
+    y += lg.height + 40
+    big = "FINALISTES" if spec.get("final") else "QUALIFIÉS"
+    y = K._text_c(d, [f"LES {spec['count']}"], _font(FONT_B, 170), W / 2, y, GOLD_A, gap=1.0)
+    f, rows = K._fit(d, big, FONT_B, W - 120, 130, 70, 1)
+    y = K._text_c(d, rows, f, W / 2, y, WHITE, gap=1.0)
+    K._pill(d, spec.get("kicker") or spec.get("round_label") or "", _font(FONT_M, 46), W / 2, y + 40, (24, 52, 38, 255), WHITE)
+    y += 200
+    K._text_c(d, ["Écoute-les, puis vote pour ton favori"], _font(FONT_M, 44), W / 2, y, SOFT)
+    return c
+
+
+def finalist_overlay(spec: dict, r: dict, i: int, n: int) -> Image.Image:
+    """Nom, N°, pays (comme les épisodes par pays), « FINALISTE i/n » et le lien de vote du candidat."""
+    c = K.clip_overlay({"season": spec.get("season") or "", "number": r.get("number") or "", "artist": r.get("name") or "",
+                        "country": place(r), "song": ""})
+    d = ImageDraw.Draw(c)
+    f = _font(FONT_B, 30)
+    t = f"{'FINALISTE' if spec.get('final') else 'QUALIFIÉ'} {i}/{n}"
+    tw = d.textlength(t, font=f)
+    _panel(c, (W - 60 - tw - 40, 70, W - 60, 70 + 58), 29, GOLD_A)
+    d.text((W - 60 - tw - 20, 80), t, font=f, fill=INK)
+    link = f"{spec.get('short_base') or 'mboazick.com/talent'}/{r.get('number') or ''}"
+    f, rows = K._fit(d, f"Vote : {link}", FONT_B, W - 200, 46, 30, 1)
+    tw = d.textlength(rows[0], font=f)
+    y = H - 210
+    d.rounded_rectangle((W / 2 - tw / 2 - 36, y, W / 2 + tw / 2 + 36, y + f.size * 1.25 + 30), 40, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 12), rows[0], font=f, fill=INK)
+    return c
+
+
+def finalists_outro(spec: dict, photos: dict) -> Image.Image:
+    """Mosaïque des finalistes (N° sous chaque photo), appel au vote, lien, enjeu."""
+    c = _base(glow=(212, 175, 55))
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", False)
+    rows_ = spec.get("candidates") or []
+    n = len(rows_)
+    cols = 4 if n > 9 else 3
+    side = 190 if cols == 4 else 230
+    gap_x, gap_y = 40, 70
+    x0 = (W - (cols * side + (cols - 1) * gap_x)) / 2
+    y0 = 230
+    fn = _font(FONT_B, 30)
+    for k, r in enumerate(rows_):
+        cx, cy = x0 + (k % cols) * (side + gap_x), y0 + (k // cols) * (side + gap_y)
+        av = K._rounded_photo(K._open(photos.get(r["entry_id"])), side, side // 2, ring=5)
+        c.alpha_composite(av, (int(cx), int(cy)))
+        lbl = f"N° {r.get('number')}"
+        d.text((cx + av.width / 2 - d.textlength(lbl, font=fn) / 2, cy + av.height + 6), lbl, font=fn, fill=GOLD_A)
+    y = y0 + ((n + cols - 1) // cols) * (side + gap_y) + 40
+    f, rows = K._fit(d, spec.get("cta") or "À TOI DE CHOISIR !", FONT_B, W - 140, 96, 56, 2)
+    y = K._text_c(d, rows, f, W / 2, y, WHITE, gap=1.02)
+    short = spec.get("short") or "mboazick.com/talent"
+    f, rows = K._fit(d, short, FONT_B, W - 200, 66, 40, 1)
+    tw = d.textlength(rows[0], font=f)
+    y += 40
+    d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 16), rows[0], font=f, fill=INK)
+    y += f.size * 1.25 + 80
+    if spec.get("prizes"):
+        y = K._text_c(d, ["EN JEU POUR LE CHAMPION"], _font(FONT_B, 36), W / 2, y, GOLD_A)
+        f, rows = K._fit(d, spec["prizes"], FONT_M, W - 140, 40, 28, 3)
+        K._text_c(d, rows, f, W / 2, y + 6, WHITE, gap=1.2)
+    else:
+        K._text_c(d, ["1 vote gratuit par compte"], _font(FONT_M, 44), W / 2, y, GOLD_A)
+    return c

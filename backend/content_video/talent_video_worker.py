@@ -146,6 +146,8 @@ def render_ranking(spec, files, out, ffmpeg):
 
 # ------------------------------------------------------------------ « Les qualifiés »
 def render_qualified(spec, files, out, ffmpeg):
+    if spec.get("mode") == "cards":
+        return render_finalists(spec, files, out, ffmpeg)
     photos = {k[len("photo-"):]: open(v, "rb").read() for k, v in files.items() if k.startswith("photo-")}
     logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
     pages = spec["pages"]
@@ -181,6 +183,87 @@ def render_qualified(spec, files, out, ffmpeg):
         elif voice:
             parts.append("[vo]anull[a]")
         mux(ffmpeg, video, ins, ";".join(parts), out, total)
+    return total
+
+
+# ------------------------------------------------------------------ finalistes : extrait de chaque chanson + nom par Hugo
+FINALIST_SECONDS = 6.0
+
+
+def render_finalists(spec, files, out, ffmpeg):
+    """Titre (voix d'intro), puis pour chaque candidat ≈ 6 s de sa chanson avec son N°, son nom et son pays dits par Hugo
+    (la chanson baisse pendant qu'il parle), puis la mosaïque des finalistes et l'appel au vote (2e voix), puis le sponsor."""
+    cands = spec.get("candidates") or []
+    photos = {r["entry_id"]: open(files[f"photo-{r['entry_id']}"], "rb").read() for r in cands if files.get(f"photo-{r['entry_id']}")}
+    logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
+    voice, voice2, music = files.get("voice"), files.get("voice2"), files.get("music")
+    title_d = min(12.0, max(4.0, duration_of(ffmpeg, voice) + 0.9)) if voice else 4.0
+    outro_d = min(16.0, max(6.0, duration_of(ffmpeg, voice2) + 1.6)) if voice2 else 6.0
+    auto = {}
+    with tempfile.TemporaryDirectory() as tmp:
+        s = Segments(ffmpeg, tmp)
+        s.still(R.finalists_title(spec), title_d, fade=False)
+        starts = []
+        for i, r in enumerate(cands, 1):
+            starts.append(s.t)
+            s.zoom(R.candidate_background(photos.get(r["entry_id"])), R.finalist_overlay(spec, r, i, len(cands)), FINALIST_SECONDS)
+        outro_at = s.t
+        s.still(R.finalists_outro(spec, photos), outro_d)
+        if (spec.get("sponsor") or {}).get("enabled"):
+            s.still(R.sponsor(spec, logo), 4.0)
+        total = s.t
+        video = s.join(os.path.join(tmp, "v.mp4"))
+        ins, songs, voices, parts, idx = [], [], [], [], 1
+
+        def add(pre, path, chain, bucket):
+            nonlocal idx
+            ins.append((pre, path))
+            parts.append(f"[{idx}:a]aresample=44100,{chain}[x{idx}]")
+            bucket.append(f"[x{idx}]")
+            idx += 1
+        if music:     # fond musical sous le titre et sous l'appel au vote
+            m0 = float(spec.get("music_start") or 0)
+            for t0, d in ((0.0, title_d), (outro_at, total - outro_at)):
+                ms = int(t0 * 1000)
+                add(["-ss", f"{m0:.2f}", "-t", f"{d + 0.5:.2f}"], music,
+                    f"apad,atrim=duration={d:.2f},afade=t=in:st=0:d=0.6,afade=t=out:st={max(0.0, d - 1.2):.2f}:d=1.2,"
+                    f"volume=0.45,adelay={ms}|{ms}", songs)
+        for r, t0 in zip(cands, starts):
+            song = files.get(f"song-{r['entry_id']}")
+            if song:
+                st = float(r.get("start") or 0)
+                if not r.get("start_manual"):
+                    found = best_start(ffmpeg, song, FINALIST_SECONDS)
+                    if found is not None:
+                        st, auto[r["entry_id"]] = found, found
+                ms = int(t0 * 1000)
+                add(["-ss", f"{st:.2f}", "-t", f"{FINALIST_SECONDS + 0.5:.2f}"], song,
+                    f"apad,atrim=duration={FINALIST_SECONDS:.2f},afade=t=in:st=0:d=0.3,"
+                    f"afade=t=out:st={FINALIST_SECONDS - 0.5:.2f}:d=0.5,volume=0.9,adelay={ms}|{ms}", songs)
+            vo = files.get(f"vo-{r['entry_id']}")
+            if vo:
+                ms = int((t0 + 0.25) * 1000)
+                add([], vo, f"volume=1.7,adelay={ms}|{ms}", voices)
+        for v, at in ((voice, 0.3), (voice2, outro_at + 0.5)):
+            if v:
+                ms = int(at * 1000)
+                add([], v, f"volume=1.6,adelay={ms}|{ms}", voices)
+        pad = f"apad,atrim=duration={total:.2f}"
+        if songs:
+            parts.append(f"{''.join(songs)}amix=inputs={len(songs)}:duration=longest:normalize=0,{pad}[sg]")
+        if voices:
+            parts.append(f"{''.join(voices)}amix=inputs={len(voices)}:duration=longest:normalize=0,{pad}[vo]")
+        if songs and voices:
+            parts.append("[vo]asplit=2[vo1][vo2];[sg][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=350[sgd];"
+                         "[sgd][vo2]amix=inputs=2:duration=first:normalize=0[a]")
+        elif songs:
+            parts.append("[sg]anull[a]")
+        elif voices:
+            parts.append("[vo]anull[a]")
+        else:
+            parts.append(f"anullsrc=r=44100:cl=stereo,atrim=duration={total:.2f}[a]")
+        mux(ffmpeg, video, ins, ";".join(parts), out, total)
+    spec["_auto_starts"] = auto
     return total
 
 
