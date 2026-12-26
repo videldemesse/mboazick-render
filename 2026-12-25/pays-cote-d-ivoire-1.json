@@ -1,0 +1,36 @@
+{
+  "id": "2026-12-25-pays-cote-d-ivoire-1",
+  "type": "country",
+  "date": "2026-12-25",
+  "tour": 3,
+  "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats de la Côte d'Ivoire. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire\nN° 171 Mister 46 🇨🇮🇨🇮 · N° 085 Elie carter · N° 093 FREY  1er · N° 035 KSY FIERTÉ\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire\n\nN° 171 Mister 46 🇨🇮🇨🇮\nN° 085 Elie carter\nN° 093 FREY  1er\nN° 035 KSY FIERTÉ\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats de la Côte d'Ivoire\n\nN° 171 Mister 46 🇨🇮🇨🇮\nN° 085 Elie carter\nN° 093 FREY  1er\nN° 035 KSY FIERTÉ\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #cotedivoire",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "171",
+      "name": "Mister 46 🇨🇮🇨🇮",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "085",
+      "name": "Elie carter",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "093",
+      "name": "FREY  1er",
+      "country": "Côte d'Ivoire"
+    },
+    {
+      "number": "035",
+      "name": "KSY FIERTÉ",
+      "country": "Côte d'Ivoire"
+    }
+  ],
+  "duration_s": 37
+}
