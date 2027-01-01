@@ -1,0 +1,174 @@
+{
+  "updated": "2027-01-01",
+  "keep_days": 7,
+  "videos": [
+    {
+      "id": "2027-01-01-classement",
+      "date": "2027-01-01",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 9",
+      "file": "2027-01-01/classement.mp4",
+      "json": "2027-01-01/classement.json"
+    },
+    {
+      "id": "2026-12-31-classement",
+      "date": "2026-12-31",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 8",
+      "file": "2026-12-31/classement.mp4",
+      "json": "2026-12-31/classement.json"
+    },
+    {
+      "id": "2026-12-30-classement",
+      "date": "2026-12-30",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 7",
+      "file": "2026-12-30/classement.mp4",
+      "json": "2026-12-30/classement.json"
+    },
+    {
+      "id": "2026-12-30-top3-1243",
+      "date": "2026-12-30",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-30/top3-1243.mp4",
+      "json": "2026-12-30/top3-1243.json"
+    },
+    {
+      "id": "2026-12-30-top3-1543",
+      "date": "2026-12-30",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-30/top3-1543.mp4",
+      "json": "2026-12-30/top3-1543.json"
+    },
+    {
+      "id": "2026-12-29-classement",
+      "date": "2026-12-29",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 6",
+      "file": "2026-12-29/classement.mp4",
+      "json": "2026-12-29/classement.json"
+    },
+    {
+      "id": "2026-12-29-top3-1040",
+      "date": "2026-12-29",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-29/top3-1040.mp4",
+      "json": "2026-12-29/top3-1040.json"
+    },
+    {
+      "id": "2026-12-28-classement",
+      "date": "2026-12-28",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 5",
+      "file": "2026-12-28/classement.mp4",
+      "json": "2026-12-28/classement.json"
+    },
+    {
+      "id": "2026-12-27-classement",
+      "date": "2026-12-27",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 4",
+      "file": "2026-12-27/classement.mp4",
+      "json": "2026-12-27/classement.json"
+    },
+    {
+      "id": "2026-12-27-top3-0800",
+      "date": "2026-12-27",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-27/top3-0800.mp4",
+      "json": "2026-12-27/top3-0800.json"
+    },
+    {
+      "id": "2026-12-27-top3-1702",
+      "date": "2026-12-27",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-27/top3-1702.mp4",
+      "json": "2026-12-27/top3-1702.json"
+    },
+    {
+      "id": "2026-12-26-classement",
+      "date": "2026-12-26",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 3",
+      "file": "2026-12-26/classement.mp4",
+      "json": "2026-12-26/classement.json"
+    },
+    {
+      "id": "2026-12-26-qualifies-tour3",
+      "date": "2026-12-26",
+      "type": "qualified",
+      "title": "Les 16 qualifiés · Finale",
+      "file": "2026-12-26/qualifies-tour3.mp4",
+      "json": "2026-12-26/qualifies-tour3.json"
+    },
+    {
+      "id": "2026-12-26-top3-0800",
+      "date": "2026-12-26",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-26/top3-0800.mp4",
+      "json": "2026-12-26/top3-0800.json"
+    },
+    {
+      "id": "2026-12-26-top3-1100",
+      "date": "2026-12-26",
+      "type": "top3",
+      "title": "Nouveau Top 3 · Ronnel l’enfant sia en tête",
+      "file": "2026-12-26/top3-1100.mp4",
+      "json": "2026-12-26/top3-1100.json"
+    },
+    {
+      "id": "2026-12-25-classement",
+      "date": "2026-12-25",
+      "type": "ranking",
+      "title": "Classement provisoire · Finale · Jour 2",
+      "file": "2026-12-25/classement.mp4",
+      "json": "2026-12-25/classement.json"
+    },
+    {
+      "id": "2026-12-25-pays-autres-pays-1",
+      "date": "2026-12-25",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats d'autres pays",
+      "file": "2026-12-25/pays-autres-pays-1.mp4",
+      "json": "2026-12-25/pays-autres-pays-1.json"
+    },
+    {
+      "id": "2026-12-25-pays-cote-d-ivoire-1",
+      "date": "2026-12-25",
+      "type": "country",
+      "title": "MBOAZICK Talent · Les candidats de la Côte d'Ivoire",
+      "file": "2026-12-25/pays-cote-d-ivoire-1.mp4",
+      "json": "2026-12-25/pays-cote-d-ivoire-1.json"
+    },
+    {
+      "id": "2026-12-25-top3-0801",
+      "date": "2026-12-25",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-25/top3-0801.mp4",
+      "json": "2026-12-25/top3-0801.json"
+    },
+    {
+      "id": "2026-12-25-top3-1101",
+      "date": "2026-12-25",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-25/top3-1101.mp4",
+      "json": "2026-12-25/top3-1101.json"
+    },
+    {
+      "id": "2026-12-25-top3-1401",
+      "date": "2026-12-25",
+      "type": "top3",
+      "title": "Nouveau Top 3 · KSY FIERTÉ en tête",
+      "file": "2026-12-25/top3-1401.mp4",
+      "json": "2026-12-25/top3-1401.json"
+    }
+  ]
+}

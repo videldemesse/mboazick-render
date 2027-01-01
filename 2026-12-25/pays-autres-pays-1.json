@@ -1,0 +1,41 @@
+{
+  "id": "2026-12-25-pays-autres-pays-1",
+  "type": "country",
+  "date": "2026-12-25",
+  "tour": 3,
+  "title": "MBOAZICK Talent · Les candidats d'autres pays",
+  "voice": true,
+  "voice_text": "MBOAZICK Talent : voici des candidats d'autres pays. Écoute bien, et vote pour ton favori.",
+  "caption_tiktok": "🎤 MBOAZICK Talent · Les candidats d'autres pays\nN° 155 Ragane RegaRega · N° 042 RIFCHE BOY · N° 206 Zephirin  Bz - pro · N° 137 King Sedra Omek · N° 089 Pecyano\nVote pour ton favori sur mboazick.com/talent 🗳️ 1 vote gratuit par compte. #MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_facebook": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 155 Ragane RegaRega\nN° 042 RIFCHE BOY\nN° 206 Zephirin  Bz - pro\nN° 137 King Sedra Omek\nN° 089 Pecyano\n\nÉcoute-les et vote pour ton favori (1 vote gratuit par compte) 👉 https://mboazick.com/talent?utm_source=facebook&utm_medium=social&utm_campaign=talent_s1\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "caption_youtube": "🎤 MBOAZICK Talent · Les candidats d'autres pays\n\nN° 155 Ragane RegaRega\nN° 042 RIFCHE BOY\nN° 206 Zephirin  Bz - pro\nN° 137 King Sedra Omek\nN° 089 Pecyano\n\nVote pour ton favori sur https://mboazick.com/talent\n\n#MboazickTalent #musiqueafricaine #vote #autrespays",
+  "link": "https://mboazick.com/talent",
+  "candidates": [
+    {
+      "number": "155",
+      "name": "Ragane RegaRega",
+      "country": "Madagascar"
+    },
+    {
+      "number": "042",
+      "name": "RIFCHE BOY",
+      "country": "Burkina Faso"
+    },
+    {
+      "number": "206",
+      "name": "Zephirin  Bz - pro",
+      "country": "RD Congo"
+    },
+    {
+      "number": "137",
+      "name": "King Sedra Omek",
+      "country": "RD Congo"
+    },
+    {
+      "number": "089",
+      "name": "Pecyano",
+      "country": "Bénin"
+    }
+  ],
+  "duration_s": 42
+}
