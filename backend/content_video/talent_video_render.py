@@ -267,11 +267,17 @@ MEDALS = {1: (255, 200, 61, 255), 2: (205, 214, 224, 255), 3: (214, 139, 74, 255
 def top3_title(spec: dict, photos: dict) -> Image.Image:
     c = _base((255, 190, 40))
     d = ImageDraw.Draw(c)
-    _header(c, d, spec.get("round_label") or "", True)
+    win = bool(spec.get("winners"))
+    _header(c, d, "" if win else spec.get("round_label") or "", not win)
     y = 300
-    y = K._text_c(d, ["NOUVEAU"], _font(FONT_B, 120), W / 2, y, WHITE, gap=1.0)
-    y = K._text_c(d, ["TOP 3"], _font(FONT_B, 230), W / 2, y - 20, GOLD_A, gap=1.0)
-    y = K._text_c(d, ["MBOAZICK Talent"], _font(FONT_M, 56), W / 2, y, WHITE)
+    if win:     # annonce officielle des vainqueurs
+        y = K._text_c(d, ["LES"], _font(FONT_B, 110), W / 2, y, WHITE, gap=1.0)
+        y = K._text_c(d, ["VAINQUEURS"], _font(FONT_B, 150), W / 2, y - 10, GOLD_A, gap=1.0)
+        y = K._text_c(d, [f"MBOAZICK Talent · {spec.get('season') or 'Saison 1'}"], _font(FONT_M, 52), W / 2, y + 10, WHITE)
+    else:
+        y = K._text_c(d, ["NOUVEAU"], _font(FONT_B, 120), W / 2, y, WHITE, gap=1.0)
+        y = K._text_c(d, ["TOP 3"], _font(FONT_B, 230), W / 2, y - 20, GOLD_A, gap=1.0)
+        y = K._text_c(d, ["MBOAZICK Talent"], _font(FONT_M, 56), W / 2, y, WHITE)
     # trois médaillons
     rows = sorted(spec.get("rows") or [], key=lambda r: r.get("rank") or 9)
     side, gap = 250, 40
@@ -285,6 +291,9 @@ def top3_title(spec: dict, photos: dict) -> Image.Image:
         d.ellipse((cx - 36, y + 60 + av.height - 50, cx + 36, y + 60 + av.height + 22), fill=MEDALS.get(r.get("rank"), GOLD_A))
         d.text((cx - d.textlength(lbl, font=f) / 2, y + 60 + av.height - 42), lbl, font=f, fill=INK)
     y += 60 + side + 80
+    if win:
+        K._text_c(d, ["Votes du public + notes du jury"], _font(FONT_M, 44), W / 2, y, SOFT)
+        return c
     prize = spec.get("prizes") or ""
     if prize:
         y = K._text_c(d, ["EN JEU POUR LE CHAMPION"], _font(FONT_B, 38), W / 2, y, GOLD_A)
@@ -297,7 +306,8 @@ def top3_overlay(spec: dict, r: dict) -> Image.Image:
     """Calque d'un candidat du Top 3 : grand rang, nom, ville et pays."""
     c = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(c)
-    _header(c, d, "", True)
+    win = bool(spec.get("winners"))
+    _header(c, d, "", not win)
     shade = Image.linear_gradient("L").resize((W, 820)).point(lambda v: int(v * 0.92))
     band = Image.new("RGBA", (W, 820), (0, 0, 0, 255))
     band.putalpha(shade)
@@ -307,6 +317,11 @@ def top3_overlay(spec: dict, r: dict) -> Image.Image:
     y = H - 640
     lbl = "1er" if rank == 1 else f"{rank}e"
     f = _font(FONT_B, 150)
+    if win:
+        lbl = "CHAMPION" if rank == 1 else f"{rank}e PLACE"
+        f = _font(FONT_B, 120 if rank == 1 else 110)
+        if rank == 1:
+            K._text_c(d, [spec.get("season_upper") or "SAISON 1"], _font(FONT_B, 44), W / 2, y - 70, GOLD_A, stroke=2)
     tw = d.textlength(lbl, font=f)
     d.rounded_rectangle((W / 2 - tw / 2 - 50, y, W / 2 + tw / 2 + 50, y + 190), 95, fill=col)
     d.text((W / 2 - tw / 2, y + 6), lbl, font=f, fill=INK)
@@ -322,7 +337,36 @@ def top3_overlay(spec: dict, r: dict) -> Image.Image:
     return c
 
 
+def winners_outro(spec: dict) -> Image.Image:
+    c = _base((255, 190, 40))
+    d = ImageDraw.Draw(c)
+    _header(c, d, "", False)
+    y = int(H * 0.2)
+    y = K._text_c(d, ["FÉLICITATIONS !"], _font(FONT_B, 116), W / 2, y, GOLD_A, gap=1.0)
+    f, rows = K._fit(d, "Bravo à tous les finalistes", FONT_B, W - 160, 64, 40, 2)
+    y = K._text_c(d, rows, f, W / 2, y + 20, WHITE, gap=1.1)
+    y += 70
+    _panel(c, (110, y, W - 110, y + 200), 34, (24, 52, 38, 255))
+    f, rows = K._fit(d, "Prix spéciaux du jury annoncés cette semaine", FONT_B, W - 300, 54, 34, 2)
+    K._text_c(d, rows, f, W / 2, y + 100 - len(rows) * f.size * 0.6, WHITE, gap=1.15)
+    y += 280
+    y = K._text_c(d, ["Réécoute les finalistes sur"], _font(FONT_M, 46), W / 2, y, SOFT)
+    short = spec.get("short") or "mboazick.com/talent"
+    f, rows = K._fit(d, short, FONT_B, W - 200, 70, 40, 1)
+    tw = d.textlength(rows[0], font=f)
+    y += 30
+    d.rounded_rectangle((W / 2 - tw / 2 - 44, y, W / 2 + tw / 2 + 44, y + f.size * 1.25 + 40), 46, fill=GREEN_A)
+    d.text((W / 2 - tw / 2, y + 16), rows[0], font=f, fill=INK)
+    y += f.size * 1.25 + 120
+    thanks = "Merci aux artistes, aux fans, au jury" + (f" et à notre sponsor {spec['sponsor_name']}" if spec.get("sponsor_name") else "") + " !"
+    f, rows = K._fit(d, thanks, FONT_M, W - 160, 44, 30, 3)
+    K._text_c(d, rows, f, W / 2, y, WHITE, gap=1.2)
+    return c
+
+
 def top3_outro(spec: dict) -> Image.Image:
+    if spec.get("winners"):
+        return winners_outro(spec)
     c = _base()
     d = ImageDraw.Draw(c)
     _header(c, d, "", True)

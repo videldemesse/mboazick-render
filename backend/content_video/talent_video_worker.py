@@ -358,6 +358,8 @@ def render_top3(spec, files, out, ffmpeg):
     logo = open(files["sponsor_logo"], "rb").read() if files.get("sponsor_logo") else None
     rows = sorted(spec.get("rows") or [], key=lambda r: -(r.get("rank") or 0))     # 3e, 2e puis 1er
     seg_d = float(spec.get("seconds") or 11.0) + 1.5 + 2 * TOP3_GAP   # place pour les fondus et les silences
+    if spec.get("winners"):
+        seg_d += 2.5    # l'annonce d'Hugo (« … est … ! ») passe avant que la chanson ne monte
     voice, voice2 = files.get("voice"), files.get("voice2")
     v1 = duration_of(ffmpeg, voice) if voice else 0.0
     v2 = duration_of(ffmpeg, voice2) if voice2 else 0.0
@@ -377,6 +379,7 @@ def render_top3(spec, files, out, ffmpeg):
         video = os.path.join(tmp, "v.mp4")
         total, starts = join_xfade(ffmpeg, s.files, durs, video, tmp)
         ins, parts, labels, idx = [], [], [], 1
+        vlabels = []      # annonces par candidat (mode vainqueurs) : la chanson baisse pendant qu'Hugo parle
         n = len(rows)
         outro_at = starts[1 + n] if len(starts) > 1 + n else total
         lead_song, lead_end = None, 0.0
@@ -403,6 +406,14 @@ def render_top3(spec, files, out, ffmpeg):
             idx += 1
             if i == n - 1:
                 lead_song, lead_end = song, st + length
+        for i, r in enumerate(rows):
+            vo = files.get(f"vo-{r['entry_id']}")
+            if vo:
+                ins.append(([], vo))
+                ms = int((starts[1 + i] + 0.5) * 1000)
+                parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.7,adelay={ms}|{ms}[x{idx}]")
+                vlabels.append(f"[x{idx}]")
+                idx += 1
         if lead_song and outro_at < total:
             # fond sonore de la fin : la chanson du 1er reprend très bas sous la voix, puis s'éteint
             bed = total - outro_at
@@ -419,8 +430,15 @@ def render_top3(spec, files, out, ffmpeg):
                 parts.append(f"[{idx}:a]aresample=44100,aformat=channel_layouts=stereo,volume=1.5,adelay={ms}|{ms}[x{idx}]")
                 labels.append(f"[x{idx}]")
                 idx += 1
-        if labels:
-            parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[a]")
+        if labels and vlabels:
+            pad = f"apad,atrim=duration={total:.2f}"
+            parts.append(f"{''.join(labels)}amix=inputs={len(labels)}:duration=longest:normalize=0,{pad}[mx]")
+            parts.append(f"{''.join(vlabels)}amix=inputs={len(vlabels)}:duration=longest:normalize=0,{pad}[vo]")
+            parts.append("[vo]asplit=2[vo1][vo2];[mx][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=15:release=400[mxd];"
+                         "[mxd][vo2]amix=inputs=2:duration=first:normalize=0[a]")
+        elif labels or vlabels:
+            lab = labels + vlabels
+            parts.append(f"{''.join(lab)}amix=inputs={len(lab)}:duration=longest:normalize=0,apad,atrim=duration={total:.2f}[a]")
         mux(ffmpeg, video, ins, ";".join(parts), out, total)
     spec["_auto_starts"] = auto
     return total
@@ -440,7 +458,7 @@ def run_job(job, ffmpeg, out_dir):
             with open(files[name], "wb") as f:
                 f.write(r.content)
         out = os.path.join(tmp, "video.mp4")
-        render = {"ranking": render_ranking, "top3": render_top3, "qualified": render_qualified}.get(job["kind"], render_country)
+        render = {"ranking": render_ranking, "top3": render_top3, "winners": render_top3, "qualified": render_qualified}.get(job["kind"], render_country)
         total = render(job["spec"], files, out, ffmpeg)
         with open(out, "rb") as v:
             r = call("POST", f"/render-jobs/talent-videos/{job['id']}/result",
